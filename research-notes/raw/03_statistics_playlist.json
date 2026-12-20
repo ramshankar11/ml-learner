@@ -1,0 +1,312 @@
+[
+  {
+    "id": "qBigTkBLU6g",
+    "title": "StatQuest: Histograms, Clearly Explained",
+    "duration": "3:42"
+  },
+  {
+    "id": "oI3hZJqXJuc",
+    "title": "The Main Ideas behind Probability Distributions",
+    "duration": "5:15"
+  },
+  {
+    "id": "rzFX5NWojp0",
+    "title": "The Normal Distribution, Clearly Explained!!!",
+    "duration": "5:13"
+  },
+  {
+    "id": "-14BImgVENA",
+    "title": "The mean, the median, and the mode.",
+    "duration": "0:13"
+  },
+  {
+    "id": "wtLQUjfomig",
+    "title": "The Exponential Distribution",
+    "duration": "0:16"
+  },
+  {
+    "id": "vikkiwjQqfU",
+    "title": "Population and Estimated Parameters, Clearly Explained!!!",
+    "duration": "14:31"
+  },
+  {
+    "id": "SzZ6GpcfoQY",
+    "title": "Calculating the Mean, Variance and Standard Deviation, Clearly Explained!!!",
+    "duration": "14:22"
+  },
+  {
+    "id": "yQhTtdq_y9M",
+    "title": "What is a (mathematical) model?",
+    "duration": "3:45"
+  },
+  {
+    "id": "0oc49DyA3hU",
+    "title": "Hypothesis Testing and The Null Hypothesis, Clearly Explained!!!",
+    "duration": "14:41"
+  },
+  {
+    "id": "5koKb5B_YWo",
+    "title": "Alternative Hypotheses: Main Ideas!!!",
+    "duration": "9:50"
+  },
+  {
+    "id": "vemZtEM63GY",
+    "title": "p-values: What they are and how to interpret them",
+    "duration": "11:21"
+  },
+  {
+    "id": "udyAvvaMjfM",
+    "title": "Fisher's Exact Test and the Hypergeometric Distribution",
+    "duration": "5:15"
+  },
+  {
+    "id": "JQc3yx0-Q9E",
+    "title": "How to calculate p-values",
+    "duration": "25:15"
+  },
+  {
+    "id": "HDCOUXE3HMM",
+    "title": "p-hacking: What it is and how to avoid it!",
+    "duration": "13:45"
+  },
+  {
+    "id": "L3nlGfSyHV0",
+    "title": "False Discovery Rates, FDR, clearly explained",
+    "duration": "18:27"
+  },
+  {
+    "id": "Rsc5znwR5FA",
+    "title": "Statistical Power, Clearly Explained!!!",
+    "duration": "8:19"
+  },
+  {
+    "id": "VX_M3tIyiYk",
+    "title": "Power Analysis, Clearly Explained!!!",
+    "duration": "16:45"
+  },
+  {
+    "id": "qtaqvPAeEJY",
+    "title": "Covariance, Clearly Explained!!!",
+    "duration": "22:23"
+  },
+  {
+    "id": "xZ_z8KWkhXE",
+    "title": "Pearson's Correlation, Clearly Explained!!!",
+    "duration": "19:13"
+  },
+  {
+    "id": "_IgyaD7vOOA",
+    "title": "Conditional Probabilities, Clearly Explained!!!",
+    "duration": "10:56"
+  },
+  {
+    "id": "9wCnvr7Xw4E",
+    "title": "Bayes' Theorem, Clearly Explained!!!!",
+    "duration": "14:00"
+  },
+  {
+    "id": "KLs_7b7SKi4",
+    "title": "Expected Values, Main Ideas!!!",
+    "duration": "13:39"
+  },
+  {
+    "id": "OSPr6G6Ka-U",
+    "title": "Expected Values for Continuous Variables!!!",
+    "duration": "19:44"
+  },
+  {
+    "id": "J8jNoF-K8E8",
+    "title": "The Binomial Distribution and Test, Clearly Explained!!!",
+    "duration": "15:47"
+  },
+  {
+    "id": "YAlJCEDH2uY",
+    "title": "The Central Limit Theorem, Clearly Explained!!!",
+    "duration": "7:35"
+  },
+  {
+    "id": "Exk0OoRG0PQ",
+    "title": "The Difference Between Technical and Biological Replicates",
+    "duration": "5:27"
+  },
+  {
+    "id": "67zCIqdeXpo",
+    "title": "Sample Size and Effective Sample Size, Clearly Explained!!!",
+    "duration": "6:33"
+  },
+  {
+    "id": "A82brFpdr9g",
+    "title": "Standard Deviation vs Standard Error, Clearly Explained!!!",
+    "duration": "2:52"
+  },
+  {
+    "id": "XNgt7F6FqDU",
+    "title": "The standard error, Clearly Explained!!!",
+    "duration": "11:44"
+  },
+  {
+    "id": "Xz0x-8-cgaQ",
+    "title": "Bootstrapping Main Ideas!!!",
+    "duration": "9:27"
+  },
+  {
+    "id": "N4ZQQqyIf6k",
+    "title": "Using Bootstrapping to Calculate p-values!!!",
+    "duration": "8:08"
+  },
+  {
+    "id": "RiEZ_hEf96A",
+    "title": "Bar Charts Are Better than Pie Charts",
+    "duration": "1:45"
+  },
+  {
+    "id": "fHLhBnmwUM0",
+    "title": "Boxplots are Awesome!!!",
+    "duration": "2:33"
+  },
+  {
+    "id": "VSi0Z04fWj0",
+    "title": "Logs (logarithms), Clearly Explained!!!",
+    "duration": "15:37"
+  },
+  {
+    "id": "TqOeMYtOc1w",
+    "title": "Confidence Intervals, Clearly Explained!!!",
+    "duration": "6:42"
+  },
+  {
+    "id": "2AQKmw14mHM",
+    "title": "R-squared, Clearly Explained!!!",
+    "duration": "11:01"
+  },
+  {
+    "id": "aFDOzpTeg0s",
+    "title": "The Essence of Linear Regression!!!",
+    "duration": "32:01"
+  },
+  {
+    "id": "PaFPbb66DxQ",
+    "title": "The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares and Linear Regression.)",
+    "duration": "9:22"
+  },
+  {
+    "id": "Vf7oJ6z2LCc",
+    "title": "Lowess and Loess, Clearly Explained!!!",
+    "duration": "10:10"
+  },
+  {
+    "id": "7ArmBVF2dCs",
+    "title": "Linear Regression, Clearly Explained!!!",
+    "duration": "27:27"
+  },
+  {
+    "id": "u1cc1r_Y7M0",
+    "title": "Linear Regression in R, Step-by-Step",
+    "duration": "5:01"
+  },
+  {
+    "id": "zITIFTsivN8",
+    "title": "Multiple Regression, Clearly Explained!!!",
+    "duration": "5:25"
+  },
+  {
+    "id": "hokALdIst8k",
+    "title": "Multiple Regression in R, Step-by-Step!!!",
+    "duration": "7:43"
+  },
+  {
+    "id": "NF5_btOaCig",
+    "title": "Using Linear Models for t-tests and ANOVA, Clearly Explained!!!",
+    "duration": "11:38"
+  },
+  {
+    "id": "CqLGvwi-5Pc",
+    "title": "Design Matrices For Linear Models, Clearly Explained!!!",
+    "duration": "14:40"
+  },
+  {
+    "id": "XLCWeSVzHUU",
+    "title": "Sampling from a Distribution, Clearly Explained!!!",
+    "duration": "3:49"
+  },
+  {
+    "id": "i4iUvjsGCMc",
+    "title": "Bam!!! Clearly Explained!!!",
+    "duration": "2:49"
+  },
+  {
+    "id": "KEofcJ1tfkI",
+    "title": "StatQuickie: Thresholds for Significance",
+    "duration": "6:40"
+  },
+  {
+    "id": "nnBJeb_I-q8",
+    "title": "StatQuickie: Which t test to use",
+    "duration": "5:10"
+  },
+  {
+    "id": "bsZGt-caXO4",
+    "title": "StatQuest:  One or Two Tailed P-Values",
+    "duration": "7:06"
+  },
+  {
+    "id": "IFKQLDmRK0Y",
+    "title": "Quantiles and Percentiles, Clearly Explained!!!",
+    "duration": "6:30"
+  },
+  {
+    "id": "okjYjClSjOg",
+    "title": "Quantile-Quantile Plots (QQ plots), Clearly Explained!!!",
+    "duration": "6:56"
+  },
+  {
+    "id": "ecjN6Xpv6SE",
+    "title": "Quantile Normalization, Clearly Explained!!!",
+    "duration": "4:52"
+  },
+  {
+    "id": "pYxNSUDSFH4",
+    "title": "In Statistics, Probability is not Likelihood.",
+    "duration": "5:01"
+  },
+  {
+    "id": "XepXtl9YKwc",
+    "title": "Maximum Likelihood, clearly explained!!!",
+    "duration": "6:12"
+  },
+  {
+    "id": "p3T-_LMrvBc",
+    "title": "Maximum Likelihood for the Exponential Distribution, Clearly Explained!!!",
+    "duration": "9:39"
+  },
+  {
+    "id": "4KKV9yZCoM4",
+    "title": "Maximum Likelihood for the Binomial Distribution, Clearly Explained!!!",
+    "duration": "11:24"
+  },
+  {
+    "id": "Dn6b9fCIUpM",
+    "title": "Maximum Likelihood For the Normal Distribution, step-by-step!!!",
+    "duration": "19:50"
+  },
+  {
+    "id": "ARfXDSkQf1Y",
+    "title": "Odds and Log(Odds), Clearly Explained!!!",
+    "duration": "11:31"
+  },
+  {
+    "id": "8nm0G-1uJzA",
+    "title": "Odds Ratios and Log(Odds Ratios), Clearly Explained!!!",
+    "duration": "16:20"
+  },
+  {
+    "id": "6fWk_lQ_K5A",
+    "title": "Frank Starmer Clearly Explained (How my pop influenced StatQuest!!!)",
+    "duration": "6:28"
+  },
+  {
+    "id": "sHRBg6BhKjI",
+    "title": "Why Dividing By N Underestimates the Variance",
+    "duration": "17:15"
+  }
+]

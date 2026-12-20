@@ -1,0 +1,6 @@
+{
+  "name": "Intuition Atlas",
+  "description": "Visual-first interactive foundations of AI, Machine Learning, and Deep Learning — from zero math background to complete intuition.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

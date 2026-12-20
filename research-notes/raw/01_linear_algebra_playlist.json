@@ -1,0 +1,82 @@
+[
+  {
+    "id": "fNk_zzaMoSs",
+    "title": "Vectors | Chapter 1, Essence of linear algebra",
+    "duration": "9:52"
+  },
+  {
+    "id": "k7RM-ot2NWY",
+    "title": "Linear combinations, span, and basis vectors | Chapter 2, Essence of linear algebra",
+    "duration": "9:59"
+  },
+  {
+    "id": "kYB8IZa5AuE",
+    "title": "Linear transformations and matrices | Chapter 3, Essence of linear algebra",
+    "duration": "10:59"
+  },
+  {
+    "id": "XkY2DOUCWMU",
+    "title": "Matrix multiplication as composition | Chapter 4, Essence of linear algebra",
+    "duration": "10:04"
+  },
+  {
+    "id": "rHLEWRxRGiM",
+    "title": "Three-dimensional linear transformations | Chapter 5, Essence of linear algebra",
+    "duration": "4:46"
+  },
+  {
+    "id": "Ip3X9LOh2dk",
+    "title": "The determinant | Chapter 6, Essence of linear algebra",
+    "duration": "10:03"
+  },
+  {
+    "id": "uQhTuRlWMxw",
+    "title": "Inverse matrices, column space and null space | Chapter 7, Essence of linear algebra",
+    "duration": "12:09"
+  },
+  {
+    "id": "v8VSDg_WQlA",
+    "title": "Nonsquare matrices as transformations between dimensions | Chapter 8, Essence of linear algebra",
+    "duration": "4:27"
+  },
+  {
+    "id": "LyGKycYT2v0",
+    "title": "Dot products and duality | Chapter 9, Essence of linear algebra",
+    "duration": "14:12"
+  },
+  {
+    "id": "eu6i7WJeinw",
+    "title": "Cross products | Chapter 10, Essence of linear algebra",
+    "duration": "8:54"
+  },
+  {
+    "id": "BaM7OCEm3G0",
+    "title": "Cross products in the light of linear transformations | Chapter 11, Essence of linear algebra",
+    "duration": "13:10"
+  },
+  {
+    "id": "jBsC34PxzoM",
+    "title": "Cramer's rule, explained geometrically | Chapter 12, Essence of linear algebra",
+    "duration": "12:12"
+  },
+  {
+    "id": "P2LTAUO1TdA",
+    "title": "Change of basis | Chapter 13, Essence of linear algebra",
+    "duration": "12:51"
+  },
+  {
+    "id": "PFDu9oVAE-g",
+    "title": "Eigenvectors and eigenvalues | Chapter 14, Essence of linear algebra",
+    "duration": "17:16"
+  },
+  {
+    "id": "e50Bj7jn9IQ",
+    "title": "A quick trick for computing eigenvalues | Chapter 15, Essence of linear algebra",
+    "duration": "13:13"
+  },
+  {
+    "id": "TgKwz5Ikpc8",
+    "title": "Abstract vector spaces | Chapter 16, Essence of linear algebra",
+    "duration": "16:46"
+  }
+]

@@ -1,0 +1,532 @@
+[
+  {
+    "id": "Gv9_4yMHFhI",
+    "title": "A Gentle Introduction to Machine Learning",
+    "duration": "12:45"
+  },
+  {
+    "id": "fSytzGwwBVw",
+    "title": "Machine Learning Fundamentals: Cross Validation",
+    "duration": "6:05"
+  },
+  {
+    "id": "Kdsp6soqA7o",
+    "title": "Machine Learning Fundamentals: The Confusion Matrix",
+    "duration": "7:13"
+  },
+  {
+    "id": "vP06aMoz4v8",
+    "title": "Machine Learning Fundamentals: Sensitivity and Specificity",
+    "duration": "11:47"
+  },
+  {
+    "id": "PWvfrTgaPBI",
+    "title": "The Sensitivity, Specificity, Precision, Recall Sing-a-Long!!!",
+    "duration": "0:42"
+  },
+  {
+    "id": "EuBBz3bI-aA",
+    "title": "Machine Learning Fundamentals: Bias and Variance",
+    "duration": "6:36"
+  },
+  {
+    "id": "YtebGVx-Fxw",
+    "title": "Entropy (for data science) Clearly Explained!!!",
+    "duration": "16:35"
+  },
+  {
+    "id": "eJIp_mgVLwE",
+    "title": "Mutual Information, Clearly Explained!!!",
+    "duration": "16:14"
+  },
+  {
+    "id": "PaFPbb66DxQ",
+    "title": "The Main Ideas of Fitting a Line to Data (The Main Ideas of Least Squares and Linear Regression.)",
+    "duration": "9:22"
+  },
+  {
+    "id": "7ArmBVF2dCs",
+    "title": "Linear Regression, Clearly Explained!!!",
+    "duration": "27:27"
+  },
+  {
+    "id": "zITIFTsivN8",
+    "title": "Multiple Regression, Clearly Explained!!!",
+    "duration": "5:25"
+  },
+  {
+    "id": "NF5_btOaCig",
+    "title": "Using Linear Models for t-tests and ANOVA, Clearly Explained!!!",
+    "duration": "11:38"
+  },
+  {
+    "id": "CqLGvwi-5Pc",
+    "title": "Design Matrices For Linear Models, Clearly Explained!!!",
+    "duration": "14:40"
+  },
+  {
+    "id": "ARfXDSkQf1Y",
+    "title": "Odds and Log(Odds), Clearly Explained!!!",
+    "duration": "11:31"
+  },
+  {
+    "id": "8nm0G-1uJzA",
+    "title": "Odds Ratios and Log(Odds Ratios), Clearly Explained!!!",
+    "duration": "16:20"
+  },
+  {
+    "id": "yIYKR4sgzI8",
+    "title": "StatQuest: Logistic Regression",
+    "duration": "8:48"
+  },
+  {
+    "id": "vN5cNN2-HWE",
+    "title": "Logistic Regression Details Pt1: Coefficients",
+    "duration": "19:02"
+  },
+  {
+    "id": "BfKanl1aSG0",
+    "title": "Logistic Regression Details Pt 2: Maximum Likelihood",
+    "duration": "10:23"
+  },
+  {
+    "id": "xxFYro8QuXA",
+    "title": "Logistic Regression Details Pt 3: R-squared and p-value",
+    "duration": "15:25"
+  },
+  {
+    "id": "9T0wlKdew6I",
+    "title": "Saturated Models and Deviance",
+    "duration": "18:40"
+  },
+  {
+    "id": "C4N3_XJJ-jU",
+    "title": "Logistic Regression in R, Clearly Explained!!!!",
+    "duration": "17:15"
+  },
+  {
+    "id": "JC56jS2gVUE",
+    "title": "Deviance Residuals",
+    "duration": "6:18"
+  },
+  {
+    "id": "4jRBRDbJemM",
+    "title": "ROC and AUC, Clearly Explained!",
+    "duration": "16:17"
+  },
+  {
+    "id": "qcvAqAH60Yw",
+    "title": "ROC and AUC in R",
+    "duration": "15:13"
+  },
+  {
+    "id": "Q81RR3yKn30",
+    "title": "Regularization Part 1: Ridge (L2) Regression",
+    "duration": "20:27"
+  },
+  {
+    "id": "NGf0voTMlcs",
+    "title": "Regularization Part 2: Lasso (L1) Regression",
+    "duration": "8:19"
+  },
+  {
+    "id": "Xm2C_gTAl8c",
+    "title": "Ridge vs Lasso Regression, Visualized!!!",
+    "duration": "9:06"
+  },
+  {
+    "id": "1dKRdX9bfIo",
+    "title": "Regularization Part 3: Elastic Net Regression",
+    "duration": "5:19"
+  },
+  {
+    "id": "ctmNq7FgbvI",
+    "title": "Ridge, Lasso and Elastic-Net Regression in R",
+    "duration": "17:51"
+  },
+  {
+    "id": "FgakZw6K1QQ",
+    "title": "StatQuest: Principal Component Analysis (PCA), Step-by-Step",
+    "duration": "21:58"
+  },
+  {
+    "id": "HMOI_lkzW08",
+    "title": "StatQuest: PCA main ideas in only 5 minutes!!!",
+    "duration": "6:05"
+  },
+  {
+    "id": "oRvgq966yZg",
+    "title": "StatQuest: PCA - Practical Tips",
+    "duration": "8:20"
+  },
+  {
+    "id": "0Jp4gsfOLMs",
+    "title": "StatQuest: PCA in R",
+    "duration": "8:57"
+  },
+  {
+    "id": "Lsue2gEM9D0",
+    "title": "StatQuest: PCA in Python",
+    "duration": "11:37"
+  },
+  {
+    "id": "azXCzI57Yfc",
+    "title": "StatQuest: Linear Discriminant Analysis (LDA) clearly explained.",
+    "duration": "15:12"
+  },
+  {
+    "id": "i4iUvjsGCMc",
+    "title": "Bam!!! Clearly Explained!!!",
+    "duration": "2:49"
+  },
+  {
+    "id": "GEn-_dAyYME",
+    "title": "StatQuest: MDS and PCoA",
+    "duration": "8:18"
+  },
+  {
+    "id": "pGAUHhLYp5Q",
+    "title": "StatQuest: MDS and PCoA in R",
+    "duration": "7:45"
+  },
+  {
+    "id": "NEaUSP4YerM",
+    "title": "StatQuest: t-SNE, Clearly Explained",
+    "duration": "11:48"
+  },
+  {
+    "id": "7xHsRkOdVwo",
+    "title": "StatQuest: Hierarchical Clustering",
+    "duration": "11:19"
+  },
+  {
+    "id": "4b5d3muPQmA",
+    "title": "StatQuest: K-means clustering",
+    "duration": "8:30"
+  },
+  {
+    "id": "RDZUdRSDOok",
+    "title": "Clustering with DBSCAN, Clearly Explained!!!",
+    "duration": "9:30"
+  },
+  {
+    "id": "HVXime0nQeI",
+    "title": "StatQuest: K-nearest neighbors, Clearly Explained",
+    "duration": "5:30"
+  },
+  {
+    "id": "O2L2Uv9pdDA",
+    "title": "Naive Bayes, Clearly Explained!!!",
+    "duration": "15:12"
+  },
+  {
+    "id": "H3EjCKtlVog",
+    "title": "Gaussian Naive Bayes, Clearly Explained!!!",
+    "duration": "9:26"
+  },
+  {
+    "id": "_L39rN6gz7Y",
+    "title": "Decision and Classification Trees, Clearly Explained!!!",
+    "duration": "18:08"
+  },
+  {
+    "id": "wpNl-JwwplA",
+    "title": "StatQuest: Decision Trees, Part 2 - Feature Selection and Missing Data",
+    "duration": "5:16"
+  },
+  {
+    "id": "g9c66TUylZ4",
+    "title": "Regression Trees, Clearly Explained!!!",
+    "duration": "22:33"
+  },
+  {
+    "id": "D0efHEJsfHo",
+    "title": "How to Prune Regression Trees, Clearly Explained!!!",
+    "duration": "16:15"
+  },
+  {
+    "id": "589nCGeWG1w",
+    "title": "One-Hot, Label, Target and K-Fold Target Encoding, Clearly Explained!!!",
+    "duration": "15:23"
+  },
+  {
+    "id": "q90UDEgYqeI",
+    "title": "Classification Trees in Python from Start to Finish",
+    "duration": "1:06:24"
+  },
+  {
+    "id": "J4Wdy0Wc_xQ",
+    "title": "StatQuest: Random Forests Part 1 - Building, Using and Evaluating",
+    "duration": "9:54"
+  },
+  {
+    "id": "mIlw5j3WyVk",
+    "title": "StatQuest: Random Forests Part 2: Missing data and clustering",
+    "duration": "10:48"
+  },
+  {
+    "id": "6EXPYzbfLCE",
+    "title": "StatQuest: Random Forests in R",
+    "duration": "15:10"
+  },
+  {
+    "id": "wl1myxrtQHQ",
+    "title": "The Chain Rule, Clearly Explained!!!",
+    "duration": "18:24"
+  },
+  {
+    "id": "sDv4f4s2SB8",
+    "title": "Gradient Descent, Step-by-Step",
+    "duration": "23:54"
+  },
+  {
+    "id": "vMh0zPT0tLI",
+    "title": "Stochastic Gradient Descent, Clearly Explained!!!",
+    "duration": "10:53"
+  },
+  {
+    "id": "LsK-xG1cLYA",
+    "title": "AdaBoost, Clearly Explained",
+    "duration": "20:54"
+  },
+  {
+    "id": "3CC4N4z3GJc",
+    "title": "Gradient Boost Part 1 (of 4): Regression Main Ideas",
+    "duration": "15:52"
+  },
+  {
+    "id": "2xudPOBz-vs",
+    "title": "Gradient Boost Part 2 (of 4): Regression Details",
+    "duration": "26:46"
+  },
+  {
+    "id": "jxuNLH5dXCs",
+    "title": "Gradient Boost Part 3 (of 4): Classification",
+    "duration": "17:03"
+  },
+  {
+    "id": "StWY5QWMXCw",
+    "title": "Gradient Boost Part 4 (of 4): Classification Details",
+    "duration": "37:00"
+  },
+  {
+    "id": "W4sYsXGeCls",
+    "title": "Troll 2, Clearly Explained!!!",
+    "duration": "5:06"
+  },
+  {
+    "id": "OtD8wVaFm6E",
+    "title": "XGBoost Part 1 (of 4): Regression",
+    "duration": "25:46"
+  },
+  {
+    "id": "8b1JEDvenQU",
+    "title": "XGBoost Part 2 (of 4): Classification",
+    "duration": "25:18"
+  },
+  {
+    "id": "ZVFeW798-2I",
+    "title": "XGBoost Part 3 (of 4): Mathematical Details",
+    "duration": "27:24"
+  },
+  {
+    "id": "oRrKeUCEbq8",
+    "title": "XGBoost Part 4 (of 4): Crazy Cool Optimizations",
+    "duration": "24:27"
+  },
+  {
+    "id": "GrJP9FLV3FE",
+    "title": "XGBoost in Python from Start to Finish",
+    "duration": "56:43"
+  },
+  {
+    "id": "KXOTSkPL2X4",
+    "title": "CatBoost Part 1: Ordered Target Encoding",
+    "duration": "8:32"
+  },
+  {
+    "id": "3Bg2XRFOTzg",
+    "title": "CatBoost Part 2: Building and Using Trees",
+    "duration": "16:16"
+  },
+  {
+    "id": "e9U0QAFbfLI",
+    "title": "Cosine Similarity, Clearly Explained!!!",
+    "duration": "10:14"
+  },
+  {
+    "id": "efR1C6CvhmE",
+    "title": "Support Vector Machines Part 1 (of 3): Main Ideas!!!",
+    "duration": "20:32"
+  },
+  {
+    "id": "Toet3EiSFcM",
+    "title": "Support Vector Machines Part 2: The Polynomial Kernel (Part 2 of 3)",
+    "duration": "7:15"
+  },
+  {
+    "id": "Qc5IyLW_hns",
+    "title": "Support Vector Machines Part 3: The Radial (RBF) Kernel (Part 3 of 3)",
+    "duration": "15:52"
+  },
+  {
+    "id": "8A7L0GsBiLQ",
+    "title": "Support Vector Machines in Python from Start to Finish.",
+    "duration": "44:49"
+  },
+  {
+    "id": "CqOfi41LfDw",
+    "title": "The Essential Main Ideas of Neural Networks",
+    "duration": "18:54"
+  },
+  {
+    "id": "IN2XmBhILt4",
+    "title": "Neural Networks Pt. 2: Backpropagation Main Ideas",
+    "duration": "17:34"
+  },
+  {
+    "id": "iyn2zdALii8",
+    "title": "Backpropagation Details Pt. 1: Optimizing 3 parameters simultaneously.",
+    "duration": "18:32"
+  },
+  {
+    "id": "GKZoOHXGcLo",
+    "title": "Backpropagation Details Pt. 2: Going bonkers with The Chain Rule",
+    "duration": "13:09"
+  },
+  {
+    "id": "68BZ5f7P94E",
+    "title": "Neural Networks Pt. 3: ReLU In Action!!!",
+    "duration": "8:58"
+  },
+  {
+    "id": "83LYR-1IcjA",
+    "title": "Neural Networks Pt. 4: Multiple Inputs and Outputs",
+    "duration": "13:50"
+  },
+  {
+    "id": "KpKog-L9veg",
+    "title": "Neural Networks Part 5: ArgMax and SoftMax",
+    "duration": "14:03"
+  },
+  {
+    "id": "M59JElEPgIg",
+    "title": "The SoftMax Derivative, Step-by-Step!!!",
+    "duration": "7:13"
+  },
+  {
+    "id": "6ArSys5qHAU",
+    "title": "Neural Networks Part 6: Cross Entropy",
+    "duration": "9:31"
+  },
+  {
+    "id": "xBEh66V9gZo",
+    "title": "Neural Networks Part 7: Cross Entropy Derivatives and Backpropagation",
+    "duration": "22:08"
+  },
+  {
+    "id": "HGwBXDKFk9I",
+    "title": "Neural Networks Part 8: Image Classification with Convolutional Neural Networks (CNNs)",
+    "duration": "15:24"
+  },
+  {
+    "id": "AsNTP8Kwu80",
+    "title": "Recurrent Neural Networks (RNNs), Clearly Explained!!!",
+    "duration": "16:37"
+  },
+  {
+    "id": "YCzL96nL7j0",
+    "title": "Long Short-Term Memory (LSTM), Clearly Explained",
+    "duration": "20:45"
+  },
+  {
+    "id": "viZrOnJclY0",
+    "title": "Word Embedding and Word2Vec, Clearly Explained!!!",
+    "duration": "16:12"
+  },
+  {
+    "id": "L8HKweZIOmg",
+    "title": "Sequence-to-Sequence (seq2seq) Encoder-Decoder Neural Networks, Clearly Explained!!!",
+    "duration": "16:50"
+  },
+  {
+    "id": "PSs6nxngL6k",
+    "title": "Attention for Neural Networks, Clearly Explained!!!",
+    "duration": "15:51"
+  },
+  {
+    "id": "zxQyTK8quyY",
+    "title": "Transformer Neural Networks, ChatGPT's foundation, Clearly Explained!!!",
+    "duration": "36:15"
+  },
+  {
+    "id": "bQ5BoolX9Ag",
+    "title": "Decoder-Only Transformers, ChatGPTs specific Transformer, Clearly Explained!!!",
+    "duration": "36:45"
+  },
+  {
+    "id": "GDN649X_acE",
+    "title": "Encoder-Only Transformers (like BERT) for RAG, Clearly Explained!!!",
+    "duration": "18:52"
+  },
+  {
+    "id": "L35fFDpwIM4",
+    "title": "Tensors for Neural Networks, Clearly Explained!!!",
+    "duration": "9:40"
+  },
+  {
+    "id": "ZTt9gsGcdDo",
+    "title": "Essential Matrix Algebra for Neural Networks, Clearly Explained!!!",
+    "duration": "30:01"
+  },
+  {
+    "id": "KphmOJnLAdI",
+    "title": "The matrix math behind transformer neural networks, one step at a time!!!",
+    "duration": "23:43"
+  },
+  {
+    "id": "FHdlXe1bSe4",
+    "title": "The StatQuest Introduction to PyTorch",
+    "duration": "23:22"
+  },
+  {
+    "id": "khMzi6xPbuM",
+    "title": "Introduction to Coding Neural Networks with PyTorch and Lightning",
+    "duration": "20:43"
+  },
+  {
+    "id": "RHGiXPuo_pI",
+    "title": "Long Short-Term Memory with PyTorch + Lightning",
+    "duration": "33:24"
+  },
+  {
+    "id": "Qf06XDYXCXI",
+    "title": "Word Embedding in PyTorch + Lightning",
+    "duration": "32:02"
+  },
+  {
+    "id": "C9QSpl5nmrY",
+    "title": "Coding a ChatGPT Like Transformer From Scratch in PyTorch",
+    "duration": "31:11"
+  },
+  {
+    "id": "Z-T0iJEXiwM",
+    "title": "Reinforcement Learning: Essential Concepts",
+    "duration": "18:13"
+  },
+  {
+    "id": "9hbQieQh7-o",
+    "title": "Reinforcement Learning with Neural Networks: Essential Concepts",
+    "duration": "24:00"
+  },
+  {
+    "id": "DVGmsnxB2UQ",
+    "title": "Reinforcement Learning with Neural Networks: Mathematical Details",
+    "duration": "25:01"
+  },
+  {
+    "id": "qPN_XZcJf_s",
+    "title": "Reinforcement Learning with Human Feedback (RLHF), Clearly Explained!!!",
+    "duration": "18:02"
+  }
+]
