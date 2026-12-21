@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useState } from 'react';
+import { AlgorithmsLabView } from './components/algorithms/AlgorithmsLabView';
 import { GlossaryDrawer } from './components/shell/GlossaryDrawer';
 import { LessonWorkspaceLayout } from './components/shell/LessonWorkspaceLayout';
 import { SkillTreeView } from './components/shell/SkillTreeView';
@@ -402,7 +403,14 @@ export default function App() {
   const [view, setView] = useState<ActiveView>(() => {
     if (typeof window === 'undefined') return 'lesson';
     const p = new URLSearchParams(window.location.search);
-    return p.get('view') === 'tree' ? 'tree' : 'lesson';
+    const v = p.get('view');
+    if (v === 'tree') return 'tree';
+    if (v === 'algorithms') return 'algorithms';
+    return 'lesson';
+  });
+  const [initialAlgoId] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    return new URLSearchParams(window.location.search).get('algo');
   });
   const [glossaryOpen, setGlossaryOpen] = useState(false);
 
@@ -451,6 +459,11 @@ export default function App() {
             onSelectLesson={setActiveLesson}
             onOpenTree={() => setView('tree')}
             completedLessons={progress.completedLessons}
+          />
+        ) : view === 'algorithms' ? (
+          <AlgorithmsLabView
+            initialAlgorithmId={initialAlgoId}
+            onOpenLesson={handleOpenLesson}
           />
         ) : (
           <SkillTreeView

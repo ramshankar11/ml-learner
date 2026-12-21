@@ -1,6 +1,6 @@
 import { Search } from 'lucide-react';
 
-export type ActiveView = 'lesson' | 'tree';
+export type ActiveView = 'lesson' | 'algorithms' | 'tree';
 
 interface TopBarProps {
   activeView: ActiveView;
@@ -37,6 +37,21 @@ export function TopBar({ activeView, onChangeView, onOpenGlossary }: TopBarProps
           >
             Lessons
             {activeView === 'lesson' && (
+              <span className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#60A5FA]" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onChangeView('algorithms')}
+            className={`relative h-full inline-flex items-center whitespace-nowrap shrink-0 transition-colors ${
+              activeView === 'algorithms'
+                ? 'text-white'
+                : 'text-[#94A3B8] hover:text-[#E6EBF5]'
+            }`}
+          >
+            Algorithms
+            {activeView === 'algorithms' && (
               <span className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#60A5FA]" />
             )}
           </button>
