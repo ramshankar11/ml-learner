@@ -13,6 +13,7 @@ import type {
   TinyNNTrace,
   TreeSplitEval,
 } from '../../math/algorithmsMath';
+import type { ActivationKind } from '../../math/algorithmsMath';
 
 export type LiveAlgorithmSnapshot =
   | {
@@ -87,6 +88,7 @@ export type LiveAlgorithmSnapshot =
       epoch: number;
       mode: 'forward' | 'backward';
       lossHistory: number[];
+      activation?: ActivationKind;
     };
 
 export interface LiveStepReadout {
@@ -383,11 +385,16 @@ export function getLiveStepReadout(snap: LiveAlgorithmSnapshot, stepIdx: number)
     case 'neural-net': {
       const t = snap.trace;
       const p = snap.params;
+      const act = snap.activation ?? 'relu';
+      const actLabel = act === 'relu' ? 'ReLU' : act === 'tanh' ? 'Tanh' : 'Sigmoid';
       return [
         {
-          label: 'Forward hidden ReLU layer',
+          label: `Forward hidden ${actLabel} layer`,
           formula: `z₁=${f(p.w1)}(${f(t.x, 1)})${sgn(p.b1)}=${f(t.z1)} → h₁=${f(t.h1)} · z₂=${f(t.z2)} → h₂=${f(t.h2)}`,
-          note: `ReLU kills negatives: gate₁=${t.dh1}, gate₂=${t.dh2}.`,
+          note:
+            act === 'relu'
+              ? `ReLU kills negatives: slope₁=${f(t.dh1)}, slope₂=${f(t.dh2)}.`
+              : `${actLabel} squashes smoothly: slope₁=${f(t.dh1)}, slope₂=${f(t.dh2)}.`,
         },
         {
           label: 'Forward output & error loss',
@@ -397,7 +404,10 @@ export function getLiveStepReadout(snap: LiveAlgorithmSnapshot, stepIdx: number)
         {
           label: 'Backward chain-rule gradients',
           formula: `∂L/∂ŷ=${f(t.dL_dy)} → ∂L/∂v₁=${f(t.dL_dv1)}, ∂L/∂w₁=${f(t.dL_dw1)}`,
-          note: t.dh2 === 0 ? 'Neuron 2 is off (ReLU=0), so its gradient is exactly 0.00!' : 'Both neurons pass blame back proportionally.',
+          note:
+            t.dh2 === 0
+              ? `Neuron 2 is flat (${actLabel}′=0), so its gradient is exactly 0.00!`
+              : `Both neurons pass blame back via local slopes (${f(t.dh1)}, ${f(t.dh2)}).`,
         },
         {
           label: `Next weight update (step ${snap.epoch})`,
@@ -663,20 +673,23 @@ export function AlgorithmLiveTrace({ snapshot }: { snapshot: LiveAlgorithmSnapsh
         </div>
       )}
 
-      {snapshot.id === 'neural-net' && (
+      {snapshot.id === 'neural-net' && (() => {
+        const act = snapshot.activation ?? 'relu';
+        const actLabel = act === 'relu' ? 'ReLU' : act === 'tanh' ? 'Tanh' : 'Sigmoid';
+        return (
         <div className="space-y-2 font-mono text-[11px]">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div className="rounded-lg bg-[#111724] border border-[#1E293B] p-2 space-y-0.5">
               <div className="text-[#6EE7B7] font-sans font-medium">→ Forward Pass</div>
-              <div className="text-[#CBD5E1]">h₁ = ReLU({f(snapshot.trace.z1)}) = {f(snapshot.trace.h1)}</div>
-              <div className="text-[#CBD5E1]">h₂ = ReLU({f(snapshot.trace.z2)}) = {f(snapshot.trace.h2)}</div>
+              <div className="text-[#CBD5E1]">h₁ = {actLabel}({f(snapshot.trace.z1)}) = {f(snapshot.trace.h1)}</div>
+              <div className="text-[#CBD5E1]">h₂ = {actLabel}({f(snapshot.trace.z2)}) = {f(snapshot.trace.h2)}</div>
               <div className="text-white">ŷ = {f(snapshot.trace.yHat)} · L = {f(snapshot.trace.loss, 3)}</div>
             </div>
             <div className="rounded-lg bg-[#111724] border border-[#1E293B] p-2 space-y-0.5">
               <div className="text-[#FDA4AF] font-sans font-medium">← Backprop & Update (η={f(snapshot.lr)})</div>
               <div className="text-[#CBD5E1]">v₁: {f(snapshot.params.v1)} → {f(snapshot.trace.nextParams.v1)} (∂={f(snapshot.trace.dL_dv1)})</div>
               <div className="text-[#CBD5E1]">w₁: {f(snapshot.params.w1)} → {f(snapshot.trace.nextParams.w1)} (∂={f(snapshot.trace.dL_dw1)})</div>
-              <div className="text-[#94A3B8]">w₂ gate: {snapshot.trace.dh2 === 0 ? 'OFF (∂=0)' : `∂=${f(snapshot.trace.dL_dw2)}`}</div>
+              <div className="text-[#94A3B8]">w₂ gate: {snapshot.trace.dh2 === 0 ? 'OFF (∂=0)' : `∂=${f(snapshot.trace.dL_dw2)} (σ′=${f(snapshot.trace.dh2)})`}</div>
             </div>
           </div>
           {snapshot.lossHistory.length > 1 && (
@@ -699,7 +712,8 @@ export function AlgorithmLiveTrace({ snapshot }: { snapshot: LiveAlgorithmSnapsh
             </div>
           )}
         </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

@@ -2,9 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   analyzeLinearSVM,
+  buildDepth2Tree,
+  computeBinaryMetrics,
   computeGaussianNaiveBayes,
+  computeKMeansElbow,
   computeKNN,
+  computeLinearPointBreakdown,
   computePCAProjection,
+  computePCASpectrum,
   evaluateDecisionTreeSplit,
   findBestDecisionTreeSplit,
   findBestLinearSVM,
@@ -14,7 +19,9 @@ import {
   runKMeansFrames,
   runLinearRegressionGD,
   runLogisticRegressionGD,
+  solveLinearOLS,
   stepTinyNeuralNet,
+  stepTinyNeuralNetWithAct,
 } from './algorithmsMath';
 
 test('linear regression GD monotonically decreases MSE on linear points', () => {
@@ -180,3 +187,67 @@ test('tiny neural net backprop gradients match finite difference and reduce loss
   const next = stepTinyNeuralNet(2.0, 5.0, t.nextParams, 0.05);
   assert.ok(next.loss < t.loss);
 });
+
+test('closed-form OLS recovers exact line with R²=1 and zero-sum gradients', () => {
+  const pts = [
+    { x: 1, y: 4 },
+    { x: 2, y: 6 },
+    { x: 3, y: 8 },
+    { x: 5, y: 12 },
+  ];
+  const ols = solveLinearOLS(pts);
+  assert.ok(Math.abs(ols.m - 2) < 1e-9);
+  assert.ok(Math.abs(ols.b - 2) < 1e-9);
+  assert.ok(Math.abs(ols.r2 - 1) < 1e-9);
+  const rows = computeLinearPointBreakdown(pts, ols.m, ols.b);
+  assert.ok(Math.abs(rows.reduce((a, r) => a + r.gradM_i, 0)) < 1e-9);
+});
+
+test('binary confusion matrix counts match total points and perfect model hits F1=1', () => {
+  const pts = [
+    { x: 1.5, y: 2, label: 0 as const },
+    { x: 2.5, y: 3, label: 0 as const },
+    { x: 8, y: 7.5, label: 1 as const },
+    { x: 8.5, y: 8.5, label: 1 as const },
+  ];
+  const frames = runLogisticRegressionGD(pts, 0.8, 25);
+  const m = computeBinaryMetrics(pts, frames[25], 0.5);
+  assert.equal(m.tp + m.fp + m.tn + m.fn, pts.length);
+  assert.equal(m.f1, 1);
+});
+
+test('depth-2 tree builder, K-Means elbow curve, PCA spectrum, and multi-activation NN behave properly', () => {
+  const treePts = [
+    { x: 1, y: 1, label: 0 as const },
+    { x: 2, y: 8, label: 1 as const },
+    { x: 8, y: 2, label: 1 as const },
+    { x: 9, y: 8, label: 0 as const },
+  ];
+  const t2 = buildDepth2Tree(treePts);
+  assert.equal(t2.root.count, 4);
+
+  const kmPts = [
+    { x: 1, y: 1 }, { x: 1.2, y: 1.3 },
+    { x: 8, y: 2 }, { x: 8.2, y: 2.2 },
+    { x: 5, y: 8 }, { x: 5.2, y: 8.2 },
+  ];
+  const elbow = computeKMeansElbow(kmPts, 4);
+  assert.equal(elbow.length, 4);
+  assert.ok(elbow[2].inertia <= elbow[0].inertia);
+
+  const spec = computePCASpectrum(kmPts);
+  assert.ok(Math.abs(spec.pc1Ratio + spec.pc2Ratio - 1) < 1e-6);
+  assert.ok(spec.lambda1 >= spec.lambda2);
+
+  const p = { w1: 0.6, b1: -0.1, w2: -0.4, b2: 0.5, v1: 1.0, v2: 0.8, bOut: 0 };
+  const tTanh = stepTinyNeuralNetWithAct(1.5, 2.0, p, 0.05, 'tanh');
+  const tSig = stepTinyNeuralNetWithAct(1.5, 2.0, p, 0.05, 'sigmoid');
+  const eps = 1e-5;
+  const fdTanh = (stepTinyNeuralNetWithAct(1.5, 2.0, { ...p, w1: p.w1 + eps }, 0.05, 'tanh').loss -
+    stepTinyNeuralNetWithAct(1.5, 2.0, { ...p, w1: p.w1 - eps }, 0.05, 'tanh').loss) / (2 * eps);
+  const fdSig = (stepTinyNeuralNetWithAct(1.5, 2.0, { ...p, w1: p.w1 + eps }, 0.05, 'sigmoid').loss -
+    stepTinyNeuralNetWithAct(1.5, 2.0, { ...p, w1: p.w1 - eps }, 0.05, 'sigmoid').loss) / (2 * eps);
+  assert.ok(Math.abs(tTanh.dL_dw1 - fdTanh) < 1e-4);
+  assert.ok(Math.abs(tSig.dL_dw1 - fdSig) < 1e-4);
+});
+

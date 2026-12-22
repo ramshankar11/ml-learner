@@ -787,3 +787,355 @@ export function stepTinyNeuralNet(
     nextParams,
   };
 }
+
+// ---------------------------------------------------------------------------
+// 11. Mastery Diagnostic Helpers (OLS, Confusion Matrix, Split Scan, Elbow,
+//     PCA Eigenspectrum, Activation Variants)
+// ---------------------------------------------------------------------------
+
+export interface LinearOLSResult {
+  m: number;
+  b: number;
+  mse: number;
+  r2: number;
+  meanX: number;
+  meanY: number;
+}
+
+export function solveLinearOLS(points: Point1D[]): LinearOLSResult {
+  const n = Math.max(1, points.length);
+  const meanX = points.reduce((a, p) => a + p.x, 0) / n;
+  const meanY = points.reduce((a, p) => a + p.y, 0) / n;
+  let num = 0;
+  let den = 0;
+  let sst = 0;
+  for (const p of points) {
+    num += (p.x - meanX) * (p.y - meanY);
+    den += (p.x - meanX) ** 2;
+    sst += (p.y - meanY) ** 2;
+  }
+  const m = den > 1e-9 ? num / den : 0;
+  const b = meanY - m * meanX;
+  const mse = computeLinearMSE(points, m, b);
+  const sse = mse * points.length;
+  const r2 = sst > 1e-9 ? 1 - sse / sst : 1;
+  return { m, b, mse, r2, meanX, meanY };
+}
+
+export interface LinearPointBreakdown {
+  index: number;
+  x: number;
+  y: number;
+  yHat: number;
+  residual: number;
+  squaredError: number;
+  gradM_i: number;
+  gradB_i: number;
+}
+
+export function computeLinearPointBreakdown(
+  points: Point1D[],
+  m: number,
+  b: number
+): LinearPointBreakdown[] {
+  const n = Math.max(1, points.length);
+  return points.map((p, index) => {
+    const yHat = m * p.x + b;
+    const residual = yHat - p.y;
+    return {
+      index,
+      x: p.x,
+      y: p.y,
+      yHat,
+      residual,
+      squaredError: residual * residual,
+      gradM_i: (2 / n) * residual * p.x,
+      gradB_i: (2 / n) * residual,
+    };
+  });
+}
+
+export interface BinaryMetrics {
+  tp: number;
+  fp: number;
+  tn: number;
+  fn: number;
+  accuracy: number;
+  precision: number;
+  recall: number;
+  f1: number;
+}
+
+export function computeBinaryMetrics(
+  points: LabeledPoint2D[],
+  frame: Pick<LogisticGDFrame, 'w1' | 'w2' | 'b'>,
+  threshold = 0.5
+): BinaryMetrics {
+  let tp = 0;
+  let fp = 0;
+  let tn = 0;
+  let fn = 0;
+  for (const p of points) {
+    const prob = predictLogisticProb(frame, p.x, p.y);
+    const pred: 0 | 1 = prob >= threshold ? 1 : 0;
+    if (pred === 1 && p.label === 1) tp++;
+    else if (pred === 1 && p.label === 0) fp++;
+    else if (pred === 0 && p.label === 0) tn++;
+    else fn++;
+  }
+  const total = Math.max(1, points.length);
+  const accuracy = (tp + tn) / total;
+  const precision = tp + fp > 0 ? tp / (tp + fp) : 0;
+  const recall = tp + fn > 0 ? tp / (tp + fn) : 0;
+  const f1 = precision + recall > 0 ? (2 * precision * recall) / (precision + recall) : 0;
+  return { tp, fp, tn, fn, accuracy, precision, recall, f1 };
+}
+
+export interface Depth2TreeNode {
+  axis: 'x' | 'y';
+  threshold: number;
+  count: number;
+  aCount: number;
+  bCount: number;
+  gini: number;
+  majority: 0 | 1;
+}
+
+export interface Depth2Tree {
+  root: Depth2TreeNode;
+  leftChild: Depth2TreeNode | null;
+  rightChild: Depth2TreeNode | null;
+  leftLeafA: { count: number; a: number; b: number; gini: number; majority: 0 | 1 };
+  leftLeafB: { count: number; a: number; b: number; gini: number; majority: 0 | 1 };
+  rightLeafA: { count: number; a: number; b: number; gini: number; majority: 0 | 1 };
+  rightLeafB: { count: number; a: number; b: number; gini: number; majority: 0 | 1 };
+}
+
+function summarizeLabels(pts: LabeledPoint2D[]) {
+  const a = pts.filter((p) => p.label === 0).length;
+  const b = pts.length - a;
+  return {
+    count: pts.length,
+    a,
+    b,
+    gini: giniImpurity(pts.map((p) => p.label)),
+    majority: (b >= a ? 1 : 0) as 0 | 1,
+  };
+}
+
+export function scanDecisionTreeSplits(
+  points: LabeledPoint2D[],
+  axis: 'x' | 'y'
+): TreeSplitEval[] {
+  const out: TreeSplitEval[] = [];
+  for (let t = 1; t <= 9; t += 0.25) {
+    const ev = evaluateDecisionTreeSplit(points, axis, t);
+    if (ev.leftCount > 0 && ev.rightCount > 0) out.push(ev);
+  }
+  return out;
+}
+
+export function buildDepth2Tree(points: LabeledPoint2D[]): Depth2Tree {
+  const rootSplit = findBestDecisionTreeSplit(points);
+  const rootSum = summarizeLabels(points);
+  const leftPts = points.filter((p) => p[rootSplit.axis] <= rootSplit.threshold);
+  const rightPts = points.filter((p) => p[rootSplit.axis] > rootSplit.threshold);
+
+  const lBest =
+    leftPts.length >= 2 && giniImpurity(leftPts.map((p) => p.label)) > 0
+      ? findBestDecisionTreeSplit(leftPts)
+      : null;
+  const rBest =
+    rightPts.length >= 2 && giniImpurity(rightPts.map((p) => p.label)) > 0
+      ? findBestDecisionTreeSplit(rightPts)
+      : null;
+
+  const leftA = lBest ? leftPts.filter((p) => p[lBest.axis] <= lBest.threshold) : leftPts;
+  const leftB = lBest ? leftPts.filter((p) => p[lBest.axis] > lBest.threshold) : [];
+  const rightA = rBest ? rightPts.filter((p) => p[rBest.axis] <= rBest.threshold) : rightPts;
+  const rightB = rBest ? rightPts.filter((p) => p[rBest.axis] > rBest.threshold) : [];
+
+  const leftSum = summarizeLabels(leftPts);
+  const rightSum = summarizeLabels(rightPts);
+
+  return {
+    root: {
+      axis: rootSplit.axis,
+      threshold: rootSplit.threshold,
+      count: rootSum.count,
+      aCount: rootSum.a,
+      bCount: rootSum.b,
+      gini: rootSum.gini,
+      majority: rootSum.majority,
+    },
+    leftChild: lBest
+      ? {
+          axis: lBest.axis,
+          threshold: lBest.threshold,
+          count: leftSum.count,
+          aCount: leftSum.a,
+          bCount: leftSum.b,
+          gini: leftSum.gini,
+          majority: leftSum.majority,
+        }
+      : null,
+    rightChild: rBest
+      ? {
+          axis: rBest.axis,
+          threshold: rBest.threshold,
+          count: rightSum.count,
+          aCount: rightSum.a,
+          bCount: rightSum.b,
+          gini: rightSum.gini,
+          majority: rightSum.majority,
+        }
+      : null,
+    leftLeafA: summarizeLabels(leftA),
+    leftLeafB: summarizeLabels(leftB),
+    rightLeafA: summarizeLabels(rightA),
+    rightLeafB: summarizeLabels(rightB),
+  };
+}
+
+export interface KMeansElbowPoint {
+  k: number;
+  inertia: number;
+}
+
+export function computeKMeansElbow(points: Point1D[], maxK = 5): KMeansElbowPoint[] {
+  const results: KMeansElbowPoint[] = [];
+  const capped = Math.min(maxK, Math.max(1, points.length));
+  for (let k = 1; k <= capped; k++) {
+    // Deterministic farthest-first seed init (K-Means++ style)
+    const seeds: Point1D[] = [{ ...points[0] }];
+    while (seeds.length < k) {
+      let farPt = points[0];
+      let bestMinDist = -1;
+      for (const p of points) {
+        const minD = Math.min(...seeds.map((s) => (p.x - s.x) ** 2 + (p.y - s.y) ** 2));
+        if (minD > bestMinDist) {
+          bestMinDist = minD;
+          farPt = p;
+        }
+      }
+      seeds.push({ ...farPt });
+    }
+    const frames = runKMeansFrames(points, seeds, 6);
+    results.push({ k, inertia: frames[frames.length - 1].inertia });
+  }
+  return results;
+}
+
+export interface PCASpectrum {
+  angleScan: Array<{ angleDeg: number; keptRatio: number; keptVar: number; lostVar: number }>;
+  lambda1: number;
+  lambda2: number;
+  pc1Ratio: number;
+  pc2Ratio: number;
+  optimalAngleDeg: number;
+}
+
+export function computePCASpectrum(points: Point1D[]): PCASpectrum {
+  const angleScan: Array<{ angleDeg: number; keptRatio: number; keptVar: number; lostVar: number }> = [];
+  for (let deg = 0; deg <= 180; deg += 5) {
+    const r = computePCAProjection(points, deg);
+    angleScan.push({
+      angleDeg: deg,
+      keptRatio: r.keptRatio,
+      keptVar: r.keptVariance,
+      lostVar: r.lostVariance,
+    });
+  }
+  const base = computePCAProjection(points, 0);
+  const opt = computePCAProjection(points, base.optimalAngleDeg);
+  const perp = computePCAProjection(points, (base.optimalAngleDeg + 90) % 180);
+  const tot = Math.max(1e-9, opt.totalVariance);
+  return {
+    angleScan,
+    lambda1: opt.keptVariance,
+    lambda2: perp.keptVariance,
+    pc1Ratio: opt.keptVariance / tot,
+    pc2Ratio: perp.keptVariance / tot,
+    optimalAngleDeg: base.optimalAngleDeg,
+  };
+}
+
+export type ActivationKind = 'relu' | 'tanh' | 'sigmoid';
+
+export function evalActivation(z: number, kind: ActivationKind): { val: number; deriv: number } {
+  if (kind === 'relu') {
+    return { val: Math.max(0, z), deriv: z > 0 ? 1 : 0 };
+  }
+  if (kind === 'tanh') {
+    const t = Math.tanh(z);
+    return { val: t, deriv: 1 - t * t };
+  }
+  const s = sigmoid(z);
+  return { val: s, deriv: s * (1 - s) };
+}
+
+export function evalTinyNNForward(x: number, p: TinyNNParams, kind: ActivationKind): number {
+  const h1 = evalActivation(p.w1 * x + p.b1, kind).val;
+  const h2 = evalActivation(p.w2 * x + p.b2, kind).val;
+  return p.v1 * h1 + p.v2 * h2 + p.bOut;
+}
+
+export function stepTinyNeuralNetWithAct(
+  x: number,
+  target: number,
+  p: TinyNNParams,
+  lr: number,
+  kind: ActivationKind
+): TinyNNTrace {
+  const z1 = p.w1 * x + p.b1;
+  const a1 = evalActivation(z1, kind);
+  const z2 = p.w2 * x + p.b2;
+  const a2 = evalActivation(z2, kind);
+  const yHat = p.v1 * a1.val + p.v2 * a2.val + p.bOut;
+  const err = yHat - target;
+  const loss = 0.5 * err * err;
+
+  const dL_dy = err;
+  const dL_dv1 = dL_dy * a1.val;
+  const dL_dv2 = dL_dy * a2.val;
+  const dL_dbOut = dL_dy;
+  const dL_dz1 = dL_dy * p.v1 * a1.deriv || 0;
+  const dL_dz2 = dL_dy * p.v2 * a2.deriv || 0;
+  const dL_dw1 = dL_dz1 * x || 0;
+  const dL_db1 = dL_dz1 || 0;
+  const dL_dw2 = dL_dz2 * x || 0;
+  const dL_db2 = dL_dz2 || 0;
+
+  return {
+    x,
+    target,
+    z1,
+    h1: a1.val,
+    z2,
+    h2: a2.val,
+    dh1: a1.deriv > 0.05 ? 1 : 0,
+    dh2: a2.deriv > 0.05 ? 1 : 0,
+    yHat,
+    loss,
+    dL_dy,
+    dL_dz1,
+    dL_dz2,
+    dL_dv1,
+    dL_dv2,
+    dL_dbOut,
+    dL_dw1,
+    dL_dw2,
+    dL_db1,
+    dL_db2,
+    nextParams: {
+      w1: p.w1 - lr * dL_dw1,
+      b1: p.b1 - lr * dL_db1,
+      w2: p.w2 - lr * dL_dw2,
+      b2: p.b2 - lr * dL_db2,
+      v1: p.v1 - lr * dL_dv1,
+      v2: p.v2 - lr * dL_dv2,
+      bOut: p.bOut - lr * dL_dbOut,
+    },
+  };
+}
+

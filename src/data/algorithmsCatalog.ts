@@ -3,7 +3,7 @@ export type AlgorithmFamily =
   | 'Classify'
   | 'Trees & Ensembles'
   | 'Group & Compress'
-  | 'Neural Core';
+  | 'Neural & LLM';
 
 export interface TermLink {
   symbolId: string;
@@ -33,7 +33,8 @@ export interface AlgorithmSpec {
     | 'naive-bayes'
     | 'kmeans'
     | 'pca'
-    | 'neural-net';
+    | 'neural-net'
+    | 'transformer';
   name: string;
   shortName: string;
   family: AlgorithmFamily;
@@ -68,7 +69,7 @@ export const ALGORITHM_FAMILIES: AlgorithmFamily[] = [
   'Classify',
   'Trees & Ensembles',
   'Group & Compress',
-  'Neural Core',
+  'Neural & LLM',
 ];
 
 export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
@@ -841,7 +842,7 @@ export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
     id: 'neural-net',
     name: 'Neural Network & Backpropagation',
     shortName: 'Neural Net',
-    family: 'Neural Core',
+    family: 'Neural & LLM',
     tagline: 'Stack tiny bent neurons into layers, measure the mistake, and walk blame arrows backward to tune every knob.',
     linkedLessonId: 54,
     linkedLessonLabel: 'Lesson 54: Backpropagation',
@@ -920,6 +921,93 @@ export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
       explainability: 'Low',
       bestFor: 'Text, images, audio, & massive curved multi-modal tasks',
       watchOutFor: 'Data-hungry, easy to overfit if small, hard to inspect directly',
+    },
+  },
+  {
+    id: 'transformer',
+    name: 'Transformer Architecture',
+    shortName: 'Transformer',
+    family: 'Neural & LLM',
+    tagline: 'Let every word look at every other word in parallel, blend context through attention, refine through an MLP, and predict the next token.',
+    linkedLessonId: 56,
+    linkedLessonLabel: 'Lesson 56: Modern AI Foundations',
+    coreTerms: [
+      { symbolId: 'selfAttention', label: 'self-attention' },
+      { symbolId: 'qkv', label: 'Q, K, V vectors' },
+      { symbolId: 'causalMask', label: 'causal mask' },
+      { symbolId: 'positionalEncoding', label: 'positional encoding' },
+      { symbolId: 'layerNorm', label: 'LayerNorm' },
+    ],
+    whyFirstPlace:
+      'Older RNNs read text one word at a time like reading through a drinking straw—slow on GPUs and forgetful across long paragraphs. Transformers unlocked reading the entire sentence simultaneously while letting distant words connect in a single jump.',
+    whyCalledThat:
+      'Each block transforms every token’s raw vector representation into a richer, context-aware vector ("cat" shifts slightly to know it is the one sitting; "it" links back to what came before) without looping word by word.',
+    plainMeaning:
+      'This lab runs a real tiny Transformer (d=4, 2 attention heads, 8-unit GELU FFN, live output logits). Click through all 8 stages—from Token IDs and sine/cosine Positional Encoding, to live Q/K/V matrices, Causal Mask (−∞), Multi-Head mixing, Residual + LayerNorm, FFN, and real 1-step Cross-Entropy training!',
+    friendAnalogy:
+      'Imagine 5 detectives sitting around a table reading one word each on a note card. First they label their seat numbers (Positional Encoding). Next they flash cards asking who has clues relevant to their word (Q·Kᵀ Attention), mix the best clues together (Multi-Head + Residual), think privately at their desks (FFN), and vote on the next word in the story (Logits + Softmax).',
+    whatItSolves: [
+      'Parallel training on massive GPU clusters across trillions of tokens.',
+      'Direct long-range context links (zero fading across 50-word gaps).',
+      'One unified blueprint powering language, vision (ViT), audio, code, and protein folding.',
+    ],
+    mathSummaryLatex: '\\text{Attention}(Q,K,V) = \\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}} + M\\right)V',
+    mathPlainBreakdown: [
+      { symbol: 'Q, K, V', symbolId: 'qkv', meaning: 'Three projections: what a token seeks (Q), advertises (K), and sends (V).' },
+      { symbol: 'QKᵀ/√dₖ', symbolId: 'scaledDotProduct', meaning: 'Scaled similarity preventing giant dot products from flattening softmax.' },
+      { symbol: 'M (−∞)', symbolId: 'causalMask', meaning: 'Forces future word weights to exact 0.00 so decoders cannot peek ahead.' },
+      { symbol: 'LN(x+F)', symbolId: 'layerNorm', meaning: 'Residual skip highway plus per-token mean-0, std-1 stabilization.' },
+    ],
+    steps: [
+      {
+        title: 'Tokenize & add positional waves',
+        plain: 'Turn words into IDs, fetch 4D embeddings, and add unique sine/cosine position stamps so word order survives parallel reading.',
+        tip: 'Switch sentences above to watch each word’s ID and positional wave change.',
+      },
+      {
+        title: 'Project Q, K, V & score attention',
+        plain: 'Compute Q = XW_Q, K = XW_K, V = XW_V. Multiply QKᵀ and divide by √dₖ = √2 so softmax receives well-scaled numbers.',
+        tip: 'Click any word inside the Attention stage to inspect its exact dot-product row.',
+      },
+      {
+        title: 'Mask future words & mix heads',
+        plain: 'Toggle Causal Mask ON to freeze upper-right future cells at −∞ (0.00 weight), then combine Head 1 (syntax) and Head 2 (meaning) via W_O.',
+        tip: 'Watch what happens to word #1 ("The") when Causal Mask turns OFF vs ON.',
+      },
+      {
+        title: 'Residual + Norm → FFN → Next word',
+        plain: 'Add & LayerNorm stabilizes the residual stream, the GELU FFN refines each token, and output logits predict the next word with live loss!',
+        tip: 'Click "Take 1 Training Step" in Stage 8 to lower cross-entropy loss live.',
+      },
+    ],
+    whyNotOthers: [
+      {
+        rival: 'RNN / LSTM',
+        whenThisWins: 'Parallel GPU speed, huge context windows, and direct connections between distant words.',
+        whenRivalWins: 'Tiny streaming edge devices with strict constant O(1) memory per token.',
+      },
+      {
+        rival: 'CNN (Convolutions)',
+        whenThisWins: 'Global dynamic relationships where distant tokens directly inform each other.',
+        whenRivalWins: 'Small image datasets where local translation-invariant edge filters learn efficiently.',
+      },
+    ],
+    aiUsage:
+      'The single foundational architecture behind modern LLMs (Gemini, GPT, Claude, Llama), multimodal vision-language models, diffusion transformers (video/image generation), speech models (Whisper), and AlphaFold3.',
+    applications: [
+      'Frontier chatbots, reasoning models, and autonomous coding agents',
+      'Machine translation, summarization, and semantic document retrieval',
+      'Multimodal image/video understanding and generation (ViT / DiT)',
+      'DNA, protein structure prediction, and scientific sequence modeling',
+    ],
+    compare: {
+      task: 'Sequence / Multimodal AI',
+      howItThinks: 'Parallel scaled dot-product attention + residual FFN stacks',
+      needsScaling: 'Yes',
+      speed: 'Fast parallel train (GPU)',
+      explainability: 'Low',
+      bestFor: 'Language, code, reasoning, vision, audio, & foundation models',
+      watchOutFor: 'Quadratic T×T attention cost, large data/GPU needs, KV-cache VRAM',
     },
   },
 ];

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import type { AlgorithmSpec } from '../../data/algorithmsCatalog';
 import {
+  type ActivationKind,
   analyzeLinearSVM,
   computeGaussianNaiveBayes,
   computeKNN,
@@ -24,13 +25,14 @@ import {
   runKMeansFrames,
   runLinearRegressionGD,
   runLogisticRegressionGD,
-  stepTinyNeuralNet,
+  stepTinyNeuralNetWithAct,
   type TinyNNParams,
 } from '../../math/algorithmsMath';
 import {
   AlgorithmLiveTrace,
   type LiveAlgorithmSnapshot,
 } from './AlgorithmLiveTrace';
+import type { MasteryDiagnosticData } from './AlgorithmMasteryPanels';
 
 interface AlgorithmStageProps {
   algo: AlgorithmSpec;
@@ -38,6 +40,7 @@ interface AlgorithmStageProps {
   requestedStep: { idx: number; seq: number } | null;
   onChangeStep: (idx: number) => void;
   onLiveSnapshot: (snapshot: LiveAlgorithmSnapshot) => void;
+  onMasteryData: (data: MasteryDiagnosticData) => void;
 }
 
 const DEFAULT_LINEAR_PTS: Point1D[] = [
@@ -293,6 +296,7 @@ export function AlgorithmStage({
   requestedStep,
   onChangeStep,
   onLiveSnapshot,
+  onMasteryData,
 }: AlgorithmStageProps) {
   const svgRef = useRef<SVGSVGElement>(null);
 
@@ -340,6 +344,7 @@ export function AlgorithmStage({
   const [nnHistory, setNnHistory] = useState<TinyNNParams[]>([]);
   const [nnMode, setNnMode] = useState<'forward' | 'backward'>('forward');
   const [nnEpoch, setNnEpoch] = useState(0);
+  const [nnActivation, setNnActivation] = useState<ActivationKind>('relu');
 
   const [playing, setPlaying] = useState(false);
 
@@ -385,13 +390,16 @@ export function AlgorithmStage({
 
   const pcaRes = useMemo(() => computePCAProjection(DEFAULT_PCA_PTS, pcaAngle), [pcaAngle]);
 
-  const nnTrace = useMemo(() => stepTinyNeuralNet(nnInputX, nnTarget, nnParams, nnLr), [nnInputX, nnTarget, nnParams, nnLr]);
+  const nnTrace = useMemo(
+    () => stepTinyNeuralNetWithAct(nnInputX, nnTarget, nnParams, nnLr, nnActivation),
+    [nnInputX, nnTarget, nnParams, nnLr, nnActivation]
+  );
   const nnLossHistory = useMemo(
     () => [
-      ...nnHistory.map((p) => stepTinyNeuralNet(nnInputX, nnTarget, p, nnLr).loss),
+      ...nnHistory.map((p) => stepTinyNeuralNetWithAct(nnInputX, nnTarget, p, nnLr, nnActivation).loss),
       nnTrace.loss,
     ],
-    [nnHistory, nnInputX, nnTarget, nnLr, nnTrace.loss]
+    [nnHistory, nnInputX, nnTarget, nnLr, nnActivation, nnTrace.loss]
   );
 
   // Build snapshot & push upward so right-hand walkthrough displays live math
@@ -415,8 +423,8 @@ export function AlgorithmStage({
         return { id: 'kmeans', points: kmPts, frame: kmCurr, prevFrame: kmPrev, maxSteps: 6 };
       case 'pca':
         return { id: 'pca', angleDeg: pcaAngle, result: pcaRes };
-      case 'neural-net':
-        return { id: 'neural-net', params: nnParams, trace: nnTrace, lr: nnLr, epoch: nnEpoch, mode: nnMode, lossHistory: nnLossHistory };
+      default:
+        return { id: 'neural-net', params: nnParams, trace: nnTrace, lr: nnLr, epoch: nnEpoch, mode: nnMode, lossHistory: nnLossHistory, activation: nnActivation };
     }
   }, [
     algo.id, linPts, linCurr, linNext, linLr,
@@ -428,12 +436,77 @@ export function AlgorithmStage({
     nbQuery, nbRes,
     kmPts, kmCurr, kmPrev,
     pcaAngle, pcaRes,
-    nnParams, nnTrace, nnLr, nnEpoch, nnMode, nnLossHistory,
+    nnParams, nnTrace, nnLr, nnEpoch, nnMode, nnLossHistory, nnActivation,
   ]);
 
   useEffect(() => {
     onLiveSnapshot(snapshot);
   }, [snapshot, onLiveSnapshot]);
+
+  // Push full diagnostic arrays & jump handlers upward for the full-width Mastery Panels
+  useEffect(() => {
+    onMasteryData({
+      id: algo.id,
+      linPts,
+      linFrames,
+      linStep,
+      linLr,
+      onJumpLinStep: (s) => { setPlaying(false); setLinStep(s); onChangeStep(Math.min(3, Math.floor((s / 24) * 4))); },
+      logPts,
+      logFrames,
+      logStep,
+      onJumpLogStep: (s) => { setPlaying(false); setLogStep(s); onChangeStep(Math.min(3, Math.floor((s / 24) * 4))); },
+      knnPts,
+      knnQuery,
+      knnK,
+      onJumpKnnK: (k) => { setPlaying(false); setKnnK(k); },
+      treePts,
+      treeAxis,
+      treeThr,
+      treeBest,
+      onJumpTreeSplit: (axis, thr) => { setPlaying(false); setTreeAxis(axis); setTreeThr(thr); },
+      boostPts: DEFAULT_BOOST_PTS,
+      boostFrames,
+      boostRound,
+      boostLr,
+      onJumpBoostRound: (r) => { setPlaying(false); setBoostRound(r); },
+      svmPts,
+      svmW1,
+      svmW2,
+      svmB,
+      nbQuery,
+      nbStats: nbRes,
+      kmPts,
+      kmFrames,
+      kmStep,
+      onJumpKmStep: (s) => { setPlaying(false); setKmStep(s); },
+      pcaPts: DEFAULT_PCA_PTS,
+      pcaAngle,
+      pcaRes,
+      onJumpPcaAngle: (deg) => { setPlaying(false); setPcaAngle(deg); },
+      nnParams,
+      nnTrace,
+      nnInputX,
+      nnTarget,
+      nnLr,
+      nnEpoch,
+      nnLossHistory,
+      nnActivation,
+      onChangeNnActivation: (kind) => { setPlaying(false); setNnActivation(kind); },
+    });
+  }, [
+    algo.id, linPts, linFrames, linStep, linLr,
+    logPts, logFrames, logStep,
+    knnPts, knnQuery, knnK,
+    treePts, treeAxis, treeThr, treeBest,
+    boostFrames, boostRound, boostLr,
+    svmPts, svmW1, svmW2, svmB,
+    nbQuery, nbRes,
+    kmPts, kmFrames, kmStep,
+    pcaAngle, pcaRes,
+    nnParams, nnTrace, nnInputX, nnTarget, nnLr, nnEpoch, nnLossHistory, nnActivation,
+    onMasteryData, onChangeStep,
+  ]);
 
   // Apply step jumps clicked from the right-hand walkthrough panel!
   useEffect(() => {
@@ -1244,12 +1317,20 @@ export function AlgorithmStage({
               <rect x="218" y="60" width="88" height="64" rx="12" fill="#1A221F" stroke={nnTrace.h1 > 0 ? '#34D399' : '#475569'} strokeWidth="2" />
               <text x="262" y="79" textAnchor="middle" fill="#94A3B8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">z₁={nnTrace.z1.toFixed(2)}</text>
               <text x="262" y="99" textAnchor="middle" fill={nnTrace.h1 > 0 ? '#6EE7B7' : '#64748B'} fontSize="13" fontWeight="600" fontFamily="JetBrains Mono, monospace">h₁={nnTrace.h1.toFixed(2)}</text>
-              <text x="262" y="114" textAnchor="middle" fill="#64748B" fontSize="9" fontFamily="DM Sans, sans-serif">ReLU {nnTrace.dh1 === 1 ? 'ON' : 'OFF'}</text>
+              <text x="262" y="114" textAnchor="middle" fill="#64748B" fontSize="9" fontFamily="DM Sans, sans-serif">
+                {nnActivation === 'relu'
+                  ? `RELU ${nnTrace.dh1 === 1 ? 'ON' : 'FLAT'}`
+                  : `${nnActivation.toUpperCase()} σ′=${nnTrace.dh1.toFixed(2)}`}
+              </text>
 
               <rect x="218" y="192" width="88" height="64" rx="12" fill="#1A221F" stroke={nnTrace.h2 > 0 ? '#34D399' : '#475569'} strokeWidth="2" />
               <text x="262" y="211" textAnchor="middle" fill="#94A3B8" fontSize="9.5" fontFamily="JetBrains Mono, monospace">z₂={nnTrace.z2.toFixed(2)}</text>
               <text x="262" y="231" textAnchor="middle" fill={nnTrace.h2 > 0 ? '#6EE7B7' : '#64748B'} fontSize="13" fontWeight="600" fontFamily="JetBrains Mono, monospace">h₂={nnTrace.h2.toFixed(2)}</text>
-              <text x="262" y="246" textAnchor="middle" fill="#64748B" fontSize="9" fontFamily="DM Sans, sans-serif">ReLU {nnTrace.dh2 === 1 ? 'ON' : 'OFF'}</text>
+              <text x="262" y="246" textAnchor="middle" fill="#64748B" fontSize="9" fontFamily="DM Sans, sans-serif">
+                {nnActivation === 'relu'
+                  ? `RELU ${nnTrace.dh2 === 1 ? 'ON' : 'FLAT'}`
+                  : `${nnActivation.toUpperCase()} σ′=${nnTrace.dh2.toFixed(2)}`}
+              </text>
 
               <circle cx="428" cy="158" r="30" fill="#102922" stroke="#34D399" strokeWidth="2.2" />
               <text x="428" y="152" textAnchor="middle" fill="#6EE7B7" fontSize="10" fontFamily="DM Sans, sans-serif">Guess ŷ</text>
@@ -1265,7 +1346,7 @@ export function AlgorithmStage({
                   : `→ Forward pass active · Step ${nnEpoch} · Target ${nnTarget.toFixed(1)}`}
               </text>
               <text x="280" y="295" textAnchor="middle" fill="#94A3B8" fontSize="10.5" fontFamily="DM Sans, sans-serif">
-                Inactive ReLU neurons output 0.00 and block gradient blame cleanly
+                Flat activation slopes block or shrink gradient blame from flowing backward
               </text>
             </>
           )}
