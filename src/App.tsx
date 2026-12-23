@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { AlgorithmsLabView } from './components/algorithms/AlgorithmsLabView';
+import { FoundationsMapView } from './components/shell/FoundationsMapView';
 import { GlossaryDrawer } from './components/shell/GlossaryDrawer';
 import { LessonWorkspaceLayout } from './components/shell/LessonWorkspaceLayout';
 import { SkillTreeView } from './components/shell/SkillTreeView';
@@ -406,9 +407,10 @@ export default function App() {
     const v = p.get('view');
     if (v === 'tree') return 'tree';
     if (v === 'algorithms') return 'algorithms';
+    if (v === 'foundations') return 'foundations';
     return 'lesson';
   });
-  const [initialAlgoId] = useState<string | null>(() => {
+  const [selectedAlgoId, setSelectedAlgoId] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null;
     return new URLSearchParams(window.location.search).get('algo');
   });
@@ -423,7 +425,7 @@ export default function App() {
     }
   }, [setActiveLesson]);
 
-  // Global Cmd/Ctrl + K shortcut for glossary drawer
+  // Global Cmd/Ctrl + K shortcut for glossary drawer + event hook for Foundations Map view
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -431,13 +433,27 @@ export default function App() {
         setGlossaryOpen((open) => !open);
       }
     }
+    function onOpenFoundations() {
+      setView('foundations');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('open-foundations', onOpenFoundations);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('open-foundations', onOpenFoundations);
+    };
   }, []);
 
   function handleOpenLesson(id: number) {
     setActiveLesson(id);
     setView('lesson');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleOpenAlgorithm(algoId: string) {
+    setSelectedAlgoId(algoId);
+    setView('algorithms');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -462,8 +478,13 @@ export default function App() {
           />
         ) : view === 'algorithms' ? (
           <AlgorithmsLabView
-            initialAlgorithmId={initialAlgoId}
+            initialAlgorithmId={selectedAlgoId}
             onOpenLesson={handleOpenLesson}
+          />
+        ) : view === 'foundations' ? (
+          <FoundationsMapView
+            onOpenLesson={handleOpenLesson}
+            onOpenAlgorithm={handleOpenAlgorithm}
           />
         ) : (
           <SkillTreeView
@@ -477,6 +498,10 @@ export default function App() {
       <GlossaryDrawer
         open={glossaryOpen}
         onClose={() => setGlossaryOpen(false)}
+        onOpenFoundations={() => {
+          setView('foundations');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
       />
     </div>
   );

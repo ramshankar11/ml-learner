@@ -1,6 +1,6 @@
 import { Search } from 'lucide-react';
 
-export type ActiveView = 'lesson' | 'algorithms' | 'tree';
+export type ActiveView = 'lesson' | 'algorithms' | 'foundations' | 'tree';
 
 interface TopBarProps {
   activeView: ActiveView;
@@ -24,7 +24,7 @@ export function TopBar({ activeView, onChangeView, onOpenGlossary }: TopBarProps
         {/* Zone 2: Clean text navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="flex h-full items-center gap-4 sm:gap-7 text-xs sm:text-sm font-medium"
+          className="flex h-full items-center gap-3.5 sm:gap-6 lg:gap-7 text-xs sm:text-sm font-medium"
         >
           <button
             type="button"
@@ -52,6 +52,21 @@ export function TopBar({ activeView, onChangeView, onOpenGlossary }: TopBarProps
           >
             Algorithms
             {activeView === 'algorithms' && (
+              <span className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#60A5FA]" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onChangeView('foundations')}
+            className={`relative h-full inline-flex items-center whitespace-nowrap shrink-0 transition-colors ${
+              activeView === 'foundations'
+                ? 'text-white'
+                : 'text-[#94A3B8] hover:text-[#E6EBF5]'
+            }`}
+          >
+            Foundations
+            {activeView === 'foundations' && (
               <span className="absolute left-0 right-0 bottom-0 h-[2px] bg-[#60A5FA]" />
             )}
           </button>

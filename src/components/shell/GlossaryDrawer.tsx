@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, X } from 'lucide-react';
+import { ArrowRight, Search, X } from 'lucide-react';
 import {
   type GlossaryEntry,
   ROLE_COLORS,
@@ -9,11 +9,12 @@ import {
 interface GlossaryDrawerProps {
   open: boolean;
   onClose: () => void;
+  onOpenFoundations: () => void;
 }
 
 type FilterCat = 'All' | GlossaryEntry['category'];
 
-export function GlossaryDrawer({ open, onClose }: GlossaryDrawerProps) {
+export function GlossaryDrawer({ open, onClose, onOpenFoundations }: GlossaryDrawerProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<FilterCat>('All');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -57,7 +58,7 @@ export function GlossaryDrawer({ open, onClose }: GlossaryDrawerProps) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search any symbol or idea (e.g., ∑, ln, argmax, slope, overflow)..."
+            placeholder="Search any symbol or idea (e.g., ∑, ∇, Bayes, entropy, slope)..."
             className="w-full bg-transparent text-sm text-[#F1F5F9] placeholder:text-[#64748B] focus:outline-none"
           />
           <button
@@ -88,14 +89,14 @@ export function GlossaryDrawer({ open, onClose }: GlossaryDrawerProps) {
             ))}
           </div>
           <span className="text-xs text-[#64748B] tabular-nums">
-            {results.length === 1 ? '1 entry' : `${results.length} entries`} · Ctrl/⌘+K · Esc to close
+            {results.length === 1 ? '1 entry' : `${results.length} entries`} · Ctrl/⌘+K · Esc
           </span>
         </div>
 
         <div className="overflow-y-auto divide-y divide-[#1A2334] px-4">
           {results.length === 0 ? (
             <div className="py-12 text-center text-sm text-[#94A3B8]">
-              No matching symbols or concepts for “{query}”. Try searching “e”, “∑”, “slope”, or “log”.
+              No matching symbols or concepts for “{query}”. Try searching “∇”, “∑”, “Bayes”, or “slope”.
             </div>
           ) : (
             results.map((item) => {
@@ -133,6 +134,23 @@ export function GlossaryDrawer({ open, onClose }: GlossaryDrawerProps) {
               );
             })
           )}
+        </div>
+
+        <div className="px-4 py-2.5 border-t border-[#1A2334] bg-[#0D131F] flex items-center justify-between gap-3">
+          <span className="text-xs text-[#94A3B8]">
+            Want the full big picture from math foundations to modern AI?
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onOpenFoundations();
+            }}
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#6EE7B7] hover:text-[#A7F3D0] transition-colors whitespace-nowrap shrink-0"
+          >
+            Open Foundations Map
+            <ArrowRight className="w-3 h-3" />
+          </button>
         </div>
       </div>
     </div>

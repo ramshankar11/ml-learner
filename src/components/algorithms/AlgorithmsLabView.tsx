@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, GitCompare, Layers } from 'lucide-react';
+import { ArrowRight, BookOpen, GitCompare, Layers, Sparkles } from 'lucide-react';
 import {
   ALGORITHM_FAMILIES,
   ALGORITHMS_CATALOG,
@@ -330,14 +330,24 @@ export function AlgorithmsLabView({
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => onOpenLesson(activeAlgo.linkedLessonId)}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#111724] border border-[#243249] text-xs font-medium text-[#93C5FD] hover:text-white hover:border-[#60A5FA]/60 transition-colors whitespace-nowrap shrink-0"
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              Open {activeAlgo.linkedLessonLabel}
-            </button>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent('open-foundations'))}
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#0E1A16] border border-[#1E4638] text-xs font-medium text-[#6EE7B7] hover:text-[#A7F3D0] hover:border-[#34D399]/60 transition-colors whitespace-nowrap shrink-0"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                Foundations Map
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenLesson(activeAlgo.linkedLessonId)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#111724] border border-[#243249] text-xs font-medium text-[#93C5FD] hover:text-white hover:border-[#60A5FA]/60 transition-colors whitespace-nowrap shrink-0"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                Open {activeAlgo.linkedLessonLabel}
+              </button>
+            </div>
           </header>
 
           {/* First-Glance Data Introduction & Record-by-Record Formula Pipeline */}
