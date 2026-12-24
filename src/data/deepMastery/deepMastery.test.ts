@@ -72,7 +72,7 @@ test('Foundations Map balances 12 core building blocks evenly across 3 pillars',
     assert.ok(block.modernAIUsage.length > 30, `Block ${block.id} modernAIUsage too short`);
     for (const ex of block.examples) {
       if (ex.lessonId !== undefined) {
-        assert.ok(ex.lessonId >= 1 && ex.lessonId <= 56, `Invalid lessonId ${ex.lessonId}`);
+        assert.ok(CURRICULUM.some(l=>l.id===ex.lessonId), `Invalid lessonId ${ex.lessonId}`);
       }
     }
   }
@@ -87,7 +87,7 @@ test('Modern AI Bridges and Self-Check cover all 4 areas with valid lesson links
     assert.ok(bridge.mathPipeline.length >= 4, `${bridge.id}: needs >=4 pipeline steps`);
     assert.ok(bridge.prerequisiteLessons.length >= 3, `${bridge.id}: needs >=3 prereqs`);
     for (const lid of bridge.prerequisiteLessons) {
-      assert.ok(lid >= 1 && lid <= 56, `${bridge.id}: invalid lesson ${lid}`);
+      assert.ok(CURRICULUM.some(l=>l.id===lid), `${bridge.id}: invalid lesson ${lid}`);
     }
   }
 
@@ -96,7 +96,7 @@ test('Modern AI Bridges and Self-Check cover all 4 areas with valid lesson links
     assert.ok(q.prompt.length > 20, `${q.id}: prompt too short`);
     assert.ok(q.hint.length > 15, `${q.id}: hint too short`);
     assert.ok(q.modelAnswer.length > 40, `${q.id}: modelAnswer too short`);
-    assert.ok(q.linkedLessonId >= 1 && q.linkedLessonId <= 56, `${q.id}: invalid lesson link`);
+    assert.ok(CURRICULUM.some(l=>l.id===q.linkedLessonId), `${q.id}: invalid lesson link`);
   }
 });
 

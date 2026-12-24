@@ -45,7 +45,7 @@ export function useLesson55Content(props: Phase1LessonProps) {
           Backpropagation multiplies one local slope per layer all the way back through the network—just like a 10-person game of telephone! If every person whispers at <strong>half volume (0.5×)</strong>, the message hits person #10 at <span className="font-mono">0.5¹⁰ ≈ 0.001</span> (completely <strong>vanished!</strong>). If everyone shouts at <strong>1.5× volume</strong>, it explodes to <strong>57× static</strong>!
         </p>
         <p className="text-[15px] leading-relaxed text-[#CBD5E1]">
-          To keep deep networks trainable, engineers place <MathSymbol symbolId="gradientFlow" label="LayerNorm" /> between layers—literally reusing the z-score (<span className="font-mono">(x − μ) / σ</span>) from Lesson 29 to reset every layer smoothly back to <strong>mean 0, spread 1</strong>!
+          To keep deep networks trainable, engineers place <MathSymbol symbolId="gradientFlow" label="LayerNorm" /> between layers—literally reusing the z-score (<span className="font-mono">(x − μ) / σ</span>) from Lesson 29 across features of each example. Before learned scaling and shifting, the result has mean zero and approximately unit spread when variance is large compared with ε. Constant features normalize to zero.
         </p>
       </section>
 

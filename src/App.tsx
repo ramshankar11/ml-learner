@@ -248,6 +248,8 @@ function ActiveLessonHost({
   onPass,
   onSelectLesson,
   onOpenTree,
+  onSolve,
+  solved,
   completedLessons,
 }: {
   lessonId: number;
@@ -255,6 +257,8 @@ function ActiveLessonHost({
   onPass: () => void;
   onSelectLesson: (id: number) => void;
   onOpenTree: () => void;
+  onSolve: () => void;
+  solved: boolean;
   completedLessons: number[];
 }) {
   const nextId = getAdjacentLesson(lessonId, 1)?.id;
@@ -279,6 +283,7 @@ function ActiveLessonHost({
       completedLessons={completedLessons}
       onSelectLesson={onSelectLesson}
       onOpenTree={onOpenTree}
+      onSolve={onSolve} solved={solved}
       narrative={current.narrative}
       sandbox={current.sandbox}
     />
@@ -408,7 +413,7 @@ function ActiveLessonHost({
 }
 
 export default function App() {
-  const { progress, setActiveLesson, markChallengePassed } = useProgress();
+  const { progress, setActiveLesson, markChallengePassed, markCalculationPassed } = useProgress();
   const [view, setView] = useState<ActiveView>(() => {
     if (typeof window === 'undefined') return 'lesson';
     const p = new URLSearchParams(window.location.search);
@@ -424,14 +429,39 @@ export default function App() {
   });
   const [glossaryOpen, setGlossaryOpen] = useState(false);
 
-  // Support deep linking to any active lesson on initial load
   useEffect(() => {
-    const p = new URLSearchParams(window.location.search);
-    const reqLesson = Number(p.get('lesson'));
-    if (getLessonById(reqLesson)?.status === 'active') {
-      setActiveLesson(reqLesson);
+    function restore() {
+      const p = new URLSearchParams(window.location.search);
+      const lesson = Number(p.get('lesson'));
+      const tab = p.get('view');
+      if (getLessonById(lesson)) setActiveLesson(lesson);
+      setView(tab === 'tree' || tab === 'algorithms' || tab === 'foundations' ? tab : 'lesson');
+      setSelectedAlgoId(p.get('algo'));
+      setGlossaryOpen(false);
     }
+    restore();
+    window.addEventListener('popstate', restore);
+    return () => window.removeEventListener('popstate', restore);
   }, [setActiveLesson]);
+
+  function navigate(tab: ActiveView, id = progress.activeLessonId, algorithm = selectedAlgoId) {
+    const url = new URL(window.location.href);
+    // Keep a concrete lesson in the history entry even on a first visit without a query.
+    if (view === 'lesson' && !url.searchParams.has('lesson')) {
+      url.searchParams.set('lesson', String(progress.activeLessonId));
+      history.replaceState(null, '', url);
+    }
+    url.searchParams.set('lesson', String(id));
+    if (tab === 'lesson') url.searchParams.delete('view');
+    else url.searchParams.set('view', tab);
+    if (tab === 'algorithms' && algorithm) url.searchParams.set('algo', algorithm);
+    else url.searchParams.delete('algo');
+    if (url.href !== window.location.href) history.pushState(null, '', url);
+    setActiveLesson(id);
+    setView(tab);
+    setGlossaryOpen(false);
+    window.scrollTo({top:0,behavior:'instant'});
+  }
 
   // Global Cmd/Ctrl + K shortcut for glossary drawer + event hook for Foundations Map view
   useEffect(() => {
@@ -442,8 +472,7 @@ export default function App() {
       }
     }
     function onOpenFoundations() {
-      setView('foundations');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      navigate('foundations');
     }
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('open-foundations', onOpenFoundations);
@@ -451,25 +480,22 @@ export default function App() {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('open-foundations', onOpenFoundations);
     };
-  }, []);
+  }, [view, progress.activeLessonId, selectedAlgoId]);
 
   function handleOpenLesson(id: number) {
-    setActiveLesson(id);
-    setView('lesson');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigate('lesson',id);
   }
 
   function handleOpenAlgorithm(algoId: string) {
     setSelectedAlgoId(algoId);
-    setView('algorithms');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    navigate('algorithms',progress.activeLessonId,algoId);
   }
 
   return (
     <div className="min-h-screen bg-[#0A0E16] text-[#E6EBF5]">
       <TopBar
         activeView={view}
-        onChangeView={setView}
+        onChangeView={tab=>navigate(tab)}
         onOpenGlossary={() => setGlossaryOpen(true)}
       />
 
@@ -478,10 +504,12 @@ export default function App() {
           <ActiveLessonHost
             key={`lesson-${progress.activeLessonId}`}
             lessonId={progress.activeLessonId}
-            isPassed={progress.passedChallenges.includes(progress.activeLessonId)}
+            isPassed={progress.completedLessons.includes(progress.activeLessonId)}
+            solved={progress.passedCalculations.includes(progress.activeLessonId)}
+            onSolve={()=>markCalculationPassed(progress.activeLessonId)}
             onPass={() => markChallengePassed(progress.activeLessonId)}
-            onSelectLesson={setActiveLesson}
-            onOpenTree={() => setView('tree')}
+            onSelectLesson={handleOpenLesson}
+            onOpenTree={() => navigate('foundations')}
             completedLessons={progress.completedLessons}
           />
         ) : view === 'algorithms' ? (
@@ -491,12 +519,14 @@ export default function App() {
           />
         ) : view === 'foundations' ? (
           <FoundationsMapView
+            passedCalculations={progress.passedCalculations}
             completedLessons={progress.completedLessons}
             onOpenLesson={handleOpenLesson}
             onOpenAlgorithm={handleOpenAlgorithm}
           />
         ) : (
           <SkillTreeView
+            passedCalculations={progress.passedCalculations}
             completedLessons={progress.completedLessons}
             activeLessonId={progress.activeLessonId}
             onOpenLesson={handleOpenLesson}
@@ -507,10 +537,8 @@ export default function App() {
       <GlossaryDrawer
         open={glossaryOpen}
         onClose={() => setGlossaryOpen(false)}
-        onOpenFoundations={() => {
-          setView('foundations');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }}
+        onOpenLesson={handleOpenLesson}
+        onOpenFoundations={() => navigate('foundations')}
       />
     </div>
   );

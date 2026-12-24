@@ -72,14 +72,14 @@ export const DEEP_MASTERY_P7_P8: Record<number, DeepMasterySpec> = {
       {
         symbol: '(yᵢ − ŷᵢ)²',
         whyItIsHere:
-          'Makes positive and negative misses both positive, creates a single smooth upward bowl (unique global best!), heavily penalizes giant misses, and corresponds to Gaussian MLE noise.',
+          'Squaring removes sign cancellation. With independent design columns the least-squares minimum is unique. Duplicated columns can give many equally good weights.',
         ifRemoved:
           'Without squaring, a +10 miss and −10 miss cancel to 0—claiming a terrible flat line has zero total error.',
       },
       {
         symbol: 'w* = (XᵀX)⁻¹ Xᵀy',
         whyItIsHere:
-          'The closed-form Normal Equation that jumps straight to the bottom of the squared-error bowl by setting its gradient to zero—projecting y orthogonally onto the column space of X!',
+          'For a full-column-rank design X, setting the gradient to zero gives XᵀXw=Xᵀy. Only then can we invert XᵀX this way. Include a column of ones for the intercept.',
         ifRemoved:
           'Without solving (or running gradient descent), you would have to guess slopes by hand.',
       },
@@ -100,7 +100,7 @@ export const DEEP_MASTERY_P7_P8: Record<number, DeepMasterySpec> = {
       'R² = 1 − (0.17 / 4.67) = 1 − 0.036 = 0.964! The line explains 96.4% of the variation in y.',
     ],
     sayOutLoud:
-      'Linear regression drops a straight line through data by minimizing the sum of squared vertical gaps, which creates a smooth single bowl with one unique best answer. R² compares those squared gaps against always guessing the plain average—telling you what percentage of the wobble your line explained.',
+      'Linear regression drops a straight line through data by minimizing the sum of squared vertical gaps, which gives a convex loss. The predictions on the training rows can be unique even when the weights are not. R² compares those squared gaps against always guessing the plain average—telling you what percentage of the wobble your line explained.',
     misconception: {
       myth: 'High R² (like 0.95) always proves a straight line is the right model.',
       truth:

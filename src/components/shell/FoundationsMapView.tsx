@@ -9,6 +9,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { getLessonById } from '../../data/curriculum';
+import { ReviewLinks } from '../engine/ReviewLinks';
+import { BLOCK_ROUTES, CHECK_ROUTES, MODERN_ROUTES } from '../../data/studyRoutes';
 import { CurriculumRoadmap } from './CurriculumRoadmap';
 import {
   type FoundationPillar,
@@ -22,6 +24,7 @@ import {
 export type FoundationsTab = 'roadmap' | 'blocks' | 'modern' | 'check';
 
 interface FoundationsMapViewProps {
+  passedCalculations: number[];
   completedLessons: number[];
   onOpenLesson: (lessonId: number) => void;
   onOpenAlgorithm: (algoId: string) => void;
@@ -36,7 +39,7 @@ type CheckFilter = 'All' | SelfCheckQuestion['pillar'];
 export function FoundationsMapView({
   onOpenLesson,
   onOpenAlgorithm,
-  completedLessons,
+  completedLessons, passedCalculations,
 }: FoundationsMapViewProps) {
   const [tab, setTab] = useState<FoundationsTab>('roadmap');
 
@@ -163,7 +166,7 @@ export function FoundationsMapView({
       </div>
 
       {/* TAB 1: 12 Balanced Core Building Blocks */}
-      {tab === 'roadmap' && <CurriculumRoadmap completedLessons={completedLessons} onOpenLesson={onOpenLesson} />}
+      {tab === 'roadmap' && <CurriculumRoadmap passedCalculations={passedCalculations} completedLessons={completedLessons} onOpenLesson={onOpenLesson} />}
 
       {tab === 'blocks' && (
         <div className="space-y-5">
@@ -306,6 +309,7 @@ export function FoundationsMapView({
                 <div className="pt-3 border-t border-[#1E293B] text-[13px] leading-relaxed">
                   <span className="font-semibold text-[#6EE7B7]">In modern AI today: </span>
                   <span className="text-[#CBD5E1]">{activeBlock.modernAIUsage}</span>
+                  <ReviewLinks ids={BLOCK_ROUTES[activeBlock.id]} onOpenLesson={onOpenLesson}/>
                 </div>
               </article>
             )}
@@ -447,7 +451,11 @@ export function FoundationsMapView({
 
                 <div className="pt-3 border-t border-[#1E293B] space-y-2">
                   <div className="text-xs font-medium text-[#94A3B8]">
-                    Jump straight to the prerequisite lessons
+                    Study the topic
+                  </div>
+                  <ReviewLinks ids={MODERN_ROUTES[activeBridge.id]} onOpenLesson={onOpenLesson}/>
+                  <div className="text-xs font-medium text-[#94A3B8]">
+                    Review the underlying math
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {activeBridge.prerequisiteLessons.map((lid) => {
@@ -583,6 +591,7 @@ export function FoundationsMapView({
                     </p>
                   )}
 
+                  <ReviewLinks ids={CHECK_ROUTES[item.id].filter(id=>id!==item.linkedLessonId)} onOpenLesson={onOpenLesson}/>
                   <div className="pt-2 border-t border-[#1A2334] flex flex-wrap items-center gap-3 text-xs">
                     <button
                       type="button"

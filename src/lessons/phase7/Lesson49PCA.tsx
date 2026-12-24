@@ -46,7 +46,7 @@ export function useLesson49Content(props: Phase1LessonProps) {
       label: 'Fraction of original spread (information) preserved',
       latex: `\\frac{\\text{Var}(u^\\top X)}{\\text{Total Var}} = \\textcolor{#34D399}{${keptPct.toFixed(1)}\\%}`,
       explanation: 'Rotate until that hits ~97% (around 33°)—you just discovered PC1, the main eigenvector of the covariance matrix!',
-      symbols: ['pca', 'eigenvector'],
+      symbols: ['pca', 'eigen'],
     },
   ];
 

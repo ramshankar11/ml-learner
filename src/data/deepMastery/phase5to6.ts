@@ -16,12 +16,12 @@ export const DEEP_MASTERY_P5_P6: Record<number, DeepMasterySpec> = {
         whyItIsHere:
           'Balances the histogram like a seesaw—it is the exact point where the sum of left distances equals the sum of right distances (and minimizes squared error).',
         ifRemoved:
-          'Without knowing the balance point, you cannot center features, measure variance, or compute linear regression residuals.',
+          'Without the mean you need another reference for centering. A regression residual needs only an observation and its prediction.',
       },
       {
         symbol: 'median (50th %)',
         whyItIsHere:
-          'Splits sorted values strictly in half so half sit below and half sit above—ignoring how extreme the richest or weirdest outlier is.',
+          'At least half the observations are at or below the median and at least half at or above. This also works with ties.',
         ifRemoved:
           'One billionaire walking into a coffee shop sends average wealth from $40k to $50M while nobody in the room got richer.',
       },
@@ -97,7 +97,7 @@ export const DEEP_MASTERY_P5_P6: Record<number, DeepMasterySpec> = {
       'Suppose true population values sit centered at μ = 10, and you grab just 2 points: [12, 14].',
       'True squared gaps from μ = 10: (12−10)² + (14−10)² = 4 + 16 = 20 → average 20/2 = 10.',
       'Pretend you do NOT know μ = 10, so you use sample mean x̄ = 13. Gaps from x̄: (12−13)² + (14−13)² = 1 + 1 = 2 (way smaller!).',
-      'Dividing by N = 2 gives 1.0 (terribly too small!). Dividing by N−1 = 1 gives 2.0 (closer, and across all possible samples the average hits the exact true variance!).',
+      'Dividing by 2 gives 1. Dividing by 2−1 gives 2. Neither result tells us the unknown population variance exactly. Under independent, identical sampling the second method is correct on average over repeated samples.',
       'Bonus z-score check: if exam mean = 70, std = 10, a score of 90 has z = (90−70)/10 = +2.0 standard deviations above average.',
     ],
     sayOutLoud:

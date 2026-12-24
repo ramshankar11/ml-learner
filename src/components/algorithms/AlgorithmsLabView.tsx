@@ -1,3 +1,5 @@
+import { ReviewLinks } from '../engine/ReviewLinks';
+import { getLessonById } from '../../data/curriculum';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArrowRight, BookOpen, GitCompare, Layers, Sparkles } from 'lucide-react';
 import {
@@ -345,10 +347,11 @@ export function AlgorithmsLabView({
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#111724] border border-[#243249] text-xs font-medium text-[#93C5FD] hover:text-white hover:border-[#60A5FA]/60 transition-colors whitespace-nowrap shrink-0"
               >
                 <BookOpen className="w-3.5 h-3.5" />
-                Open {activeAlgo.linkedLessonLabel}
+                Open Lesson {activeAlgo.linkedLessonId}: {getLessonById(activeAlgo.linkedLessonId)?.shortTitle}
               </button>
             </div>
           </header>
+          <ReviewLinks ids={activeAlgo.relatedLessons} onOpenLesson={onOpenLesson} />
 
           {/* First-Glance Data Introduction & Record-by-Record Formula Pipeline */}
           {activeJourney && (
@@ -765,7 +768,7 @@ export function AlgorithmsLabView({
                         onClick={() => onOpenLesson(activeAlgo.linkedLessonId)}
                         className="inline-flex items-center gap-1.5 text-sm font-medium text-[#60A5FA] hover:text-[#93C5FD] transition-colors"
                       >
-                        Study the math foundation in {activeAlgo.linkedLessonLabel}
+                        Study the math foundation in Lesson {activeAlgo.linkedLessonId}: {getLessonById(activeAlgo.linkedLessonId)?.shortTitle}
                         <ArrowRight className="w-4 h-4" />
                       </button>
                     </div>

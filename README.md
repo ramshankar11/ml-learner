@@ -4,9 +4,13 @@ A no-code learning path for understanding the mathematics, mechanisms, and pract
 
 ## How to study
 
-Open **Foundations → Study roadmap** and start from your current level. Each lesson explains the problem, the name and purpose of the concept, the complete equations and their notation, a small by-hand calculation, what the result means, and an application. Use the experiment to predict what changes when one variable moves; then solve the independent practice question before revealing the answer. The original 56 lessons also retain their detailed explanations, quizzes and algorithm-specific interactive labs.
+1. Start with **Phase 0 · Before your first formula** in Lesson 1 or **Foundations → Study roadmap**. Seven short steps use a shop bill to explain which numbers come from data, which ones the model can change, and how to measure mistakes.
+2. In each lesson, read the problem and the reason for the rule. Say what each symbol means and calculate the example on paper. Open a prerequisite in the lesson or Skill Tree if you lose a step. Later applications are previews.
+3. Predict what will change in the experiment. Use **Try a different example** to enter a number and compare your work with the solution. Revealing the solution leaves the calculation unsolved. The roadmap tracks 56 quizzes, 76 worksheet reviews and 132 independent calculations separately.
+4. Use the 11 algorithm labs and the Foundations review links to revisit concepts. Open **Before coding** in the roadmap for ten paper projects with walkthroughs and follow-up questions. Start with the house price project after Lesson 46.
+5. Try a changed example without notes. Explain the assumptions, reproduce the intermediate values, identify a failure case and describe how you would test on fresh data. Use these skills to decide when to implement the same example in code.
 
-Aim to explain a formula's inputs, outputs, assumptions, and why it is appropriate, not merely recall its name. If a step is confusing, revisit the linked prerequisite. Arithmetic, algebra, notation and variable distinctions are available in Math refreshers. A completed quiz or self-reviewed worksheet records activity, not automatically verified mastery.
+See the [lesson-by-lesson curriculum review](docs/curriculum-audit.md) for the original gaps, changes, worked explanations and verification limits.
 
 ## Curriculum (132 lessons; 18 phases)
 

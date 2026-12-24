@@ -1,6 +1,6 @@
 import { A } from './types';
 export const phase15 = [
-A(103,15,'Language Model Output Head & Next-Token Targets','Next-Token',[38,40,53,77,79,85],
+A(103,15,'Language Model Output Head & Next-Token Targets','Next-Token',[38, 40, 53, 77, 79, 85, 88],
 'How does a hidden vector become a prediction for every possible next token?',
 'The language-model (LM) head projects hidden features to vocabulary logits; causal language modeling trains predictions on shifted next-token labels.',
 [[String.raw`Z=HW_{out}+b,\quad p_t=\operatorname{softmax}(Z_{t,:})`,'H T×d hidden tensor, Wout d×V learned output projection, b optional bias, logits T×V. Often shares weights with embeddings.'],
@@ -31,7 +31,7 @@ A(106,15,'Parameter-Efficient Fine-Tuning: LoRA & Adapters','LoRA',[13,53,58,105
 'Low-rank adaptation (LoRA) freezes original weights and learns a low-rank additive update. Adapters are small trainable modules inserted into a network.',
 [[String.raw`W'=W+\frac{\alpha}{r}AB,\quad A\in\mathbb R^{d_{in}\times r},\quad B\in\mathbb R^{r\times d_{out}}`,'For row-vector convention, W is frozen dᵢₙ×dout, rank r is small, α controls scale. Train A and B.'],
 [String.raw`\#\theta_{train}=r(d_{in}+d_{out})`,'Count adapter weights instead of full dᵢₙdout.']],
-['W=[[1,0],[0,1]], rank 1, scale α/r=1. A column [1,2], B row [.5,−.5].','AB=[[.5,−.5],[1,−1]], W′=[[1.5,−.5],[1,0]].','Input row [2,1] gives [4,−1] instead of original [2,1]. For 100×100 and r=4, train 800 weights instead of 10,000.'],
+['Frozen W=[[1,0],[0,1]] has rank 2. Choose adapter rank r=1 and scale α/r=1. A column [1,2], B row [.5,−.5].','AB=[[.5,−.5],[1,−1]] has rank 1. W′=[[1.5,−.5],[1,0]] has determinant .5, so it still has rank 2.','Input row [2,1] gives [4,−1] instead of original [2,1]. For 100×100 and r=4, train 800 weights instead of 10,000.'],
 'LoRA updates are constrained low rank. Quantized frozen base plus LoRA is QLoRA; adapter training still needs activations and compute.',
 'Task adaptation can reduce trainable memory and allow separate adapters for different tasks.',
 'For a 256×512 projection and rank 8, how many LoRA parameters?','8×(256+512)=6144.'),

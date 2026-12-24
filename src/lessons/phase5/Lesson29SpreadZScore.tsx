@@ -14,7 +14,7 @@ const BASE = [-3, -1, 0, 1, 3];
 export function useLesson29Content(props: Phase1LessonProps) {
   const [spread, setSpread] = useState(1.2);
   const [probe, setProbe] = useState(2.5);
-  const [useBessel, setUseBessel] = useState(true);
+  const [useBessel, setUseBessel] = useState(false);
 
   const values = BASE.map((v) => Number((50 + v * spread * 5).toFixed(1)));
   const mu = mean(values);
@@ -32,13 +32,13 @@ export function useLesson29Content(props: Phase1LessonProps) {
   const unfoldSteps = [
     {
       label: `Measure average squared distance (${useBessel ? 'sample N−1' : 'population N'})`,
-      latex: `s^2 = \\frac{\\sum (x_i - \\mu)^2}{${useBessel ? 'N - 1' : 'N'}} = \\textcolor{#FBBF24}{${formatNum(v, 1)}}, \\quad s = \\sqrt{s^2} = \\textcolor{#FBBF24}{${formatNum(sd, 2)}}`,
-      explanation: `Because samples tend to hug their own average a hair too closely, dividing by N−1 (${formatNum(sdN1, 2)}) fixes the underestimate of N (${formatNum(sdN, 2)})!`,
+      latex: `${useBessel ? 's' : '\\sigma'}^2 = \\frac{\\sum (x_i - \\mu)^2}{${useBessel ? 'N - 1' : 'N'}} = \\textcolor{#FBBF24}{${formatNum(v, 1)}}, \\quad ${useBessel ? 's' : '\\sigma'} = \\sqrt{${formatNum(v,3)}} = \\textcolor{#FBBF24}{${formatNum(sd, 2)}}`,
+      explanation: `The same five points give standard deviation ${formatNum(sdN, 2)} with N and ${formatNum(sdN1, 2)} with N−1. The latter corrects bias in estimated variance under independent, identical sampling.`,
       symbols: ['varianceStd', 'sigma'],
     },
     {
       label: 'Standardize any point onto the universal z-score ruler',
-      latex: `z = \\frac{${formatNum(probeVal, 1)} - ${formatNum(mu, 1)}}{${formatNum(sd, 2)}} = \\textcolor{#60A5FA}{${formatNum(z, 2)}\\,\\sigma}`,
+      latex: `z = \\frac{${formatNum(probeVal, 1)} - ${formatNum(mu, 1)}}{${formatNum(sd, 2)}} = \\textcolor{#60A5FA}{${formatNum(z, 2)}}`,
       explanation: 'Tells you how many typical spread-steps away from average this reading sits—unit-free!',
       symbols: ['zScore'],
     },
@@ -63,10 +63,10 @@ export function useLesson29Content(props: Phase1LessonProps) {
           2. Try it in the lab
         </h2>
         <p className="text-sm leading-relaxed text-[#94A3B8]">
-          Drag the <strong className="text-[#FCD34D]">spread multiplier</strong> wider and watch the glowing ±1σ band expand around the center. Toggle between <strong>N−1 (sample)</strong> and <strong>N (population)</strong> to see why real-world datasets inflate spread slightly to avoid underestimating variation.
+          Drag the <strong className="text-[#FCD34D]">spread multiplier</strong> wider and watch the glowing ±1σ band expand around the center. Toggle between <strong>N−1 (sample)</strong> and <strong>N (population)</strong> to compare estimating variance from a sample with describing this list.
         </p>
         <p className="text-xs leading-relaxed text-[#CBD5E1] px-3.5 py-2.5 rounded-lg bg-[#0D131F] border border-[#1E293B]">
-          <strong className="text-[#6EE7B7]">Real-world AI example:</strong> Gradient descent struggles miserably on unscaled tables where salary ranges 0–200,000 and age ranges 18–80. Converting every column to z-scores turns squished canyons into smooth round bowls so models train dramatically faster!
+          <strong className="text-[#6EE7B7]">Real-world AI example:</strong> Gradient descent struggles miserably on unscaled tables where salary ranges 0–200,000 and age ranges 18–80. Standardizing nonconstant features often helps optimization, but correlations can still make the loss landscape narrow.
         </p>
       </section>
 
@@ -104,9 +104,9 @@ export function useLesson29Content(props: Phase1LessonProps) {
             passed,
             headline: passed
               ? 'Exactly — Bessel’s correction (N−1) fixes the downward bias!'
-              : 'Remember: distances to your sample mean are always slightly too small.',
+              : 'Compare the two denominators over repeated samples.',
             explanation:
-              'Since your sample mean is chosen specifically to minimize squared distance to your sampled points, dividing by N understates real-world variance. Dividing by N−1 compensates accurately.',
+              'Since your sample mean is chosen specifically to minimize squared distance to your sampled points, dividing by N tends to understate population variance on average. Dividing by N−1 removes that bias under independent, identically distributed sampling.',
           };
         }}
         isAlreadyPassed={props.isPassed}
@@ -151,7 +151,7 @@ export function useLesson29Content(props: Phase1LessonProps) {
             onClick={() => {
               setSpread(1.2);
               setProbe(2.5);
-              setUseBessel(true);
+              setUseBessel(false);
             }}
             aria-label="Reset spread lab"
             className="p-1.5 rounded-lg text-[#94A3B8] hover:text-white hover:bg-[#161E2E] transition-colors"
@@ -162,8 +162,9 @@ export function useLesson29Content(props: Phase1LessonProps) {
       </div>
 
       <div className="rounded-xl bg-[#0A0E16] border border-[#1E293B] p-5 space-y-6">
-        <div className="flex justify-between text-xs font-mono">
-          <span className="text-[#FCD34D]">std dev s = {formatNum(sd, 2)}</span>
+        <p className="text-sm text-[#c7daf0]">Lab values [{values.join(', ')}]. Both modes use these same five values. The hand example uses three different values.</p>
+        <div className="flex flex-wrap gap-2 justify-between text-xs font-mono">
+          <span className="text-[#FCD34D]">std dev {useBessel ? 's' : 'σ'} = {formatNum(sd, 2)}</span>
           <span className="text-[#94A3B8]">
             N−1: {formatNum(sdN1, 2)} vs N: {formatNum(sdN, 2)}
           </span>
@@ -208,7 +209,7 @@ export function useLesson29Content(props: Phase1LessonProps) {
 
         <div className="flex justify-between text-[10px] font-mono text-[#64748B]">
           <span>20</span>
-          <span>Emerald: mean μ = 50 · Amber zone: μ ± 1σ</span>
+          <span>Mean 50 · Amber band extends one standard deviation each way</span>
           <span>80</span>
         </div>
       </div>
