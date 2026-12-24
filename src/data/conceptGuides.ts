@@ -21,7 +21,7 @@ export const CONCEPT_GUIDES: Record<number, ConceptGuide> = {
     whyCalled:
       '"Linear" comes from Latin "linea" (a straight thread or string). The "slope" is borrowed from hillsides—how steeply a path climbs—and "intercept" comes from where the line literally intercepts (crosses) the vertical starting pole.',
     meaning:
-      'A line is the simplest pattern rule possible: start at a baseline height (intercept b), then add a fixed step (slope w) every time your input grows by 1. Together, y = wx + b describes every straight ramp in existence.',
+      'A line is the simplest pattern rule possible: start at a baseline height (intercept b), then add a fixed step (slope w) every time your input grows by 1. Together, y = wx + b describes every nonvertical straight line in the plane.',
     whatItAchieves:
       'It gives AI its simplest trainable model: two knobs (w for sensitivity, b for baseline offset) that can turn raw measurements like house size into price predictions while cleanly measuring each prediction’s error gap.',
     friendSummary:
@@ -63,7 +63,7 @@ export const CONCEPT_GUIDES: Record<number, ConceptGuide> = {
     meaning:
       'Real computers only have finite bits per number (like a 64-bit box). Multiplying 500 probabilities like 0.2 gives 0.2⁵⁰⁰ ≈ 0.0, erasing all information, while computing e¹⁰⁰⁰ overflows past ~1.8 × 10³⁰⁸ into Infinity.',
     whatItAchieves:
-      'Working in log space turns vanishing multiplications into safe sums, and subtracting the largest score before calling exp() keeps every exponent ≤ 0—guaranteeing rock-solid, mathematically identical Softmax and likelihoods.',
+      'Working in log space turns vanishing multiplications into safer sums. Subtracting the largest finite score before exp() keeps every exponent ≤ 0 and preserves softmax in exact arithmetic.',
     friendSummary:
       'Think of subtracting the tallest friend’s height before measuring differences: the gaps stay identical, yet no number ever spills off your ruler.',
   },
@@ -143,7 +143,7 @@ export const CONCEPT_GUIDES: Record<number, ConceptGuide> = {
     whyCalled:
       '"Transpose" comes from Latin "transponere" (to place across)—you flip rows across the diagonal into columns. "Hadamard" is named after Jacques Hadamard for element-by-element multiplying (⊙). "Broadcasting" mirrors radio broadcasting: one small row or column is silently stretched across every matching copy.',
     meaning:
-      'Transpose (Aᵀ) rotates a table’s layout without altering any values; Hadamard (A ⊙ B) multiplies matching cells pairwise instead of mixing rows and columns; broadcasting repeats a slim vector across a whole grid automatically.',
+      'Transpose (Aᵀ) swaps a table’s rows and columns without altering any values; Hadamard (A ⊙ B) multiplies matching cells pairwise instead of mixing rows and columns; broadcasting repeats a slim vector across a whole grid automatically.',
     whatItAchieves:
       'These three everyday shape tools stop dimension errors dead in their tracks—powering attention dot-product alignment (Q Kᵀ), gating/masking cells (⊙), and adding one bias vector to an entire batch at once.',
     friendSummary:
@@ -197,7 +197,7 @@ export const CONCEPT_GUIDES: Record<number, ConceptGuide> = {
     meaning:
       'When a matrix warps space, most arrows knock sideways off their original line. Eigenvectors are the rare directions that stay glued along their exact same line—only stretching or shrinking by a single number called their eigenvalue (λ).',
     whatItAchieves:
-      'It exposes the true hidden skeleton of a matrix: finding which directions grow explosively (λ > 1), vanish (λ < 1), or carry the widest spread of real-world data (PCA).',
+      'It exposes the true hidden skeleton of a matrix: finding which directions grow explosively (|λ| > 1), shrink (|λ| < 1), or carry the widest spread of real-world data (PCA).',
     friendSummary:
       'Picture spinning a globe: almost every city swings in a circle, yet the North–South axle stays pointed along its exact same line—that’s the eigenvector.',
   },

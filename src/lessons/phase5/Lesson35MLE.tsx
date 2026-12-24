@@ -54,7 +54,7 @@ export function useLesson35Content(props: Phase1LessonProps) {
           You flip a mystery coin 10 times and get <strong>7 heads and 3 tails</strong>. Could it be a fair coin (50/50)? Sure, maybe. What knob setting makes your <em>actual observed flips</em> look the least surprising?
         </p>
         <p className="text-[15px] leading-relaxed text-[#CBD5E1]">
-          <MathSymbol symbolId="mle" label="Maximum Likelihood (MLE)" /> simply tests every possible knob value and picks the exact top of the hill—here, <span className="font-mono text-[#6EE7B7]">p = 0.70</span>!
+          <MathSymbol symbolId="mle" label="Maximum Likelihood (MLE)" /> defines the best knob value as the one that maximizes the likelihood; here calculus finds the peak—here, <span className="font-mono text-[#6EE7B7]">p = 0.70</span>!
         </p>
       </section>
 
@@ -66,7 +66,7 @@ export function useLesson35Content(props: Phase1LessonProps) {
           Drag the <strong className="text-[#FCD34D]">coin bias knob (p)</strong> left and right until the amber dot sits right on the emerald peak! Then change how many heads you observed (1–9) and watch the entire likelihood mountain slide to match your evidence.
         </p>
         <p className="text-xs leading-relaxed text-[#CBD5E1] px-3.5 py-2.5 rounded-lg bg-[#0D131F] border border-[#1E293B]">
-          <strong className="text-[#6EE7B7]">Real-world AI example:</strong> Almost every model training objective in modern AI—linear regression, logistic regression, and next-token prediction—is literally MLE in disguise (flipped upside down as <em>minimizing</em> negative log-likelihood)!
+          <strong className="text-[#6EE7B7]">Real-world AI example:</strong> Logistic regression and next-token prediction commonly use MLE; least-squares regression is MLE under independent Gaussian errors of constant variance (flipped upside down as <em>minimizing</em> negative log-likelihood)!
         </p>
       </section>
 

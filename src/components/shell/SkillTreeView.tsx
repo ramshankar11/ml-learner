@@ -12,6 +12,7 @@ import {
   getLessonById,
   type LessonNode,
   PHASES,
+  ORIGINAL_LESSON_COUNT,
 } from '../../data/curriculum';
 
 interface SkillTreeViewProps {
@@ -127,13 +128,13 @@ export function SkillTreeView({
       <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
         <div>
           <p className="text-xs text-[#94A3B8] mb-1">
-            8 phases · 56 sequential lessons · All 8 phases interactive now ({activeDone}/{activeTotal} done)
+            {PHASES.length} phases · {activeTotal} lessons ({activeDone}/{activeTotal} done)
           </p>
           <h1 className="font-display text-2xl sm:text-3xl font-semibold text-[#F1F5F9]">
             Foundations Dependency Map
           </h1>
           <p className="text-sm text-[#94A3B8] mt-1 max-w-2xl">
-            Drag to pan, scroll to zoom, and click any lesson to inspect its sources and prerequisite links. All 56 lessons across Phases 1–8 open directly into interactive labs.
+            Drag to pan, scroll to zoom, and click any lesson to inspect its sources and prerequisite links. Phases 1–8 include original interactive labs; later phases include worked examples and paper-practice worksheets.
           </p>
         </div>
 
@@ -179,7 +180,7 @@ export function SkillTreeView({
               : 'bg-[#111724] text-[#94A3B8] border border-[#1E293B] hover:text-white'
           }`}
         >
-          All 8 phases
+          All {PHASES.length} phases
         </button>
         {PHASES.map((phase) => (
           <button
@@ -253,7 +254,7 @@ export function SkillTreeView({
                   className={`absolute transition-opacity ${dimmed ? 'opacity-30' : 'opacity-100'}`}
                 >
                   <p className="text-[11px] font-medium text-[#60A5FA] tabular-nums">
-                    Phase {phase.id} · {isInteractive ? 'Interactive' : 'Upcoming'}
+                    Phase {phase.id} · {isInteractive ? (phase.id <= 8 ? 'Interactive' : 'Study & practice') : 'Upcoming'}
                   </p>
                   <p className="font-display text-sm font-semibold text-[#F1F5F9] truncate">
                     {phase.shortTitle}
@@ -439,7 +440,7 @@ export function SkillTreeView({
                   onClick={() => onOpenLesson(selectedNode.id)}
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#60A5FA] text-[#08101C] text-sm font-semibold hover:bg-[#93C5FD] transition-colors"
                 >
-                  Open Interactive Lesson
+                  {selectedNode.id <= ORIGINAL_LESSON_COUNT ? 'Open interactive lesson' : 'Open study lesson'}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               ) : (

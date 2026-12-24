@@ -90,7 +90,7 @@ export function useLesson56Content(props: Phase1LessonProps) {
         <WhyAndLaterCard
           naiveWay="Training a deep network for 500 epochs with every neuron always switched ON."
           whyItBreaks="Neurons co-adapt into fragile memorization shortcuts that score 0.01 training loss and fail badly on unseen user data."
-          laterTopics="Completes all 8 phases (56/56 foundations)! You’re now ready to read any deep-learning or LLM course with genuine intuition."
+          laterTopics="Completes the original eight phases. Continue with advanced optimization, model architectures, Transformers and modern AI systems."
         />
       </section>
 

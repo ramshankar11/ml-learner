@@ -1,0 +1,22 @@
+import { A } from './types';
+export const phase18 = [
+A(131,18,'Capstone: Forward Pass to Parameter Update','Training by Hand',[2,10,29,38,40,42,53,54,62,103],
+'Can we use a single tiny language-model output layer to connect every basic learning operation?',
+'Logits are weighted sums; softmax converts them to probabilities; cross-entropy compares with target; backward pass calculates parameter sensitivities.',
+[[String.raw`z=hW,\quad p_j=e^{z_j}/\sum_i e^{z_i},\quad L=-\ln p_y`,'h row hidden vector, W output weights, y correct token index, p predicted distribution.'],
+[String.raw`\frac{\partial L}{\partial z_j}=p_j-\mathbf1[j=y],\quad \frac{\partial L}{\partial W_{ij}}=h_i(p_j-\mathbf1[j=y])`,'Differentiate log-sum-exp minus correct logit; then chain rule to each weight.'],
+[String.raw`W'=W-\eta\nabla_W L`,'One ordinary SGD update; all gradients from old weights.']],
+['Toy hidden vector h=[2,1], W all zeros (2×2), true token 1 (first). Forward logits [0,0], probabilities [.5,.5], loss=.693.','Logit gradients [−.5,.5]. Outer product with h gives W gradients rows [−1,1] and [−.5,.5].','η=.2 gives W′ rows [.2,−.2],[.1,−.1]. New logits [.5,−.5]; p₁=e^.5/(e^.5+e^−.5)≈.731; loss≈.313.'],
+'We calculated one head update, freezing the hidden representation. In real training, gradients propagate through prior layers, embeddings and many tokens.',
+'The same chain of operations is used for next-token learning at scale. You can now explain the forward/backward boundary and what changes.',
+'With h=[1,1], zero head and true second token, compute gradient matrix and SGD update with η=.1.','p=[.5,.5], logit gradient [.5,−.5]. Each gradient row [.5,−.5]; each updated weight row [−.05,.05].'),
+A(132,18,'Capstone: Choosing the Right AI System','System Design',[65,70,78,86,95,102,113,115,116,117,118,120,121,122,123,124,125,126,127,128,129,130,131],
+'Can you choose an appropriate model and evaluation plan for a new problem instead of treating every AI task as an LLM task?',
+'An ML problem specifies inputs, desired output, accessible feedback, operating constraints and success criteria. Architecture, loss, optimizer, inference and evaluation have distinct roles.',
+[[String.raw`\theta^*=\arg\min_\theta L_{train}(\theta),\quad a^*=\arg\max_a\mathbb E[R|a]`,'Compare supervised parameter fitting with action selection. Real systems may use retrieval, deterministic rules or learned models without both equations.'],
+[String.raw`\mathrm{Cost}(system)=\sum_j\mathrm{resource}_j\times\mathrm{unitCost}_j`,'Illustrative operational cost calculation separate from model training loss; combine with accuracy, latency and failure costs.']],
+['Task A: predict monthly sales from tables; start with mean/linear/boosted model, use time split and MAE. If target [100,120] and predictions [90,130], MAE=10.','Task B: answer questions about policies; retrieval + LLM with citations, assess retrieval recall and answer support, rather than assume fine-tuning stores truth.','Task C: sequential inventory decisions; define state/actions/reward and compare deterministic baselines before RL; assess held-out simulation and failure costs.'],
+'Mastery means deriving useful predictions and designing evaluation, not memorizing architecture names. Some tasks are better solved with rules or simple statistics.',
+'When moving into coding, map each mathematical step to a tensor operation or subsystem, test with these small examples, then scale.',
+'For a fixed company FAQ that changes daily, choose initial RAG or pretrained-from-scratch; explain why and what to evaluate.','Start with retrieval plus existing model (or search/rules). Data can update separately; evaluate retrieval coverage, factual support, abstention, latency and security.'),
+];

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { CURRICULUM } from '../curriculum';
+import { CURRICULUM, ORIGINAL_LESSON_COUNT } from '../curriculum';
 import {
   DEEP_MASTERY,
   MODERN_AI_BRIDGES,
@@ -8,8 +8,8 @@ import {
   UNIVERSAL_AI_TRICKS,
 } from './index';
 
-test('Deep mastery covers every single lesson 1..56 with zero gaps', () => {
-  assert.equal(CURRICULUM.length, 56, 'Curriculum should have 56 lessons');
+test('Original interactive deep-mastery metadata covers lessons 1..56 with zero gaps', () => {
+  assert.equal(CURRICULUM.filter(l => l.id <= ORIGINAL_LESSON_COUNT).length, ORIGINAL_LESSON_COUNT);
   const keys = Object.keys(DEEP_MASTERY)
     .map(Number)
     .sort((a, b) => a - b);

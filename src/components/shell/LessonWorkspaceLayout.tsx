@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { CheckCircle2, ChevronLeft, ChevronRight, Map as MapIcon } from 'lucide-react';
-import { getLessonById, getLessonsForPhase, PHASES } from '../../data/curriculum';
+import { getAdjacentLesson, getLessonById, getLessonsForPhase, PHASES, ACTIVE_LESSONS, ORIGINAL_LESSON_COUNT } from '../../data/curriculum';
 import { ConceptDeepDiveCard } from '../engine/ConceptDeepDiveCard';
+import { FirstPrinciplesCard } from '../engine/FirstPrinciplesCard';
 
-const MAX_ACTIVE_LESSON = 56;
-const ACTIVE_PHASES = [1, 2, 3, 4, 5, 6, 7, 8];
+const ACTIVE_PHASES = PHASES.filter(phase => ACTIVE_LESSONS.some(lesson => lesson.phase === phase.id));
 
 interface LessonWorkspaceLayoutProps {
   lessonId: number;
@@ -27,38 +27,29 @@ export function LessonWorkspaceLayout({
   const currentPhase = current.phase;
   const phaseLessons = getLessonsForPhase(currentPhase);
   const phaseMeta = PHASES.find((p) => p.id === currentPhase) ?? PHASES[0];
-  const prevId = lessonId > 1 ? lessonId - 1 : null;
-  const nextId = lessonId < MAX_ACTIVE_LESSON ? lessonId + 1 : null;
+  const prevId = getAdjacentLesson(lessonId, -1)?.id;
+  const nextId = getAdjacentLesson(lessonId, 1)?.id;
+  const isOriginal = current.id <= ORIGINAL_LESSON_COUNT;
   const doneCount = phaseLessons.filter((l) => completedLessons.includes(l.id)).length;
+
+  function selectLesson(id: number) {
+    onSelectLesson(id);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 pb-10">
       {/* Phase Switcher (row 1) + Lesson Strip (row 2) */}
       <div className="space-y-2.5 py-3.5 border-b border-[#1A2334] mb-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex items-center p-0.5 rounded-lg bg-[#0D131F] border border-[#1E293B] overflow-x-auto max-w-full">
-            {ACTIVE_PHASES.map((pid) => {
-              const pMeta = PHASES.find((x) => x.id === pid)!;
-              const isCurr = currentPhase === pid;
-              return (
-                <button
-                  key={pid}
-                  type="button"
-                  onClick={() => {
-                    const first = getLessonsForPhase(pid)[0];
-                    if (first) onSelectLesson(first.id);
-                  }}
-                  className={`px-2 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
-                    isCurr
-                      ? 'bg-[#1E2B42] text-white'
-                      : 'text-[#94A3B8] hover:text-[#E6EBF5]'
-                  }`}
-                >
-                  P{pid}: {pMeta.shortTitle}
-                </button>
-              );
-            })}
-          </div>
+          <label className="flex items-center gap-2 text-sm text-[#CBD5E1] min-w-0 max-w-full">
+            Phase
+            <select aria-label="Select phase" value={currentPhase}
+              onChange={e => { const first = getLessonsForPhase(Number(e.target.value))[0]; if (first) selectLesson(first.id); }}
+              className="min-w-0 max-w-full rounded-lg bg-[#111724] border border-[#26354E] px-3 py-2 text-[#F1F5F9]">
+              {ACTIVE_PHASES.map(p => <option key={p.id} value={p.id}>{p.id}. {p.shortTitle}</option>)}
+            </select>
+          </label>
 
           <div className="flex items-center gap-3 text-xs text-[#94A3B8] shrink-0">
             <span className="tabular-nums">
@@ -70,7 +61,7 @@ export function LessonWorkspaceLayout({
               className="inline-flex items-center gap-1.5 text-[#60A5FA] hover:text-[#93C5FD] transition-colors whitespace-nowrap"
             >
               <MapIcon className="w-3.5 h-3.5" />
-              All 56 lessons
+              All {ACTIVE_LESSONS.length} lessons
             </button>
           </div>
         </div>
@@ -83,7 +74,7 @@ export function LessonWorkspaceLayout({
               <button
                 key={lesson.id}
                 type="button"
-                onClick={() => onSelectLesson(lesson.id)}
+                onClick={() => selectLesson(lesson.id)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors border ${
                   active
                     ? 'bg-[#60A5FA]/15 border-[#60A5FA]/50 text-white'
@@ -103,8 +94,8 @@ export function LessonWorkspaceLayout({
 
       {/* Split-Screen Interactive Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left: Scrollable Plain-English Narrative, Unfolding Math & Challenge */}
-        <article className="lg:col-span-5 xl:col-span-5 order-2 lg:order-1 space-y-7 min-w-0">
+        {/* Read the foundation before the lab on small screens. */}
+        <article className="lg:col-span-5 lg:col-start-1 lg:row-start-1 space-y-6 min-w-0">
           <header className="space-y-2.5">
             <p className="text-xs text-[#94A3B8] tabular-nums">
               Phase {currentPhase} ({phaseMeta.shortTitle}) · Lesson {current.id} · {current.origin} · {current.sourceRef}
@@ -112,30 +103,22 @@ export function LessonWorkspaceLayout({
             <h1 className="font-display text-3xl sm:text-[34px] leading-[1.12] font-semibold tracking-tight text-[#F8FAFC]">
               {current.title}
             </h1>
-            <p className="text-[15px] leading-relaxed text-[#CBD5E1] max-w-[64ch]">
-              {current.summary}
-            </p>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 text-[11px] text-[#94A3B8]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-[#60A5FA]" />
-                Inputs / Vectors
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-[#FBBF24]" />
-                Knobs / Weights
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-[#FB7185]" />
-                Errors / Slopes
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-[#34D399]" />
-                Outputs / Match
-              </span>
-            </div>
           </header>
+          <FirstPrinciplesCard key={current.id} lessonId={current.id} onSelectLesson={selectLesson} practiceInSidebar={!isOriginal} />
+        </article>
 
-          <ConceptDeepDiveCard lessonId={current.id} />
+        {/* On desktop the lab remains visible while reading; on mobile it follows the foundation. */}
+        <aside id="lesson-lab" className="lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-[76px] min-w-0 scroll-mt-32 lg:max-h-[calc(100dvh-100px)] lg:overflow-y-auto">
+          <div className="rounded-2xl bg-[#111724] border border-[#1E293B] overflow-hidden">
+            {sandbox}
+          </div>
+        </aside>
+
+        <article className="lg:col-span-5 lg:col-start-1 lg:row-start-2 space-y-7 min-w-0">
+          {isOriginal && <details className="rounded-xl border border-[#243249] bg-[#0D131F] p-4">
+            <summary className="cursor-pointer font-medium text-[#93C5FD]">Go deeper: formula anatomy, alternative examples &amp; misconceptions</summary>
+            <ConceptDeepDiveCard lessonId={current.id} />
+          </details>}
 
           {narrative}
 
@@ -145,8 +128,7 @@ export function LessonWorkspaceLayout({
               <button
                 type="button"
                 onClick={() => {
-                  onSelectLesson(prevId);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  selectLesson(prevId);
                 }}
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-[#CBD5E1] hover:text-white transition-colors"
               >
@@ -161,8 +143,7 @@ export function LessonWorkspaceLayout({
               <button
                 type="button"
                 onClick={() => {
-                  onSelectLesson(nextId);
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  selectLesson(nextId);
                 }}
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-[#60A5FA] hover:text-[#93C5FD] transition-colors"
               >
@@ -181,12 +162,6 @@ export function LessonWorkspaceLayout({
           </footer>
         </article>
 
-        {/* Right: Sticky Full-Height Interactive Visualization Canvas */}
-        <aside className="lg:col-span-7 xl:col-span-7 order-1 lg:order-2 lg:sticky lg:top-[76px] min-w-0">
-          <div className="rounded-2xl bg-[#111724] border border-[#1E293B] overflow-hidden">
-            {sandbox}
-          </div>
-        </aside>
       </div>
     </div>
   );

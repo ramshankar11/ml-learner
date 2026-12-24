@@ -1,0 +1,87 @@
+import { FIRST_PRINCIPLES } from '../../data/firstPrinciples';
+import { getLessonById } from '../../data/curriculum';
+import { Latex } from './Latex';
+import { MathRefreshers } from './MathRefreshers';
+
+interface Props {
+  lessonId: number;
+  practiceInSidebar?: boolean;
+  onSelectLesson: (id: number) => void;
+}
+
+export function FirstPrinciplesCard({ lessonId, onSelectLesson, practiceInSidebar = false }: Props) {
+  const lesson = getLessonById(lessonId);
+  const guide = FIRST_PRINCIPLES[lessonId];
+  if (!lesson || !guide) return null;
+
+  return (
+    <section aria-label="First principles" className="space-y-5 text-[15px] leading-relaxed text-[#CBD5E1]">
+      {lessonId === 1 && <MathRefreshers />}
+      <div className="space-y-2">
+        <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">Start with the problem</h2>
+        <p className="font-medium text-[#F1F5F9]">{guide.problem}</p>
+        <p><strong className="text-[#93C5FD]">What the name means: </strong>{guide.name}</p>
+        {lesson.prerequisites.length > 0 && (
+          <div className="space-y-1.5 text-sm">
+            <p className="text-[#94A3B8]">Review these first if any terms are unfamiliar:</p>
+            <div className="flex flex-wrap gap-2">
+              {lesson.prerequisites.map(id => (
+                <button key={id} type="button" onClick={() => onSelectLesson(id)}
+                  className="rounded-lg border border-[#26354E] px-3 py-1.5 text-[#93C5FD] hover:bg-[#1E2B42]">
+                  {id}. {getLessonById(id)?.shortTitle}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className="space-y-3">
+        <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">Read the mathematics</h2>
+        {guide.formulas.map((formula, index) => (
+          <div key={index} className="rounded-xl bg-[#111724] border border-[#243249] p-4 space-y-2 min-w-0">
+            <Latex math={formula.latex} display className="text-[#F1F5F9]" />
+            <p className="text-sm">{formula.read}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="space-y-3">
+        <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">Calculate it by hand</h2>
+        <p className="text-sm text-[#94A3B8]">Use these fixed numbers first. {practiceInSidebar ? 'Then try the independent worksheet.' : 'The live lab may start with different values.'}</p>
+        <ol className="space-y-2">
+          {guide.steps.map((step, index) => (
+            <li key={index} className="flex items-start gap-3 rounded-lg bg-[#0D131F] border border-[#1E293B] p-3">
+              <span className="shrink-0 text-[#93C5FD] font-mono text-sm mt-0.5">{index + 1}.</span>
+              <span className="min-w-0">{step}</span>
+            </li>
+          ))}
+        </ol>
+        <div className="border-l-2 border-[#34D399] pl-3">
+          <h3 className="font-semibold text-[#6EE7B7]">What the result tells you</h3>
+          <p>{guide.meaning}</p>
+        </div>
+      </div>
+
+      <div className="space-y-1">
+        <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">Where AI uses it</h2>
+        <p>{guide.application}</p>
+      </div>
+
+      {!practiceInSidebar && <div className="space-y-2 rounded-xl border border-[#243249] bg-[#111724] p-4">
+        <h2 className="font-display text-lg font-semibold text-[#F1F5F9]">Can you do it on your own?</h2>
+        <p>{guide.check.question}</p>
+        <p className="text-sm text-[#94A3B8]">Try on paper before revealing the answer. Explain how you got it, not just the result.</p>
+        <details className="border-t border-[#26354E] pt-2">
+          <summary className="cursor-pointer font-medium text-[#93C5FD]">Reveal worked answer</summary>
+          <p className="mt-2 text-[#E2E8F0]">{guide.check.answer}</p>
+        </details>
+      </div>}
+
+      <button type="button" onClick={() => document.getElementById('lesson-lab')?.scrollIntoView({ block: 'start', behavior: 'smooth' })}
+        className="rounded-lg bg-[#60A5FA] px-4 py-2 text-sm font-semibold text-[#08101C] hover:bg-[#93C5FD]">
+        {practiceInSidebar ? 'Try the practice worksheet ↓' : 'Try the interactive lab ↓'}
+      </button>
+    </section>
+  );
+}

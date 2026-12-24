@@ -9,6 +9,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { getLessonById } from '../../data/curriculum';
+import { CurriculumRoadmap } from './CurriculumRoadmap';
 import {
   type FoundationPillar,
   MODERN_AI_BRIDGES,
@@ -18,9 +19,10 @@ import {
   UNIVERSAL_AI_TRICKS,
 } from '../../data/deepMastery';
 
-export type FoundationsTab = 'blocks' | 'modern' | 'check';
+export type FoundationsTab = 'roadmap' | 'blocks' | 'modern' | 'check';
 
 interface FoundationsMapViewProps {
+  completedLessons: number[];
   onOpenLesson: (lessonId: number) => void;
   onOpenAlgorithm: (algoId: string) => void;
 }
@@ -34,8 +36,9 @@ type CheckFilter = 'All' | SelfCheckQuestion['pillar'];
 export function FoundationsMapView({
   onOpenLesson,
   onOpenAlgorithm,
+  completedLessons,
 }: FoundationsMapViewProps) {
-  const [tab, setTab] = useState<FoundationsTab>('blocks');
+  const [tab, setTab] = useState<FoundationsTab>('roadmap');
 
   // Tab 1: Core Building Blocks
   const [pillarFilter, setPillarFilter] = useState<PillarFilter>('All');
@@ -109,10 +112,10 @@ export function FoundationsMapView({
       <header className="space-y-2 max-w-3xl">
         <div className="flex items-center gap-2 text-xs font-medium text-[#6EE7B7]">
           <Compass className="w-3.5 h-3.5 shrink-0" />
-          <span>Complete ML, Deep Learning &amp; Modern AI Foundations Map</span>
+          <span>ML, Deep Learning &amp; Modern AI Foundations</span>
         </div>
         <h1 className="font-display text-3xl sm:text-[36px] leading-[1.12] font-semibold tracking-tight text-[#F8FAFC]">
-          Every Core Pillar, Connected End to End
+          AI Foundations, Connected End to End
         </h1>
         <p className="text-[14.5px] leading-relaxed text-[#CBD5E1]">
           See how algebra, geometry, calculus, probability, optimization, and neural architecture
@@ -129,6 +132,7 @@ export function FoundationsMapView({
       >
         {(
           [
+            { id: 'roadmap', label: 'Study roadmap' },
             { id: 'blocks', label: '12 Core Building Blocks' },
             { id: 'modern', label: 'Foundations → Modern AI (8)' },
             {
@@ -159,6 +163,8 @@ export function FoundationsMapView({
       </div>
 
       {/* TAB 1: 12 Balanced Core Building Blocks */}
+      {tab === 'roadmap' && <CurriculumRoadmap completedLessons={completedLessons} onOpenLesson={onOpenLesson} />}
+
       {tab === 'blocks' && (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center gap-2">

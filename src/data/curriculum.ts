@@ -1,3 +1,5 @@
+import { ADVANCED_LESSONS, ADVANCED_PHASES } from './advanced';
+
 export type LessonOrigin = 'From Playlist' | 'Added Foundation' | 'Combined';
 
 export interface PhaseMeta {
@@ -78,7 +80,10 @@ export const PHASES: PhaseMeta[] = [
     subtitle: 'One neuron, bending space, encoding meaning, layers as matrices, backpropagation, and stability.',
     source: 'StatQuest ML #50, #76–81, #85, #89, #96 · Added stability rules',
   },
+  ...ADVANCED_PHASES,
 ];
+
+export const ORIGINAL_LESSON_COUNT = 56;
 
 export const CURRICULUM: LessonNode[] = [
   // Phase 1 — Active
@@ -718,7 +723,15 @@ export const CURRICULUM: LessonNode[] = [
     prerequisites: [44, 45, 54],
     status: 'active',
   },
+  ...ADVANCED_LESSONS.map(({ node }) => node),
 ];
+
+export const ACTIVE_LESSONS = CURRICULUM.filter(l => l.status === 'active');
+
+export function getAdjacentLesson(id: number, offset: -1 | 1): LessonNode | undefined {
+  const index = ACTIVE_LESSONS.findIndex(l => l.id === id);
+  return index < 0 ? undefined : ACTIVE_LESSONS[index + offset];
+}
 
 export function getLessonById(id: number): LessonNode | undefined {
   return CURRICULUM.find((l) => l.id === id);

@@ -5,7 +5,8 @@ import { GlossaryDrawer } from './components/shell/GlossaryDrawer';
 import { LessonWorkspaceLayout } from './components/shell/LessonWorkspaceLayout';
 import { SkillTreeView } from './components/shell/SkillTreeView';
 import { type ActiveView, TopBar } from './components/shell/TopBar';
-import { getLessonById } from './data/curriculum';
+import { getAdjacentLesson, getLessonById, ORIGINAL_LESSON_COUNT } from './data/curriculum';
+import { AdvancedPractice } from './components/engine/AdvancedPractice';
 import { useLesson1Content } from './lessons/phase1/Lesson1Functions';
 import { useLesson2Content } from './lessons/phase1/Lesson2Lines';
 import { useLesson3Content } from './lessons/phase1/Lesson3Exponentials';
@@ -256,7 +257,7 @@ function ActiveLessonHost({
   onOpenTree: () => void;
   completedLessons: number[];
 }) {
-  const nextId = lessonId < 56 ? lessonId + 1 : undefined;
+  const nextId = getAdjacentLesson(lessonId, 1)?.id;
   const nextLessonTitle = nextId ? getLessonById(nextId)?.shortTitle : undefined;
   const nextHandler = nextId
     ? () => {
@@ -282,6 +283,13 @@ function ActiveLessonHost({
       sandbox={current.sandbox}
     />
   );
+
+  if (lessonId > ORIGINAL_LESSON_COUNT) {
+    return <>{renderLayout({
+      narrative: null,
+      sandbox: <AdvancedPractice lessonId={lessonId} isReviewed={isPassed} onReview={onPass} onNext={nextHandler} nextTitle={nextLessonTitle} />,
+    })}</>;
+  }
 
   switch (lessonId) {
     case 2:
@@ -416,11 +424,11 @@ export default function App() {
   });
   const [glossaryOpen, setGlossaryOpen] = useState(false);
 
-  // Support deep linking via ?lesson=1..56 on initial load
+  // Support deep linking to any active lesson on initial load
   useEffect(() => {
     const p = new URLSearchParams(window.location.search);
     const reqLesson = Number(p.get('lesson'));
-    if (reqLesson >= 1 && reqLesson <= 56) {
+    if (getLessonById(reqLesson)?.status === 'active') {
       setActiveLesson(reqLesson);
     }
   }, [setActiveLesson]);
@@ -483,6 +491,7 @@ export default function App() {
           />
         ) : view === 'foundations' ? (
           <FoundationsMapView
+            completedLessons={progress.completedLessons}
             onOpenLesson={handleOpenLesson}
             onOpenAlgorithm={handleOpenAlgorithm}
           />
