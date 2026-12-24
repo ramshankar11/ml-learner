@@ -101,7 +101,7 @@ export function useLesson50Content(props: Phase1LessonProps) {
         </h2>
         <WhyAndLaterCard
           naiveWay="Throwing a giant 100-million-parameter neural network at every tiny 500-row spreadsheet."
-          whyItBreaks="Classic models train in milliseconds, stay completely explainable to humans, and resist overfitting on small tabular datasets."
+          whyItBreaks="Classical models may train faster or generalize better on small tabular datasets. Interpretability and overfitting depend on the model, data, and settings."
           laterTopics="Completes Phase 7! Sets the exact stage for Phase 8: Neural Bricks (Lessons 51–56)."
         />
       </section>

@@ -1,3 +1,4 @@
+import { getLessonById } from '../data/curriculum';
 import { useCallback, useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'intuition_atlas_progress_v1';
@@ -29,8 +30,7 @@ function readInitialProgress(): ProgressState {
         : [],
       activeLessonId:
         typeof parsed.activeLessonId === 'number' &&
-        parsed.activeLessonId >= 1 &&
-        parsed.activeLessonId <= 56
+        getLessonById(parsed.activeLessonId)?.status === 'active'
           ? parsed.activeLessonId
           : 1,
     };
@@ -51,7 +51,9 @@ export function useProgress() {
   }, [state]);
 
   const setActiveLesson = useCallback((lessonId: number) => {
-    setState((prev) => ({ ...prev, activeLessonId: lessonId }));
+    if (getLessonById(lessonId)?.status === 'active') {
+      setState((prev) => ({ ...prev, activeLessonId: lessonId }));
+    }
   }, []);
 
   const markChallengePassed = useCallback((lessonId: number) => {

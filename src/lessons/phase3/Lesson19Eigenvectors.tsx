@@ -100,7 +100,7 @@ export function useLesson19Content(props: Phase1LessonProps) {
           Drag the blue <strong className="text-[#93C5FD]">v</strong> arrow around the grid until the amber <strong className="text-[#FCD34D]">M·v</strong> output snaps straight onto the same line and lights up emerald! Try <strong className="text-[#E6EBF5]">Rotate 90°</strong> to see a matrix with <em>zero</em> real eigenvectors.
         </p>
         <p className="text-xs leading-relaxed text-[#CBD5E1] px-3.5 py-2.5 rounded-lg bg-[#0D131F] border border-[#1E293B]">
-          <strong className="text-[#6EE7B7]">Real-world AI example:</strong> In Phase 7, <strong>Principal Component Analysis (PCA)</strong> finds the eigenvectors of your data’s spread matrix. The eigenvector with the biggest eigenvalue literally points along the single camera angle that captures the most information in your entire dataset!
+          <strong className="text-[#6EE7B7]">Real-world AI example:</strong> In Phase 7, <strong>Principal Component Analysis (PCA)</strong> finds the eigenvectors of your data’s spread matrix. The eigenvector with the biggest eigenvalue literally points along the direction with the largest projected variance (not necessarily the most predictive information).
         </p>
       </section>
 
@@ -117,7 +117,7 @@ export function useLesson19Content(props: Phase1LessonProps) {
         </h2>
         <WhyAndLaterCard
           naiveWay="Computing M¹⁰⁰ by multiplying a messy matrix by itself a hundred times."
-          whyItBreaks="Repeated multiplies get slow and hard to understand—unless you switch into the eigenvector basis, where stretching is just λ¹⁰⁰!"
+          whyItBreaks="Repeated multiplies get slow and hard to understand—if the matrix has a full eigenvector basis, powers simplify to λ¹⁰⁰ along each eigenvector."
           laterTopics="Completes Phase 3! Directly powers PCA compression (Phase 7) and explains exploding vs vanishing signals in repeated neural layers (Phase 8)."
         />
       </section>
@@ -140,7 +140,7 @@ export function useLesson19Content(props: Phase1LessonProps) {
               ? 'Nailed it — pure rotation knocks every arrow off track!'
               : 'Remember: eigenvectors must stay on their own span line.',
             explanation:
-              'Every non-zero vector turns 90° perpendicular to where it started—so zero vectors satisfy M·v = λ·v with real numbers.',
+              'Every non-zero vector turns 90° perpendicular to where it started—so no nonzero vector satisfies M·v = λ·v with a real eigenvalue.',
           };
         }}
         isAlreadyPassed={props.isPassed}

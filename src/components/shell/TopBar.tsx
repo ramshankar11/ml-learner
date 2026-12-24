@@ -10,8 +10,8 @@ interface TopBarProps {
 
 export function TopBar({ activeView, onChangeView, onOpenGlossary }: TopBarProps) {
   return (
-    <header className="sticky top-0 z-40 h-15 bg-[#0A0E16]/90 backdrop-blur-md border-b border-[#1A2334]">
-      <div className="h-full max-w-[1600px] mx-auto px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-8">
+    <header className="sticky top-0 z-40 sm:h-15 bg-[#0A0E16]/90 backdrop-blur-md border-b border-[#1A2334]">
+      <div className="sm:h-full max-w-[1600px] mx-auto px-3 sm:px-6 py-2 sm:py-0 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <button
           type="button"
@@ -24,7 +24,7 @@ export function TopBar({ activeView, onChangeView, onOpenGlossary }: TopBarProps
         {/* Zone 2: Clean text navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="flex h-full items-center gap-3.5 sm:gap-6 lg:gap-7 text-xs sm:text-sm font-medium"
+          className="order-last sm:order-none flex w-full sm:w-auto h-9 sm:h-full items-center overflow-x-auto gap-4 sm:gap-6 lg:gap-7 text-xs sm:text-sm font-medium min-w-0"
         >
           <button
             type="button"

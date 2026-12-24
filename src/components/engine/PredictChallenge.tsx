@@ -73,14 +73,17 @@ export function PredictChallenge({
         {showPassedState && (
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#34D399]">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            Completed
+            Quiz passed
           </span>
         )}
       </div>
 
       <p className="text-[15px] leading-relaxed text-[#E6EBF5] mb-1.5">{prompt}</p>
       {contextLine && (
-        <p className="text-xs leading-relaxed text-[#94A3B8] mb-4">{contextLine}</p>
+        <details className="text-sm leading-relaxed text-[#94A3B8] mb-4">
+          <summary className="cursor-pointer text-[#93C5FD]">Show a hint</summary>
+          <p className="mt-1">{contextLine}</p>
+        </details>
       )}
 
       <div className="grid grid-cols-1 gap-2 mb-4">
@@ -107,12 +110,13 @@ export function PredictChallenge({
                 setSelectedId(opt.id);
               }}
               disabled={isChecked}
+              aria-pressed={isSelected}
               className={`w-full text-left px-3.5 py-3 rounded-lg border transition-colors duration-150 ${tone} ${
                 isChecked ? 'cursor-default' : 'cursor-pointer'
               }`}
             >
               <span className="block text-sm font-medium">{opt.label}</span>
-              {opt.detail && (
+              {isChecked && opt.detail && (
                 <span className="block text-xs text-[#94A3B8] mt-0.5">{opt.detail}</span>
               )}
             </button>
