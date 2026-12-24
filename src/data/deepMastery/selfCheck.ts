@@ -29,7 +29,7 @@ export const SELF_CHECK_QUESTIONS: SelfCheckQuestion[] = [
     hint: 'Imagine flattening a 2D photo into a 1D line—can you recover the original points?',
     modelAnswer:
       'Determinant measures area/volume scaling; zero means at least one dimension got crushed flat, colliding distinct inputs onto the same output so no unique undo button exists. Rank counts surviving independent directions—LoRA exploits that fine-tuning updates live in a tiny low-rank subspace (like rank 8 instead of 4,096).',
-    linkedLessonId: 17,
+    linkedLessonId: 106,
     linkedAlgorithmId: 'pca',
   },
   {
@@ -59,7 +59,7 @@ export const SELF_CHECK_QUESTIONS: SelfCheckQuestion[] = [
     hint: 'Compute 0.5²⁰ and 2.0²⁰ in your head, then differentiate x + F(x).',
     modelAnswer:
       'Backprop multiplies one slope per layer, so repeated values below 1 shrink exponentially to zero and above 1 explode to Infinity. Initialization + LayerNorm/RMSNorm keep layer signals steady near scale 1, and residual skip connections (x + F(x)) add a +1 derivative expressway right back to layer 1.',
-    linkedLessonId: 55,
+    linkedLessonId: 76,
     linkedAlgorithmId: 'transformer',
   },
   {
@@ -68,17 +68,17 @@ export const SELF_CHECK_QUESTIONS: SelfCheckQuestion[] = [
     prompt: 'Why do we use mini-batch SGD with Momentum/AdamW instead of plain full-batch gradient descent?',
     hint: 'Think about canyon walls, GPU parallelism, and noisy steps escaping saddles.',
     modelAnswer:
-      'Full-batch wastes time reading every row for one step and saturates less cleanly than shuffled mini-batches, which stay unbiased on average and feed GPUs in parallel. Momentum cancels opposing side-to-side zigzags, while AdamW rescales each weight’s step by its own recent gradient history and adds clean L2 weight decay.',
-    linkedLessonId: 46,
+      'Full-batch wastes time reading every row for one step and saturates less cleanly than shuffled mini-batches, which stay unbiased on average and feed GPUs in parallel. Momentum cancels opposing side-to-side zigzags, while AdamW rescales each weight’s step by its own recent gradient history and applies weight decay separately from the adaptive gradient step.',
+    linkedLessonId: 62,
     linkedAlgorithmId: 'linear-reg',
   },
   {
     id: 'bayes-base',
     pillar: 'Probability & Info Theory',
-    prompt: 'A rare disease affects 1 in 1,000 people and a test is 99% accurate. Why is a positive result NOT 99% likely?',
-    hint: 'Count the false alarms across 999 healthy people vs. the 1 sick person.',
+    prompt: 'Of 100,000 parts, 100 are faulty. A detector flags 99% of faulty parts and falsely flags 1% of good parts. What fraction of alerts are real faults?',
+    hint: 'Count true and false alerts separately, then divide true alerts by all alerts.',
     modelAnswer:
-      'A 1% false-positive rate on 999 healthy people produces ~10 false alarms alongside just 1 true sick case! Out of 11 total positive tests, only 1/11 (~9%) is actually sick. Bayes’ Rule divides by total evidence P(E) so you never ignore the starting base rate.',
+      'Of 100 faults, 99 trigger alerts. The other 99,900 parts produce 999 false alerts. Only 99/(99+999) ≈ 9.02% of alerts identify a fault. Overall accuracy alone would not specify these two rates.',
     linkedLessonId: 32,
     linkedAlgorithmId: 'naive-bayes',
   },
@@ -128,8 +128,8 @@ export const SELF_CHECK_QUESTIONS: SelfCheckQuestion[] = [
     prompt: 'Trace one sentence through a modern LLM end-to-end: from text to next-word prediction and training.',
     hint: 'Tokens → Embeddings + Position → Attention + Norm + Residual + MLP → Logits → Softmax / Cross-Entropy.',
     modelAnswer:
-      'Text becomes token IDs looked up as dense embeddings (with position via RoPE). Repeated Pre-RMSNorm residual blocks run causal multi-head scaled dot-product attention (mixing context from past tokens) and gated MLP layers (SwiGLU). The final linear head outputs vocabulary logits, Softmax turns them into next-token probabilities, and training minimizes Cross-Entropy (−log q of the true next word).',
-    linkedLessonId: 53,
+      'Text becomes token IDs looked up as dense embeddings (with position via RoPE). Repeated Pre-RMSNorm residual blocks run causal multi-head scaled dot-product attention (mixing context from past tokens) and gated MLP layers (SwiGLU). The final linear head outputs vocabulary logits, Softmax turns them into next-token probabilities, and training minimizes Cross-Entropy (−log q of the true next token).',
+    linkedLessonId: 103,
     linkedAlgorithmId: 'transformer',
   },
 ];

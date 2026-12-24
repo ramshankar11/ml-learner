@@ -35,6 +35,15 @@ export function PredictChallenge({
   onNextLesson,
   nextLessonTitle,
 }: PredictChallengeProps) {
+  // Keep the permutation stable while a learner changes sliders or checks an answer.
+  const [order] = useState(() => {
+    const indices = options.map((_, i) => i);
+    for (let i = indices.length-1; i>0; i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    return indices;
+  });
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [result, setResult] = useState<{
     headline: string;
@@ -87,7 +96,7 @@ export function PredictChallenge({
       )}
 
       <div className="grid grid-cols-1 gap-2 mb-4">
-        {options.map((opt) => {
+        {order.map(index=>options[index]).map((opt) => {
           const isSelected = selectedId === opt.id;
           const isChecked = result !== null;
           const isCorrectChoice = opt.id === correctId;

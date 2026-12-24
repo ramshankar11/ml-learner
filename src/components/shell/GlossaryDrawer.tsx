@@ -10,11 +10,12 @@ interface GlossaryDrawerProps {
   open: boolean;
   onClose: () => void;
   onOpenFoundations: () => void;
+  onOpenLesson: (id:number)=>void;
 }
 
 type FilterCat = 'All' | GlossaryEntry['category'];
 
-export function GlossaryDrawer({ open, onClose, onOpenFoundations }: GlossaryDrawerProps) {
+export function GlossaryDrawer({ open, onClose, onOpenFoundations, onOpenLesson }: GlossaryDrawerProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<FilterCat>('All');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -71,8 +72,8 @@ export function GlossaryDrawer({ open, onClose, onOpenFoundations }: GlossaryDra
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[#1A2334] bg-[#0D131F]">
-          <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#161E2E]">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 border-b border-[#1A2334] bg-[#0D131F]">
+          <div className="flex flex-wrap items-center gap-1 p-0.5 rounded-lg bg-[#161E2E]">
             {(['All', 'Symbol', 'Concept', 'Bridge'] as FilterCat[]).map((cat) => (
               <button
                 key={cat}
@@ -84,7 +85,7 @@ export function GlossaryDrawer({ open, onClose, onOpenFoundations }: GlossaryDra
                     : 'text-[#94A3B8] hover:text-[#E6EBF5]'
                 }`}
               >
-                {cat === 'Bridge' ? 'Upcoming' : cat}
+                {cat === 'Bridge' ? 'Study terms' : cat}
               </button>
             ))}
           </div>
@@ -117,7 +118,7 @@ export function GlossaryDrawer({ open, onClose, onOpenFoundations }: GlossaryDra
                       </h3>
                     </div>
                     <span className="text-xs text-[#64748B]">
-                      {item.category === 'Bridge' ? 'Upcoming phase' : item.category} ·{' '}
+                      {item.category === 'Bridge' ? 'Study term' : item.category} ·{' '}
                       <span className={roleStyle.text}>{roleStyle.label}</span>
                     </span>
                   </div>
@@ -125,11 +126,10 @@ export function GlossaryDrawer({ open, onClose, onOpenFoundations }: GlossaryDra
                     {item.plainEnglish}
                   </p>
                   <p className="text-xs leading-relaxed text-[#94A3B8]">
-                    Everyday picture: {item.analogy}
+                    {item.lessonId ? 'Example' : 'Everyday picture'}: {item.analogy}
                   </p>
-                  <p className="text-xs leading-relaxed text-[#6EE7B7]/85 mt-1">
-                    Later: {item.laterPreview}
-                  </p>
+                  {item.lessonId ? <button type="button" className="text-sm text-[#95c8ff] py-1.5" onClick={()=>onOpenLesson(item.lessonId!)}>Open lesson {item.lessonId} →</button> :
+                    <p className="text-xs leading-relaxed text-[#6EE7B7]/85 mt-1">Later: {item.laterPreview}</p>}
                 </article>
               );
             })

@@ -25,7 +25,7 @@ export function useLesson46Content(props: Phase1LessonProps) {
       label: 'Update rule: step opposite the uphill gradient',
       latex: `v_{t+1} = \\textcolor{#60A5FA}{${momentum.toFixed(2)}}\\,v_t - \\textcolor{#FBBF24}{${lr.toFixed(2)}}\\,\\nabla L, \\qquad w \\leftarrow w + v_{t+1}`,
       explanation: 'Learning rate (η) scales step length; momentum (β) remembers past velocity so side-to-side zigzags cancel out!',
-      symbols: ['gradientDescent', 'gradient'],
+      symbols: ['gradientDescent', 'nabla'],
     },
     {
       label: diverged ? 'Overshoot! Step size bounced right off the valley' : 'Final loss after 18 downhill steps',

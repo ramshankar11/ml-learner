@@ -197,7 +197,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: '3B1B LinAlg #9 (14:12)',
     summary: 'Score how much two arrows point the same way by casting a shadow—positive, zero at right angles, or negative when opposed.',
-    prerequisites: [8, 9],
+    prerequisites: [5, 8, 9],
     status: 'active',
   },
   {
@@ -220,7 +220,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: '3B1B LinAlg #3 (10:59), #5 (4:46)',
     summary: 'Watch grids warp smoothly while keeping lines straight and evenly spaced—a matrix simply stores where your starter arrows land.',
-    prerequisites: [8],
+    prerequisites: [8, 10],
     status: 'active',
   },
   {
@@ -255,7 +255,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: 'StatQuest ML #95 (9:40)',
     summary: 'Stack single numbers into rows, tables, cubes, and batches while tracking every dimension axis without guesswork.',
-    prerequisites: [14],
+    prerequisites: [5, 14],
     status: 'active',
     inferredNote: 'Inferred from "Tensors for Neural Networks, Clearly Explained!!!" (9:40): organizing numbers into nested boxes/axes to batch data cleanly.',
   },
@@ -289,7 +289,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: '3B1B LinAlg #13 (12:51)',
     summary: 'Describe the exact same arrow and movement in someone else’s tilted grid language.',
-    prerequisites: [17],
+    prerequisites: [13, 17],
     status: 'active',
   },
   {
@@ -300,7 +300,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: '3B1B LinAlg #14 (17:16), #15 (13:13)',
     summary: 'Spot the special directions that refuse to spin when space warps—they only stretch or shrink.',
-    prerequisites: [16, 18],
+    prerequisites: [16, 17, 18],
     status: 'active',
   },
 
@@ -324,7 +324,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: '3B1B Calc #3, #5, #12',
     summary: 'See how tiny input nudges grow squares, spin circles, and scale curves without memorizing dry tables.',
-    prerequisites: [20, 3, 4],
+    prerequisites: [3, 4, 20],
     status: 'active',
   },
   {
@@ -346,7 +346,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: '3B1B Calc #8, #9',
     summary: 'Pile up paper-thin vertical slices to measure accumulated total and discover why area reverses slope.',
-    prerequisites: [20, 5],
+    prerequisites: [5, 20, 21],
     status: 'active',
   },
   {
@@ -368,7 +368,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'Added Foundation',
     sourceRef: 'Multivariable bridge',
     summary: 'Freeze every dial except one on a bumpy landscape to measure steepness along a single direction.',
-    prerequisites: [20, 7],
+    prerequisites: [7, 20, 21],
     status: 'active',
   },
   {
@@ -379,7 +379,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'Added Foundation',
     sourceRef: 'Multivariable bridge',
     summary: 'Bundle every partial slope into one compass arrow pointing straight uphill—reverse it to walk downhill fast.',
-    prerequisites: [25, 10],
+    prerequisites: [10, 25],
     status: 'active',
   },
   {
@@ -427,7 +427,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: 'StatQuest Stats #3 (5:13), #25 (7:35), #28–29',
     summary: 'Watch ugly lopsided shapes magically turn into smooth bell curves every time you average random samples.',
-    prerequisites: [29, 23],
+    prerequisites: [23, 28, 29],
     status: 'active',
   },
   {
@@ -449,7 +449,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'Combined',
     sourceRef: 'StatQuest Stats #20 (10:56), #21 (14:00) + Area table',
     summary: 'Shrink your universe to only the cases matching a clue, and flip cause-and-effect odds when new evidence arrives.',
-    prerequisites: [28],
+    prerequisites: [5, 28],
     status: 'active',
   },
   {
@@ -460,7 +460,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'Combined',
     sourceRef: 'StatQuest Stats #22 (13:39), #23 (19:44), #46 + LLN',
     summary: 'Compute the long-run average outcome of a weighted game and watch noisy samples calm down over more trials.',
-    prerequisites: [30, 32],
+    prerequisites: [28, 30, 32],
     status: 'active',
   },
   {
@@ -482,7 +482,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: 'StatQuest Stats #55–58 (6–20 min each)',
     summary: 'Slide a distribution’s knob until the real observations you saw look as unsurprising and probable as possible.',
-    prerequisites: [34, 6, 20],
+    prerequisites: [6, 21, 22, 34],
     status: 'active',
   },
   {
@@ -493,7 +493,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: 'StatQuest Stats #9–11, #14, #30, #35',
     summary: 'Ask "could pure luck produce this?" by resampling your own data, and learn why peeking at results spoils the test.',
-    prerequisites: [30, 33],
+    prerequisites: [30, 32, 33],
     status: 'active',
   },
 
@@ -518,7 +518,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'Combined',
     sourceRef: 'StatQuest ML #84 (9:31) + KL gap',
     summary: 'Measure the extra penalty your model pays when it stays confident about the wrong answer.',
-    prerequisites: [37, 35],
+    prerequisites: [32, 35, 37],
     status: 'active',
   },
   {
@@ -529,7 +529,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: 'StatQuest ML #8 (16:14)',
     summary: 'Quantify how much knowing one variable shrinks confusion about another—even for curvy, non-line relationships.',
-    prerequisites: [37, 31],
+    prerequisites: [31, 32, 37, 38],
     status: 'active',
   },
   {
@@ -553,7 +553,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'Combined',
     sourceRef: 'StatQuest ML #1 (12:45), #2 (6:05) + Leakage',
     summary: 'Hide a sealed exam set so you know whether a model actually learned or just peeked at the answers.',
-    prerequisites: [28, 36],
+    prerequisites: [5, 28, 29, 36, 38],
     status: 'active',
   },
   {
@@ -564,7 +564,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: 'StatQuest Stats #36–38, #40, #42, #45',
     summary: 'Drop a line through noisy points by minimizing squared vertical gaps and express the whole problem in matrix form.',
-    prerequisites: [2, 13, 31, 41],
+    prerequisites: [2, 13, 22, 25, 26, 31, 41],
     status: 'active',
   },
   {
@@ -575,7 +575,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: 'StatQuest ML #16–18 (8–19 min each)',
     summary: 'Bend straight-line scores through an S-curve to predict clean yes/no probabilities instead of impossible values like 180%.',
-    prerequisites: [34, 35, 42],
+    prerequisites: [22, 34, 35, 38, 42],
     status: 'active',
   },
   {
@@ -597,7 +597,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: 'StatQuest ML #25–28 (5–20 min each)',
     summary: 'Tie overly huge weights back toward zero with a gentle rubber-band penalty so predictions stay calm on new data.',
-    prerequisites: [9, 44],
+    prerequisites: [9, 26, 44],
     status: 'active',
   },
   {
@@ -630,7 +630,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: 'StatQuest ML #3–4, #23 (7–16 min each)',
     summary: 'Move beyond raw accuracy so rare-event mistakes never hide behind flattering overall percentages.',
-    prerequisites: [43],
+    prerequisites: [32, 41, 43],
     status: 'active',
   },
   {
@@ -641,7 +641,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: 'StatQuest ML #30 (21:58), #31 (6:05)',
     summary: 'Rotate a cloud of points to find the camera angles that preserve the widest spread—eigenvectors in action.',
-    prerequisites: [19, 31],
+    prerequisites: [13, 14, 19, 29, 31],
     status: 'active',
   },
   {
@@ -652,7 +652,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: 'StatQuest ML #41, #43–44, #46, #52',
     summary: 'Compare four classic instincts: grouping nearby points, asking neighbors, multiplying clues, and playing 20 questions.',
-    prerequisites: [9, 32, 37, 44],
+    prerequisites: [5, 9, 29, 32, 37, 44],
     status: 'active',
   },
 
@@ -676,7 +676,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: 'StatQuest ML #50 (15:23), #89 (16:12)',
     summary: 'Map words or labels into coordinates without inventing fake orderings, placing similar meanings near each other.',
-    prerequisites: [11, 15],
+    prerequisites: [11, 13, 15, 38],
     status: 'active',
   },
   {
@@ -698,7 +698,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'From Playlist',
     sourceRef: 'StatQuest ML #77–79, #85 (13–22 min each)',
     summary: 'Push numbers forward to compute loss, then walk blame arrows backward multiplying local slopes one node at a time.',
-    prerequisites: [22, 40, 47, 53],
+    prerequisites: [22, 26, 40, 42, 47, 53],
     status: 'active',
   },
   {
@@ -720,7 +720,7 @@ export const CURRICULUM: LessonNode[] = [
     origin: 'Added Foundation',
     sourceRef: 'Generalization bridge',
     summary: 'Stop practice right as validation errors bottom out, and randomly silence neurons so no single pathway becomes a crutch.',
-    prerequisites: [44, 45, 54],
+    prerequisites: [33, 41, 44, 45, 54],
     status: 'active',
   },
   ...ADVANCED_LESSONS.map(({ node }) => node),

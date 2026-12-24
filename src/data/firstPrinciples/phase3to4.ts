@@ -32,7 +32,7 @@ export const FIRST_P3_P4: Record<number, FirstPrinciples> = {
     'Change of basis means converting coordinate descriptions. A basis matrix P has the new basis vectors as columns in the old coordinates.',
     [[m`x=Pz,\quad z=P^{-1}x`, 'x and z describe the same vector in old and new coordinates. P must be invertible.'],
      [m`A_{\text{new}}=P^{-1}AP`, 'Convert new coordinates to old, apply A, then convert back.']],
-    ['Take new basis directions (2, 0), (0, 1), so P = [[2, 0], [0, 1]].', 'An old-coordinate vector x = (6, 4) has new coordinates z = (3, 4), since 3×(2, 0) + 4×(0, 1) = (6, 4).', 'If A = [[1, 1], [0, 1]], Ax = (10, 4). In new coordinates that is (5, 4): the same transformed vector.'],
+    ['Take new basis directions (2, 0), (0, 1), so P = [[2, 0], [0, 1]].', 'An old-coordinate vector x = (6, 4) has new coordinates z = (3, 4), since 3×(2, 0) + 4×(0, 1) = (6, 4).', 'If A = [[1, 1], [0, 1]], Ax = (10, 4). AP has rows [2,1] and [0,1]. Multiplying on the left by the inverse of P halves the first row. Apply [[1,.5],[0,1]] to (3,4) to get (5,4), the same transformed vector in new coordinates.'],
     'The chosen coordinate system can simplify a calculation but does not by itself change the object.',
     'PCA expresses data in orthonormal principal directions. The full basis preserves information; dropping components compresses it.',
     'If P has columns (1,0),(0,3), what new coordinates describe (2,9)?', '(2,3), since P(2,3) = (2,9).'),

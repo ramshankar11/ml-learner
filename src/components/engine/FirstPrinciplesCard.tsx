@@ -1,7 +1,10 @@
 import { FIRST_PRINCIPLES } from '../../data/firstPrinciples';
 import { getLessonById } from '../../data/curriculum';
-import { Latex } from './Latex';
-import { MathRefreshers } from './MathRefreshers';
+import { GuideEquation } from './GuideEquation';
+import { BeforeYouStart } from './BeforeYouStart';
+import { ReviewLinks } from './ReviewLinks';
+import { DESIGN_ROUTES } from '../../data/studyRoutes';
+import { REASONING } from '../../data/lessonReasoning';
 
 interface Props {
   lessonId: number;
@@ -16,7 +19,7 @@ export function FirstPrinciplesCard({ lessonId, onSelectLesson, practiceInSideba
 
   return (
     <section aria-label="First principles" className="space-y-5 text-[15px] leading-relaxed text-[#CBD5E1]">
-      {lessonId === 1 && <MathRefreshers />}
+      {lessonId === 1 && <BeforeYouStart expanded />}
       <div className="space-y-2">
         <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">Start with the problem</h2>
         <p className="font-medium text-[#F1F5F9]">{guide.problem}</p>
@@ -36,11 +39,18 @@ export function FirstPrinciplesCard({ lessonId, onSelectLesson, practiceInSideba
         )}
       </div>
 
+      {lessonId===132 && Object.entries(DESIGN_ROUTES).map(([name,ids])=><div key={name} className="space-y-2">
+        <h3 className="text-sm text-[#9dceff]">{name}</h3><ReviewLinks ids={ids} onOpenLesson={onSelectLesson}/>
+      </div>)}
+      <div className="border-l-2 border-[#79bafa] pl-4 space-y-1">
+        <h2 className="font-semibold text-[#9dceff]">Why this works</h2>
+        <p>{REASONING[lessonId].why}</p>
+      </div>
       <div className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">Read the mathematics</h2>
         {guide.formulas.map((formula, index) => (
           <div key={index} className="rounded-xl bg-[#111724] border border-[#243249] p-4 space-y-2 min-w-0">
-            <Latex math={formula.latex} display className="text-[#F1F5F9]" />
+            <GuideEquation math={formula.latex} />
             <p className="text-sm">{formula.read}</p>
           </div>
         ))}
@@ -64,7 +74,7 @@ export function FirstPrinciplesCard({ lessonId, onSelectLesson, practiceInSideba
       </div>
 
       <div className="space-y-1">
-        <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">Where AI uses it</h2>
+        <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">Where AI uses it · preview</h2>
         <p>{guide.application}</p>
       </div>
 

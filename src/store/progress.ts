@@ -1,4 +1,4 @@
-import { getLessonById } from '../data/curriculum';
+import { getLessonById, ORIGINAL_LESSON_COUNT } from '../data/curriculum';
 import { useCallback, useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'intuition_atlas_progress_v1';
@@ -6,14 +6,21 @@ const STORAGE_KEY = 'intuition_atlas_progress_v1';
 export interface ProgressState {
   completedLessons: number[];
   passedChallenges: number[];
+  passedCalculations: number[];
   activeLessonId: number;
 }
 
 const DEFAULT_STATE: ProgressState = {
   completedLessons: [],
   passedChallenges: [],
+  passedCalculations: [],
   activeLessonId: 1,
 };
+
+function validIds(values: unknown) {
+  return Array.isArray(values) ? [...new Set(values.filter((id): id is number =>
+    typeof id === 'number' && getLessonById(id)?.status === 'active'))] : [];
+}
 
 function readInitialProgress(): ProgressState {
   if (typeof window === 'undefined') return DEFAULT_STATE;
@@ -22,12 +29,9 @@ function readInitialProgress(): ProgressState {
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<ProgressState>;
     return {
-      completedLessons: Array.isArray(parsed.completedLessons)
-        ? parsed.completedLessons.filter((n) => typeof n === 'number')
-        : [],
-      passedChallenges: Array.isArray(parsed.passedChallenges)
-        ? parsed.passedChallenges.filter((n) => typeof n === 'number')
-        : [],
+      completedLessons: validIds(parsed.completedLessons),
+      passedChallenges: validIds(parsed.passedChallenges).filter(id=>id<=ORIGINAL_LESSON_COUNT),
+      passedCalculations: validIds(parsed.passedCalculations),
       activeLessonId:
         typeof parsed.activeLessonId === 'number' &&
         getLessonById(parsed.activeLessonId)?.status === 'active'
@@ -56,9 +60,14 @@ export function useProgress() {
     }
   }, []);
 
+  const markCalculationPassed = useCallback((id: number) => {
+    setState(prev => prev.passedCalculations.includes(id) ? prev :
+      {...prev, passedCalculations:[...prev.passedCalculations,id]});
+  }, []);
+
   const markChallengePassed = useCallback((lessonId: number) => {
     setState((prev) => {
-      const passedChallenges = prev.passedChallenges.includes(lessonId)
+      const passedChallenges = lessonId > ORIGINAL_LESSON_COUNT || prev.passedChallenges.includes(lessonId)
         ? prev.passedChallenges
         : [...prev.passedChallenges, lessonId];
       const completedLessons = prev.completedLessons.includes(lessonId)
@@ -88,6 +97,7 @@ export function useProgress() {
     progress: state,
     setActiveLesson,
     markChallengePassed,
+    markCalculationPassed,
     toggleLessonComplete,
     resetProgress,
   };

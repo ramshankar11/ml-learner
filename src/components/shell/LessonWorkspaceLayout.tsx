@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { CheckCircle2, ChevronLeft, ChevronRight, Map as MapIcon } from 'lucide-react';
 import { getAdjacentLesson, getLessonById, getLessonsForPhase, PHASES, ACTIVE_LESSONS, ORIGINAL_LESSON_COUNT } from '../../data/curriculum';
 import { ConceptDeepDiveCard } from '../engine/ConceptDeepDiveCard';
+import { IndependentCheck } from '../engine/IndependentCheck';
 import { FirstPrinciplesCard } from '../engine/FirstPrinciplesCard';
 
 const ACTIVE_PHASES = PHASES.filter(phase => ACTIVE_LESSONS.some(lesson => lesson.phase === phase.id));
@@ -11,6 +12,8 @@ interface LessonWorkspaceLayoutProps {
   completedLessons: number[];
   onSelectLesson: (id: number) => void;
   onOpenTree: () => void;
+  solved: boolean;
+  onSolve: () => void;
   narrative: ReactNode;
   sandbox: ReactNode;
 }
@@ -20,6 +23,7 @@ export function LessonWorkspaceLayout({
   completedLessons,
   onSelectLesson,
   onOpenTree,
+  solved, onSolve,
   narrative,
   sandbox,
 }: LessonWorkspaceLayoutProps) {
@@ -121,6 +125,7 @@ export function LessonWorkspaceLayout({
           </details>}
 
           {narrative}
+          <IndependentCheck key={lessonId} lessonId={lessonId} solved={solved} onSolve={onSolve} />
 
           {/* Bottom Lesson Navigation */}
           <footer className="flex items-center justify-between gap-4 pt-6 border-t border-[#1E293B]">

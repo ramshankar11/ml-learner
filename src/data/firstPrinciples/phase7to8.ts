@@ -14,10 +14,10 @@ export const FIRST_P7_P8: Record<number, FirstPrinciples> = {
     'How can the model automatically choose the line knobs that best predict measured numerical targets?',
     'Regression predicts a numerical target; least squares chooses weights to make squared residuals as small as possible.',
     [[m`\hat y_i=wx_i+b,\quad L=\frac1n\sum_i(\hat y_i-y_i)^2`, 'xᵢ input, yᵢ observed target, ŷᵢ prediction, w weight, b bias, n number of examples. Average squared error is MSE.'],
-     [m`\frac{\partial L}{\partial w}=\frac2n\sum_i(\hat y_i-y_i)x_i,\quad \frac{\partial L}{\partial b}=\frac2n\sum_i(\hat y_i-y_i)`, 'For each weight, chain rule multiplies 2×error by the prediction sensitivity to that weight.'],
+     [m`\frac{\partial L}{\partial w}=\frac2n\sum_i(\hat y_i-y_i)x_i,\quad \frac{\partial L}{\partial b}=\frac2n\sum_i(\hat y_i-y_i)`, 'Use prediction minus target here. Apply the chain rule to each squared error and average. A unique least-squares parameter vector requires independent columns in the design matrix.'],
      [m`R^2=1-\frac{\sum_i(y_i-\hat y_i)^2}{\sum_i(y_i-\bar y)^2}`, 'R² compares squared errors with predicting the mean; denominator must be nonzero. It can be negative on unseen data.']],
     ['Data (x,y)=[(1,3),(2,5)]. Start w=1,b=0, predictions [1,2], errors [−2,−3].', 'MSE=(4+9)/2=6.5. ∂L/∂w=2/2×(−2×1−3×2)=−8; ∂L/∂b=−5.', 'With learning rate 0.1, new w=1+0.8=1.8, b=0+0.5=0.5. Predictions [2.3,4.1], MSE=(0.49+0.81)/2=0.65.'],
-    'Prediction, loss, gradient and update are separate operations. Here one update improves both parameters; a too-large step can worsen loss.',
+    'Prediction, loss, gradient and update are separate operations. Here one simultaneous update lowers loss; a too-large step can worsen loss.',
     'This exact data → forward prediction → loss → gradient → update pattern scales to deep networks. Instead of two knobs they can have billions.',
     'For one point x=2,y=5, w=1,b=0, calculate prediction, MSE and both gradients.', 'Prediction=2, error=−3, MSE=9, ∂w=2×(−3)×2=−12, ∂b=−6.'),
   43: L(
@@ -93,7 +93,8 @@ export const FIRST_P7_P8: Record<number, FirstPrinciples> = {
     ['K-means: x=[1,3,9,11], centers=[1,9]. Assign [1,3] and [9,11], new centers [2,10].', 'KNN: nearest three labels [A,B,A] → A by 2 votes to 1.', 'Naive Bayes: two classes with priors .5 and clue likelihoods .8 vs .2 give scores .4 vs .1 → first class.', 'Tree: parent has two A and two B (entropy 1 bit); a split into pure groups has weighted child entropy 0, gain 1 bit.'],
     'These algorithms represent learning differently: centers, stored examples, class statistics, or learned split rules. Not all use parameter gradients.',
     'Use classical ML on tabular data, clustering or retrieval where appropriate; neural networks are not the only approach.',
-    'Which method in this lesson can group unlabeled points without known class labels?', 'K-means.'),
+    'Try each rule. (1) Which method can group unlabeled points, and where does its center move for [2,4,9]? (2) Who wins a nearest-neighbor vote [B,A,B]? (3) A and B have priors .8 and .2 and clue likelihoods .1 and .6 respectively. Which class wins? (4) A tree split leaves two equally sized groups with entropies 0 and 1 bit. If the parent entropy was 1 bit, what was gained?',
+    '(1) K-means moves this group’s center to (2+4+9)/3 = 5. (2) B gets two of three votes. (3) Naive Bayes scores A at .8 × .1 = .08 and B at .2 × .6 = .12. B wins despite its lower prior. (4) The weighted entropy is .5 × 0 + .5 × 1 = .5 bits, so the gain is 1 − .5 = .5 bits.'),
   51: L(
     'How can a trainable function learn patterns more complex than combinations of straight lines?',
     'A neuron computes a weighted sum and an activation function. An activation is a nonlinear transformation that makes stacked layers expressive.',

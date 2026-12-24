@@ -1,3 +1,4 @@
+import { EXTRA_TERMS } from './extraTerms';
 export type SymbolRole = 'input' | 'param' | 'error' | 'output' | 'neutral';
 
 export interface GlossaryEntry {
@@ -9,6 +10,7 @@ export interface GlossaryEntry {
   plainEnglish: string;
   analogy: string;
   laterPreview: string;
+  lessonId?: number;
 }
 
 export const ROLE_COLORS: Record<SymbolRole, { text: string; bg: string; border: string; hex: string; label: string }> = {
@@ -896,7 +898,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     symbol: 'Σ ‖xᵢ − μₖ‖²',
     role: 'error',
     category: 'Concept',
-    plainEnglish: 'Total squared distance from every data point to its assigned cluster center. Lower means tighter, cleaner clusters—though adding more clusters always lowers it.',
+    plainEnglish: 'Total squared distance from every data point to its assigned cluster center. Lower means tighter, cleaner clusters—the optimal cost cannot increase when another center is allowed.',
     analogy: 'Measuring the total length of rubber bands stretching every house to its nearest fire station.',
     laterPreview: 'Plotting inertia vs K creates the "elbow curve" people use to guess how many natural groups exist.',
   },
@@ -976,7 +978,7 @@ export const GLOSSARY: GlossaryEntry[] = [
     symbol: 'PE(pos, i)',
     role: 'input',
     category: 'Concept',
-    plainEnglish: 'A unique wave-like numeric stamp added to every token embedding so a Transformer knows word order ("dog bites man" vs "man bites dog") even though it reads all words in parallel.',
+    plainEnglish: 'Information about token order. Some models add patterns to embeddings. Others rotate query and key coordinates by position.',
     analogy: 'Stamping seat numbers onto concert tickets so musicians can sit in the right order even if everyone walks in at once.',
     laterPreview: 'Classic Transformers use sine/cosine waves; modern LLMs upgrade this to Rotary Position Embeddings (RoPE).',
   },
@@ -1140,6 +1142,11 @@ export const GLOSSARY: GlossaryEntry[] = [
     analogy: 'Never declaring a coin 0% capable of landing heads just because your first 3 flips were tails.',
     laterPreview: 'Essential in text classification where new unseen vocabulary shows up in every test email.',
   },
+  ...EXTRA_TERMS.map(([lessonId, term, symbol, plainEnglish, analogy]): GlossaryEntry => ({
+    id: symbol==='matmul' ? 'matMul' : 'study-'+symbol.toLowerCase().replaceAll(' ', '-'),
+    lessonId, term, symbol, plainEnglish, analogy, role: 'neutral', category: 'Bridge',
+    laterPreview: 'See the worked example in lesson '+lessonId+'.',
+  })),
 ];
 
 export function getGlossaryById(id: string): GlossaryEntry | undefined {
@@ -1149,6 +1156,8 @@ export function getGlossaryById(id: string): GlossaryEntry | undefined {
 export function searchGlossary(query: string): GlossaryEntry[] {
   const q = query.trim().toLowerCase();
   if (!q) return GLOSSARY;
+  const exact = GLOSSARY.filter(item => item.symbol?.toLowerCase()===q || item.term.toLowerCase()===q);
+  if (exact.length) return exact;
   return GLOSSARY.filter(
     (item) =>
       item.term.toLowerCase().includes(q) ||

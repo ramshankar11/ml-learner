@@ -433,7 +433,7 @@ export const CONCEPT_GUIDES: Record<number, ConceptGuide> = {
     whyCalled:
       '"Regression" comes from Francis Galton’s 1886 study noting tall parents’ kids "regressed" (drifted back) toward average height. "Least squares" means picking the line with the smallest total squared vertical error boxes. "R²" measures the squared fraction of wobble explained.',
     meaning:
-      'For every dot, measure its vertical gap (residual) to your line, square it so + and − gaps don’t cancel out, and add them up. Least Squares snaps the slope and intercept straight to the unique bottom of that error bowl.',
+      'For every dot, measure its vertical gap (residual) to your line, square it so + and − gaps don’t cancel out, and add them up. Least squares minimizes this sum. For a line with an intercept we need at least two distinct input values for unique coefficients.',
     whatItAchieves:
       'It turns messy scatterplots into a clean predictive formula with an instant report card (R²): 1.00 means the line hits every point dead-on, while 0.00 means it predicts no better than ignoring x and guessing the flat average.',
     friendSummary:

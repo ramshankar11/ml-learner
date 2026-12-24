@@ -17,6 +17,7 @@ import {
 
 interface SkillTreeViewProps {
   completedLessons: number[];
+  passedCalculations: number[];
   activeLessonId: number;
   onOpenLesson: (lessonId: number) => void;
 }
@@ -30,6 +31,7 @@ const PAD_Y = 76;
 
 export function SkillTreeView({
   completedLessons,
+  passedCalculations,
   activeLessonId,
   onOpenLesson,
 }: SkillTreeViewProps) {
@@ -134,7 +136,7 @@ export function SkillTreeView({
             Foundations Dependency Map
           </h1>
           <p className="text-sm text-[#94A3B8] mt-1 max-w-2xl">
-            Drag to pan, scroll to zoom, and click any lesson to inspect its sources and prerequisite links. Phases 1–8 include original interactive labs; later phases include worked examples and paper-practice worksheets.
+            Drag to pan and scroll to zoom. Select a lesson to see its prerequisites and practice status. A completed node records a quiz pass or worksheet review. Each lesson also has a separate calculation.
           </p>
         </div>
 
@@ -391,6 +393,9 @@ export function SkillTreeView({
               </p>
 
               <div className="space-y-3 text-xs border-t border-[#1E293B] pt-3">
+                <div>
+                  <span className="text-[#a4e5d2]">{passedCalculations.includes(selectedNode.id) ? 'Independent calculation passed' : 'Independent calculation still to solve'}</span>
+                </div>
                 <div>
                   <span className="text-[#64748B] block mb-0.5">Source reference</span>
                   <span className="text-[#E6EBF5]">{selectedNode.sourceRef}</span>

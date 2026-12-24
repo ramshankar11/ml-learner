@@ -40,7 +40,7 @@ export interface AlgorithmSpec {
   family: AlgorithmFamily;
   tagline: string;
   linkedLessonId: number;
-  linkedLessonLabel: string;
+  relatedLessons: number[];
   coreTerms: TermLink[];
   whyFirstPlace: string;
   whyCalledThat: string;
@@ -80,7 +80,7 @@ export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
     family: 'Predict Numbers',
     tagline: 'Draw the single straight line that misses every point by as little as possible.',
     linkedLessonId: 42,
-    linkedLessonLabel: 'Lesson 42: Linear Regression',
+    relatedLessons: [46],
     coreTerms: [
       { symbolId: 'slope', label: 'slope (m)' },
       { symbolId: 'intercept', label: 'intercept (b)' },
@@ -165,7 +165,7 @@ export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
     family: 'Classify',
     tagline: 'Draw a straight dividing line—and turn distance from it into a calibrated yes/no probability.',
     linkedLessonId: 43,
-    linkedLessonLabel: 'Lesson 43: Logistic Regression',
+    relatedLessons: [38, 48],
     coreTerms: [
       { symbolId: 'logisticReg', label: 'sigmoid' },
       { symbolId: 'decisionBoundary', label: 'decision boundary' },
@@ -250,7 +250,7 @@ export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
     family: 'Classify',
     tagline: 'Do zero math training—simply look up the k closest known examples and take a vote.',
     linkedLessonId: 50,
-    linkedLessonLabel: 'Lesson 50: Classic Models',
+    relatedLessons: [9, 29],
     coreTerms: [
       { symbolId: 'featureScaling', label: 'feature scaling' },
       { symbolId: 'hyperparameter', label: 'k (hyperparameter)' },
@@ -334,8 +334,8 @@ export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
     shortName: 'Decision Tree',
     family: 'Trees & Ensembles',
     tagline: 'Play a smart game of 20 Questions by cutting the map into pure, easy-to-read rectangles.',
-    linkedLessonId: 50,
-    linkedLessonLabel: 'Lesson 50: Classic Models',
+    linkedLessonId: 66,
+    relatedLessons: [50],
     coreTerms: [
       { symbolId: 'gini', label: 'Gini impurity' },
       { symbolId: 'entropy', label: 'entropy' },
@@ -419,8 +419,8 @@ export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
     shortName: 'Boosting',
     family: 'Trees & Ensembles',
     tagline: 'Combine a team of weak little trees—either voting in parallel or fixing each other’s leftover mistakes.',
-    linkedLessonId: 44,
-    linkedLessonLabel: 'Lesson 44: Bias & Variance',
+    linkedLessonId: 67,
+    relatedLessons: [66, 44],
     coreTerms: [
       { symbolId: 'ensemble', label: 'ensemble' },
       { symbolId: 'boosting', label: 'gradient boosting' },
@@ -504,8 +504,8 @@ export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
     shortName: 'SVM',
     family: 'Classify',
     tagline: 'Do not settle for any dividing line—pick the fence with the widest possible safety street on both sides.',
-    linkedLessonId: 10,
-    linkedLessonLabel: 'Lesson 10: Dot Product',
+    linkedLessonId: 68,
+    relatedLessons: [10],
     coreTerms: [
       { symbolId: 'hyperplane', label: 'hyperplane' },
       { symbolId: 'margin', label: 'margin' },
@@ -589,8 +589,8 @@ export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
     shortName: 'Naive Bayes',
     family: 'Classify',
     tagline: 'Multiply simple per-clue probabilities using Bayes’ rule—fast enough to filter billions of messages.',
-    linkedLessonId: 32,
-    linkedLessonLabel: 'Lesson 32: Bayes’ Theorem',
+    linkedLessonId: 50,
+    relatedLessons: [32],
     coreTerms: [
       { symbolId: 'bayes', label: 'Bayes’ rule' },
       { symbolId: 'prior', label: 'prior' },
@@ -675,7 +675,7 @@ export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
     family: 'Group & Compress',
     tagline: 'Discover natural neighborhoods inside completely unlabeled dots by letting K center pins dance to equilibrium.',
     linkedLessonId: 50,
-    linkedLessonLabel: 'Lesson 50: Classic Models',
+    relatedLessons: [69],
     coreTerms: [
       { symbolId: 'centroid', label: 'centroid' },
       { symbolId: 'inertia', label: 'inertia (WCSS)' },
@@ -760,7 +760,7 @@ export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
     family: 'Group & Compress',
     tagline: 'Tilt a camera angle until a messy cloud spreads widest—keeping maximum information in fewer dimensions.',
     linkedLessonId: 49,
-    linkedLessonLabel: 'Lesson 49: PCA',
+    relatedLessons: [58],
     coreTerms: [
       { symbolId: 'pca', label: 'PCA' },
       { symbolId: 'eigen', label: 'eigenvector' },
@@ -845,7 +845,7 @@ export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
     family: 'Neural & LLM',
     tagline: 'Stack tiny bent neurons into layers, measure the mistake, and walk blame arrows backward to tune every knob.',
     linkedLessonId: 54,
-    linkedLessonLabel: 'Lesson 54: Backpropagation',
+    relatedLessons: [51, 53],
     coreTerms: [
       { symbolId: 'relu', label: 'ReLU neuron' },
       { symbolId: 'backprop', label: 'backpropagation' },
@@ -929,8 +929,8 @@ export const ALGORITHMS_CATALOG: AlgorithmSpec[] = [
     shortName: 'Transformer',
     family: 'Neural & LLM',
     tagline: 'Let every word look at every other word in parallel, blend context through attention, refine through an MLP, and predict the next token.',
-    linkedLessonId: 56,
-    linkedLessonLabel: 'Lesson 56: Modern AI Foundations',
+    linkedLessonId: 85,
+    relatedLessons: [79, 81, 82, 83, 84, 103],
     coreTerms: [
       { symbolId: 'selfAttention', label: 'self-attention' },
       { symbolId: 'qkv', label: 'Q, K, V vectors' },
