@@ -5,8 +5,8 @@ import type { ProgressState } from '../../store/progress';
 import { useRatings } from '../engine/DepthGuide';
 import { GlossaryDrawer } from '../shell/GlossaryDrawer';
 import type { ActiveView } from '../shell/TopBar';
-import { headingFor, adjacentReadings, isReading, matchesReading, OPTIONAL, READINGS } from '../../data/courseConnections';
-import { Reading, Supplement } from './Reading';
+import { headingFor, adjacentReadings, isReading, matchesReading, READINGS } from '../../data/courseConnections';
+import { Reading } from './Reading';
 import { Activity } from './Activity';
 
 type Open = (id:number)=>void;
@@ -51,6 +51,7 @@ function Overlay({title, close, children}: {title:string;close:()=>void;children
 export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props) {
   const [course,setCourse] = useState(initialCourse);
   const [saved,setSaved] = useState(true);
+  const [practice,setPractice] = useState(false);
   const [outline,setOutline] = useState(false);
   const [filter,setFilter] = useState('');
   const [review,setReview] = useState<CourseStep>();
@@ -80,6 +81,7 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
       const linked = stepAt(new URLSearchParams(location.search).get('step'));
       if (linked) setCourse(c=>moveCourse(c,linked));
       setOutline(false);
+      setPractice(false);
       setReview(undefined);
     }
     window.addEventListener('popstate',restore);
@@ -101,6 +103,7 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
     if (url.href!==location.href) history.pushState(null,'',url);
     setCourse(c=>moveCourse(c,to,record?step:undefined));
     setOutline(false);
+    setPractice(false);
     setReview(undefined);
   }
 
@@ -110,17 +113,7 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
   }
   function openLab(id:string) { setReview(stepAt('lab-'+id)); }
   function content(s:CourseStep) {
-    if (isReading(s)) {
-      const related = OPTIONAL.filter(item => item.after === s.after);
-      return <>
-        <Reading step={s}/>
-        {s.kind === 'lesson' && <Supplement title="Further maths and optional practice">
-          {related.map(item => <button key={item.key} className="block text-left text-[#a9d5ff] hover:underline"
-            onClick={()=>go(item)}>{LABELS[item.kind]} · {item.title}</button>)}
-          {lesson(s.after,openLesson)}
-        </Supplement>}
-      </>;
-    }
+    if (isReading(s)) return <Reading step={s}/>;
     return <Activity step={s} openLesson={openLesson} openLab={openLab}
       onSolve={()=>setCourse(c=>c.python.includes(s.key)?c:{...c,python:[...c.python,s.key]})}/>;
   }
@@ -166,14 +159,13 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
             {unread.length ? ' You can return to the readings you skipped.' : ' Try applying the ideas to a fresh set of numbers.'}</p>
           <p>Take inputs 1 and 2 with targets 3 and 5. Start with a weight of 1 and bias of 0.
             Can you predict both outputs, measure the average squared error and explain why both parameters should increase?</p>
-          <details className="space-y-3">
-            <summary className="cursor-pointer text-[#a9d5ff]">Check the calculation</summary>
+          <div className="space-y-3">
             <p>Predictions 1 and 2 give errors −2 and −3. The mean squared error is (4 + 9) / 2 = 6.5.
               Both predictions are low and both inputs positive. The weight gradient is −2 × 1 − 3 × 2 = −8.
               The bias gradient is −2 − 3 = −5. The factor of two from squaring cancels the division by two examples.</p>
             <p>Subtracting each gradient times 0.1 gives w = 1.8 and b = 0.5. Predictions 2.3 and 4.1 give
               an average loss of 0.65. This is evidence of a better fit on these examples. Assess generalisation on other examples.</p>
-          </details>
+          </div>
           {remaining.length>0 && <details>
             <summary className="cursor-pointer text-[#9fcfff]">Unread or marked for review ({remaining.length})</summary>
             {remaining.map(renderEntry)}
@@ -186,7 +178,10 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
             <button className={secondary} onClick={()=>go(stepAt('training-1')!)}>Revisit the training loop</button>
           </details>
         </section>}
-      {next && <p className="text-sm text-[#afc1d8]">Next · {headingFor(next)}</p>}
+      {next && <div className="flex flex-wrap items-center gap-3 justify-between pt-3 border-t border-[#243248]">
+        <p className="text-sm text-[#afc1d8]">Next · {headingFor(next)}</p>
+        {isLesson && <button className={secondary} onClick={()=>setPractice(true)}>Practise this lesson</button>}
+      </div>}
     </main>
     <footer className="border-t border-[#253249] bg-[#0e1520] pb-[env(safe-area-inset-bottom)]">
       <div className="max-w-[760px] mx-auto px-4 sm:px-8 py-2.5 flex gap-2 items-center justify-between">
@@ -195,9 +190,12 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
           <button className={primary} onClick={contents}>Course outline</button>}
       </div>
     </footer>
+    {practice && isLesson && <Overlay title={'Practice · Lesson '+step.after} close={()=>setPractice(false)}>
+      {lesson(step.after,openLesson)}
+    </Overlay>}
     {outline && <Overlay title="Course outline" close={()=>setOutline(false)}>
       <p className="text-sm text-[#b5c7dd]">{READINGS.length-unread.length} of {READINGS.length} readings completed.
-        Continue follows the concepts in order. Extra maths, labs and practice are optional.</p>
+        Continue follows the readings in order. Find related exercises and reference material below each group.</p>
       <div className="flex flex-wrap gap-2">
         <button className={secondary} onClick={()=>go(COURSE[0])}>Go to the beginning</button>
         {firstUnread && <button className={secondary} onClick={()=>go(firstUnread)}>First unstudied step</button>}
