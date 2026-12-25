@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { CHAPTERS } from '../../data/chapters';
 import { TrainingLoop } from './TrainingLoop';
 import { CodeTrace, Derivation } from './DepthGuide';
 import { FIRST_PRINCIPLES } from '../../data/firstPrinciples';
@@ -33,11 +32,6 @@ export function FirstPrinciplesCard({ lessonId, onSelectLesson, guided = false, 
   return (
     <section aria-label="First principles" className="space-y-5 text-[15px] leading-relaxed text-[#CBD5E1]">
       {!guided && lessonId === 1 && <BeforeYouStart expanded />}
-      {guided && <article className="max-w-[65ch] text-[17px] leading-[1.8] space-y-4 text-[#dbe6f2]" aria-label="Meera’s lunch shop">
-        {CHAPTERS[lessonId].slice(1).map((paragraph,i)=>
-          <p key={i} className={paragraph.length < 150 && paragraph.endsWith('?') ? 'text-[#ffe1ad]' : undefined}>{paragraph}</p>)}
-      </article>}
-      {guided && <h2 className="pt-3 font-display text-2xl font-semibold text-white">{lesson.title}</h2>}
       <div className="space-y-2">
         {!guided && <>
           <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">Start with the problem</h2>

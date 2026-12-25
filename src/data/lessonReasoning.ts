@@ -8,16 +8,16 @@ export interface LessonReasoning {
 // Separate from each lesson’s worked example and its existing self-review.
 export const REASONING: Record<number, LessonReasoning> = {
   1: {
-    why: "A rule can stay fixed while the input changes. At ₹35 per box plus ₹10 delivery, two boxes cost ₹80 and three cost ₹115. In 35x + 10 the missing multiplication sign means 35 × x. A second rule can take the bill as its input.",
+    why: "At input 3, the rule 2x + 1 gives 7. Replacing 3 with 4 gives 9 without changing the rule. Replacing the multiplier 2 with 3 changes how the rule responds to every nonzero input.",
     question: "If a rule doubles the input and then adds 4, what comes out for input 5?",
     answer: 14,
     solution: "Double 5 to get 10, then add 4. Adding before doubling would give 18.",
   },
   2: {
-    why: "Compare the two bills from the same shop. One extra item raises the bill by ₹35. That is the slope. Work backward from ₹80 for two items and remove ₹70 of item cost. The remaining ₹10 is the intercept, the predicted bill at zero items if the rule still applies.",
-    question: "Bills of ₹85 for 3 items and ₹135 for 5 follow one straight line. What is the fixed charge?",
+    why: "A change of four in y over two units in x gives two per unit. Starting from (1, 3) and moving one unit left gives y = 1. That is the intercept.",
+    question: "A line passes through (3, 85) and (5, 135). What is the intercept?",
     answer: 10,
-    solution: "Two more items cost ₹50, so each costs ₹25. Subtract 3 × 25 from 85.",
+    solution: "The slope is (135 − 85)/(5 − 3) = 25. Subtract 3 × 25 from 85 to get 10.",
   },
   3: {
     why: "Adding 2 repeatedly gives 1, 3, 5, 7. Multiplying by 2 repeatedly gives 1, 2, 4, 8. The second pattern keeps a fixed ratio, which is why the step count goes in the exponent. Go backward one step by dividing. A half step multiplies by √2 because two half steps must double the amount.",
@@ -248,7 +248,7 @@ export const REASONING: Record<number, LessonReasoning> = {
     solution: "Equal scores have identical exponentials. Each gets one third of the total.",
   },
   41: {
-    why: "Think of an order table. Quantity is a feature and the actual bill is a label, so predicting the bill is supervised learning. Grouping similar orders without labels is unsupervised. Hiding part of a record and predicting it creates a self-supervised target. An optimizer adjusts parameters using training rows. Use validation to choose settings such as step size, then use untouched test rows for the final estimate.",
+    why: "If a feature is only recorded after the target is known, it cannot support a prediction made earlier. Freeze the available features at the intended prediction time. Use validation to choose settings, then test on untouched examples.",
     question: "From 240 rows reserve 15% for validation and 20% for testing. How many remain for training?",
     answer: 156,
     solution: "65% remain. 240 × .65 = 156. Compute scaling statistics on those rows alone.",
@@ -392,7 +392,7 @@ export const REASONING: Record<number, LessonReasoning> = {
     solution: "(5−10)/(30−10) = −5/20. A future point may fall outside the original range.",
   },
   65: {
-    why: "Return to the same table of orders. Predicting known delivery times is supervised. Grouping unlabeled customers is unsupervised. Hiding a field to predict it is self-supervised. Mixing a few labeled rows with many unlabeled ones is semi-supervised. Inductive bias means the kinds of rules a learner tends to prefer.",
+    why: "Predicting labels is supervised learning. Grouping unlabelled points is unsupervised. Hiding a feature and predicting it is self-supervised. Combining a few labelled rows with many unlabelled ones is semi-supervised. Inductive bias is the preference for certain rules over others.",
     question: "A project has 80 unlabeled rows and 20 labeled ones. What percentage of the combined rows carry labels?",
     answer: 20,
     solution: "20 out of 100 rows have labels. If both groups inform the supervised task this can be semi-supervised learning.",
@@ -722,7 +722,7 @@ export const REASONING: Record<number, LessonReasoning> = {
     solution: "6 × 100 × 50 = 30,000 floating-point operations. This is an estimate.",
   },
   120: {
-    why: "A shop may receive larger orders while keeping its pricing rule fixed. That changes the input distribution. If the same order now has a different charge, the conditional target rule has changed too. Check both the measurements and the rule before retraining.",
+    why: "A change in the input distribution can occur even if the correct rule is unchanged. When the same input now implies a different distribution of targets, the relationship has changed too. Check the measurements and the rule before retraining.",
     question: "An error rate changes from 4% to 11%. How many percentage points did it rise?",
     answer: 7,
     solution: "Subtract the two percentages. Relative percentage change uses a different denominator.",

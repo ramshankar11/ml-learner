@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, List, Search, X } from 'lucide-react';
-import { COURSE, COURSE_STORAGE, COURSE_TOTAL, LABELS, PHASE_GROUPS, moveCourse, parseCourse, stepAt, type CourseStep } from '../../data/course';
-import { ORIGINAL_LESSON_COUNT } from '../../data/curriculum';
+import { COURSE, COURSE_STORAGE, LABELS, PHASE_GROUPS, moveCourse, parseCourse, stepAt, type CourseStep } from '../../data/course';
 import type { ProgressState } from '../../store/progress';
 import { useRatings } from '../engine/DepthGuide';
 import { GlossaryDrawer } from '../shell/GlossaryDrawer';
 import type { ActiveView } from '../shell/TopBar';
-import { CHAPTERS } from '../../data/chapters';
-import { CONNECTIONS, HANDOFFS } from '../../data/courseConnections';
+import { headingFor, adjacentReadings, isReading, matchesReading, OPTIONAL, READINGS } from '../../data/courseConnections';
+import { Reading, Supplement } from './Reading';
 import { Activity } from './Activity';
 
 type Open = (id:number)=>void;
@@ -21,10 +20,6 @@ interface Props {
 const secondary = 'inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm text-[#c0d2e6] hover:bg-[#1d2e42]';
 const primary = 'inline-flex items-center justify-center gap-2 px-5 py-3 font-semibold rounded-xl bg-[#8ddac5] text-[#09251f] hover:bg-[#adeeda]';
 const references = [['lesson','Lessons'],['algorithms','Algorithms'],['foundations','Foundations'],['tree','Skill Tree']] as const;
-
-function readingTitle(step: CourseStep) {
-  return step.kind === 'lesson' ? CHAPTERS[step.after][0] : step.title;
-}
 
 function initialCourse() {
   let saved: string | null = null;
@@ -61,20 +56,16 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
   const [review,setReview] = useState<CourseStep>();
   const ratings = useRatings();
   const step = stepAt(course.current)!;
-  const position = COURSE.indexOf(step);
-  const previous = COURSE[position-1];
-  const next = COURSE[position+1];
+  const {previous, next} = adjacentReadings(step);
   const phase = PHASE_GROUPS[step.phase];
-  const within = phase.steps.indexOf(step);
+  const phaseReadings = phase.steps.filter(isReading);
+  const within = phaseReadings.indexOf(step);
   const isEnd = step.kind==='finish';
   const isLesson = step.kind==='lesson';
-  const firstUnread = COURSE.find(s=>s.kind!=='finish' && !course.studied.includes(s.key));
-  const reviewNeeded = (s:CourseStep) => {
-    if (s.kind==='lesson') return !progress.completedLessons.includes(s.after) ||
-      !progress.passedCalculations.includes(s.after) || ratings[s.after]==='review';
-    return s.kind==='trace' && !course.python.includes(s.key);
-  };
-  const remaining = COURSE.filter(s=>s.kind!=='finish' && (!course.studied.includes(s.key) || reviewNeeded(s)));
+  const unread = READINGS.filter(s=>!course.studied.includes(s.key));
+  const firstUnread = unread[0];
+  const flagged = READINGS.filter(s=>s.kind==='lesson' && ratings[s.after]==='review');
+  const remaining = READINGS.filter(s=>unread.includes(s) || flagged.includes(s));
   const heading = useRef<HTMLDivElement>(null);
   const legacy = stepAt('lesson-'+progress.activeLessonId);
   const wide = step.kind==='lab' || step.kind==='compare';
@@ -119,16 +110,28 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
   }
   function openLab(id:string) { setReview(stepAt('lab-'+id)); }
   function content(s:CourseStep) {
-    if (s.kind==='lesson') return lesson(s.after,openLesson);
+    if (isReading(s)) {
+      const related = OPTIONAL.filter(item => item.after === s.after);
+      return <>
+        <Reading step={s}/>
+        {s.kind === 'lesson' && <Supplement title="Further maths and optional practice">
+          {related.map(item => <button key={item.key} className="block text-left text-[#a9d5ff] hover:underline"
+            onClick={()=>go(item)}>{LABELS[item.kind]} · {item.title}</button>)}
+          {lesson(s.after,openLesson)}
+        </Supplement>}
+      </>;
+    }
     return <Activity step={s} openLesson={openLesson} openLab={openLab}
       onSolve={()=>setCourse(c=>c.python.includes(s.key)?c:{...c,python:[...c.python,s.key]})}/>;
   }
   function contents() { setFilter(''); setOutline(true); }
   const query = filter.trim().toLowerCase();
-  const matches = (s: CourseStep) => !query || (isNaN(Number(query))
-    ? [s.title, LABELS[s.kind], s.key, CONNECTIONS[s.key], ...(s.kind==='lesson' ? CHAPTERS[s.after] : [])]
-        .join(' ').toLowerCase().includes(query)
-    : s.kind==='lesson' && s.after===Number(query));
+  const matches = (s: CourseStep) => matchesReading(s, query) || LABELS[s.kind].toLowerCase().includes(query);
+  const renderEntry = (s: CourseStep) => <button key={s.key} aria-current={s===step?'step':undefined} onClick={()=>go(s)}
+    className={'w-full p-3 rounded-lg text-left flex gap-3 items-center text-sm hover:bg-[#17273b] '+(s===step?'bg-[#192e44]':'')}>
+    {course.studied.includes(s.key)?<Check size={16} className="shrink-0 text-[#8ddac5]"/>:<ChevronRight size={16} className="shrink-0"/>}
+    <span>{LABELS[s.kind]}{s.kind==='lesson'?' '+s.after:''} · {headingFor(s)}{flagged.includes(s)?' · Review':''}</span>
+  </button>;
 
   return <div className="min-h-[100dvh] flex flex-col">
     <header className="sticky top-0 z-40 bg-[#0a0e16]/95 backdrop-blur border-b border-[#243248]">
@@ -145,95 +148,74 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
       </div>
     </header>
 
-    <main data-step={step.key} className={'flex-1 mx-auto w-full space-y-5 py-5 sm:py-9 [overflow-wrap:anywhere] '+(wide?'max-w-[1440px] px-3':'max-w-[820px] px-5 sm:px-8')}>
+    <main data-step={step.key} className={'flex-1 mx-auto w-full space-y-5 py-5 sm:py-9 [overflow-wrap:anywhere] '+(wide?'max-w-[1440px] px-3':'max-w-[760px] px-5 sm:px-8')}>
       <div ref={heading} tabIndex={-1} className="outline-none space-y-3">
-        {!isEnd && <div className="space-y-2.5">
-          <div className="flex justify-between items-center gap-3 text-sm text-[#aebed2]">
-            <span>Phase {step.phase} · {phase.title}</span>
-            <span className="shrink-0 tabular-nums">{within+1} of {phase.steps.length}</span>
-          </div>
-          <div className="flex gap-1" aria-hidden="true">
-            {phase.steps.map((s,i)=><div key={s.key} className={'h-1.5 rounded-full flex-1 '+(i===within?'bg-[#96c7ff]':course.studied.includes(s.key)?'bg-[#57b59e]':'bg-[#243347]')}/>)}
-          </div>
+        {!isEnd && <div className="flex justify-between items-center gap-3 text-sm text-[#aebed2]">
+          <span>{phase.title === headingFor(step) ? 'Phase '+phase.id : phase.title}</span>
+          <span className="shrink-0 tabular-nums">{within>=0 ? (within+1)+' of '+phaseReadings.length : 'Optional'}</span>
         </div>}
         {!saved && <p className="text-sm text-amber-200">Browser storage is unavailable. Your place is saved only during this visit.</p>}
-        <div className="text-[#8ddac5] font-semibold text-xs tracking-widest uppercase pt-2">
-          {LABELS[step.kind]}{isLesson?' '+step.after:''}{course.studied.includes(step.key)?' · Revisit':''}
-        </div>
-        {step.kind!=='lab' && <h1 className="font-display text-3xl sm:text-[40px] font-semibold leading-[1.12] tracking-tight text-white">{readingTitle(step)}</h1>}
-        {position===0 && !course.studied.length && legacy && (progress.activeLessonId>1 || progress.completedLessons.length>0) &&
-          <button className={secondary+' border border-[#2c4255]'} onClick={()=>go(legacy)}>Already studying? Go to L{legacy.after} · {legacy.title} <ArrowRight size={16}/></button>}
+        {isLesson && <p className="text-sm font-medium text-[#8ddac5]">Lesson {step.after}</p>}
+        {step.kind!=='lab' && <h1 className="font-display text-3xl sm:text-[36px] font-semibold leading-[1.12] tracking-tight text-white">{headingFor(step)}</h1>}
+        {step===COURSE[0] && !course.studied.length && legacy && (progress.activeLessonId>1 || progress.completedLessons.length>0) &&
+          <button className={secondary+' border border-[#2c4255]'} onClick={()=>go(legacy)}>Already studying? Go to L{legacy.after} · {headingFor(legacy)} <ArrowRight size={16}/></button>}
       </div>
-      {CONNECTIONS[step.key] && <p className="max-w-[66ch] text-[17px] leading-8 text-[#d2e1f2]">{CONNECTIONS[step.key]}</p>}
-      {!isEnd ? <div key={step.key} className="space-y-5">{content(step)}</div> :
-        <section className="space-y-5">
-          <details className="text-[#cce3f6] space-y-3">
-            <summary className="cursor-pointer text-[#96cfff]">Compare your reply with Meera’s</summary>
-            <p>“Two for pickup, ₹70 for the same dish. What time will you collect them?” Confirm the current menu and kitchen availability. Drop the address, fee and travel forecast. A pickup time still depends on preparation. If a delivery was already booked, check its status before changing anything.</p>
+      {!isEnd ? <div key={step.key} className="space-y-6">{content(step)}</div> :
+        <section className="space-y-5 leading-7 text-[#dbe6f2]">
+          <p>You’ve read {READINGS.length-unread.length} of {READINGS.length} pages.
+            {unread.length ? ' You can return to the readings you skipped.' : ' Try applying the ideas to a fresh set of numbers.'}</p>
+          <p>Take inputs 1 and 2 with targets 3 and 5. Start with a weight of 1 and bias of 0.
+            Can you predict both outputs, measure the average squared error and explain why both parameters should increase?</p>
+          <details className="space-y-3">
+            <summary className="cursor-pointer text-[#a9d5ff]">Check the calculation</summary>
+            <p>Predictions 1 and 2 give errors −2 and −3. The mean squared error is (4 + 9) / 2 = 6.5.
+              Both predictions are low and both inputs positive. The weight gradient is −2 × 1 − 3 × 2 = −8.
+              The bias gradient is −2 − 3 = −5. The factor of two from squaring cancels the division by two examples.</p>
+            <p>Subtracting each gradient times 0.1 gives w = 1.8 and b = 0.5. Predictions 2.3 and 4.1 give
+              an average loss of 0.65. This is evidence of a better fit on these examples. Assess generalisation on other examples.</p>
           </details>
-          <p className="text-lg">{remaining.length ? 'Here’s what to revisit before your first implementation.' : 'You’ve worked through the full path. Now try a new example without the walkthrough.'}</p>
-          <ul className="space-y-3 p-5 rounded-xl bg-[#101b29] text-[#c5d6e8]">
-            <li>Course steps studied · {course.studied.length}/{COURSE_TOTAL}</li>
-            <li>Lesson quizzes passed or worksheets reviewed · {progress.completedLessons.length}/132</li>
-            <li>Independent calculations passed · {progress.passedCalculations.length}/132</li>
-            <li>Python phases solved · {course.python.length}/18</li>
-            <li>Explanations marked for review · {Object.values(ratings).filter(r=>r==='review').length}</li>
-          </ul>
-          {remaining.length>0 && <div className="space-y-4">
-            <button className={primary} onClick={()=>go(remaining[0])}>Revisit · {remaining[0].title}<ArrowRight size={18}/></button>
-            <details className="space-y-3">
-              <summary className="cursor-pointer text-[#9fcfff]">Review list · {remaining.length} steps</summary>
-              {remaining.map(s=><button key={s.key} className="block w-full text-left text-sm text-[#c0d9ee] py-2 border-b border-[#243347]" onClick={()=>go(s)}>
-                {s.title} · {!course.studied.includes(s.key)?'Unstudied':s.kind==='trace'?'Try a Python prediction':[
-                  !progress.completedLessons.includes(s.after) && (s.after<=ORIGINAL_LESSON_COUNT?'Quiz':'Worksheet'),
-                  !progress.passedCalculations.includes(s.after) && 'Calculation',
-                  ratings[s.after]==='review' && 'Explanation',
-                ].filter(Boolean).join(' · ')}
-              </button>)}
-            </details>
-          </div>}
-
-          <button className={secondary} onClick={()=>go(stepAt('training-1')!)}>Revisit the full training loop</button>
+          {remaining.length>0 && <details>
+            <summary className="cursor-pointer text-[#9fcfff]">Unread or marked for review ({remaining.length})</summary>
+            {remaining.map(renderEntry)}
+          </details>}
+          <details className="text-sm text-[#b9cce2] space-y-2">
+            <summary className="cursor-pointer">Optional practice record</summary>
+            <p>Lesson quizzes passed or worksheets reviewed · {progress.completedLessons.length}/132</p>
+            <p>Independent calculations passed · {progress.passedCalculations.length}/132</p>
+            <p>Python predictions passed · {course.python.length}/18</p>
+            <button className={secondary} onClick={()=>go(stepAt('training-1')!)}>Revisit the training loop</button>
+          </details>
         </section>}
-
-      {isLesson && <div className="flex flex-wrap gap-4 text-sm text-[#b9cce2]">
-        <span>{step.after<=ORIGINAL_LESSON_COUNT
-          ? (progress.completedLessons.includes(step.after)?'✓ Quiz passed':'○ Quiz pending')
-          : (progress.completedLessons.includes(step.after)?'✓ Worksheet reviewed':'○ Worksheet pending')}</span>
-        <span>{progress.passedCalculations.includes(step.after)?'✓ Calculation passed':'○ Calculation pending'}</span>
-        {ratings[step.after]==='review' && <span>Saved for review</span>}
-      </div>}
-      {step.kind==='trace' && course.python.includes(step.key) && <p className="text-[#8ddac5]">✓ Phase prediction passed</p>}
-      {next && reviewNeeded(step) && <p className="text-sm text-[#b3c6db]">You can continue. Unfinished checks will stay on your review list.</p>}
-      {next && next.phase!==step.phase && <p className="max-w-[65ch] border-l-2 border-[#8ddac5] pl-4 leading-7 text-[#d5e5f5]">{HANDOFFS[step.phase]}</p>}
-      {next && <p className="text-sm text-[#afc1d8]">Up next · {next.phase!==step.phase?'Phase '+next.phase+' · ':''}{LABELS[next.kind]}{next.kind==='lesson'?' '+next.after:''} · {readingTitle(next)}</p>}
+      {next && <p className="text-sm text-[#afc1d8]">Next · {headingFor(next)}</p>}
     </main>
-    <footer className="sticky bottom-0 z-30 border-t border-[#253249] bg-[#0e1520] pb-[env(safe-area-inset-bottom)]">
-      <div className="max-w-[820px] mx-auto px-4 sm:px-8 py-2.5 flex gap-2 items-center justify-between">
+    <footer className="border-t border-[#253249] bg-[#0e1520] pb-[env(safe-area-inset-bottom)]">
+      <div className="max-w-[760px] mx-auto px-4 sm:px-8 py-2.5 flex gap-2 items-center justify-between">
         {previous?<button className={secondary} onClick={()=>go(previous)}><ArrowLeft size={16}/> Previous</button>:<span className="text-xs text-[#98afc5]">{saved?'Saves in this browser':'This visit only'}</span>}
         {next ? <button className={primary} onClick={()=>go(next,true)}>Continue <ArrowRight size={18}/></button> :
           <button className={primary} onClick={contents}>Course outline</button>}
       </div>
     </footer>
     {outline && <Overlay title="Course outline" close={()=>setOutline(false)}>
-      <p className="text-sm text-[#b5c7dd]">{course.studied.length} of {COURSE_TOTAL} steps studied. Continue records a study step. Quiz answers and calculations are checked separately.</p>
+      <p className="text-sm text-[#b5c7dd]">{READINGS.length-unread.length} of {READINGS.length} readings completed.
+        Continue follows the concepts in order. Extra maths, labs and practice are optional.</p>
       <div className="flex flex-wrap gap-2">
         <button className={secondary} onClick={()=>go(COURSE[0])}>Go to the beginning</button>
         {firstUnread && <button className={secondary} onClick={()=>go(firstUnread)}>First unstudied step</button>}
-        <button className={secondary} onClick={()=>go(COURSE[COURSE_TOTAL])}>Course review</button>
+        <button className={secondary} onClick={()=>go(stepAt('finish-1')!)}>Course review</button>
       </div>
-      <input type="search" aria-label="Find a course step" placeholder="Lesson number, concept or story" value={filter} onChange={e=>setFilter(e.target.value)}
+      <input type="search" aria-label="Find a course step" placeholder="Lesson number, concept or exercise" value={filter} onChange={e=>setFilter(e.target.value)}
         className="w-full p-3 bg-[#09111d] border border-[#304860] rounded-lg"/>
       {PHASE_GROUPS.map(group=>{
-        const steps = group.steps.filter(matches);
-        if (!steps.length) return null;
+        const steps = group.steps.filter(isReading).filter(matches);
+        const extra = group.steps.filter(s=>!isReading(s)).filter(matches);
+        if (!steps.length && !extra.length) return null;
         return <details className="border-b border-[#233649] pb-3" key={group.id} open={!!query || group.id===step.phase}>
-          <summary className="cursor-pointer text-[#b7d9ff] font-medium">Phase {group.id} · {group.title}</summary>
-          {steps.map(s=><button key={s.key} aria-current={s===step?'step':undefined} onClick={()=>go(s)}
-            className={'w-full p-3 rounded-lg text-left flex gap-3 items-center text-sm hover:bg-[#17273b] '+(s===step?'bg-[#192e44]':'')}>
-            {course.studied.includes(s.key)?<Check size={16} className="shrink-0 text-[#8ddac5]"/>:<ChevronRight size={16} className="shrink-0"/>}
-            <span>{LABELS[s.kind]}{s.kind==='lesson'?' '+s.after:''} · {s.title}{s.kind==='lesson' && <span className="block text-[#afc6d9]">{readingTitle(s)}</span>}{course.studied.includes(s.key)&&reviewNeeded(s)?' · Review':''}</span>
-          </button>)}
+          <summary className="cursor-pointer text-[#b7d9ff] font-medium">{group.title}</summary>
+          {steps.map(renderEntry)}
+          {!!extra.length && <details open={!!query} className="pt-2 pl-4">
+            <summary className="cursor-pointer text-sm text-[#afc6d9]">Optional material ({extra.length})</summary>
+            {extra.map(renderEntry)}
+          </details>}
         </details>;
       })}
       {!COURSE.slice(0,-1).some(matches) && <p>No matching course steps.</p>}
@@ -242,7 +224,7 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
       </details>
     </Overlay>}
     {review && <Overlay key={review.key} title={review.kind==='lesson'?'Lesson '+review.after:'Review'} close={()=>setReview(undefined)}>
-      {review.kind==='lesson' && <h2 className="font-display text-xl">{readingTitle(review)}</h2>}
+      {review.kind==='lesson' && <h2 className="font-display text-xl">{headingFor(review)}</h2>}
       {content(review)}
     </Overlay>}
     <GlossaryDrawer guided open={glossary} onClose={()=>setGlossary(false)} onOpenLesson={openLesson} onOpenFoundations={()=>{setGlossary(false); contents();}}/>
