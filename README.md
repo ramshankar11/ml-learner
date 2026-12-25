@@ -12,6 +12,19 @@ A no-code learning path for understanding the mathematics, mechanisms, and pract
 
 See the [lesson-by-lesson curriculum review](docs/curriculum-audit.md) for the original gaps, changes, worked explanations and verification limits.
 
+## From the formulas to your first program
+
+Every lesson has an expandable **Where does this rule come from?** section. Follow the three steps, then try **Before coding** with the answer covered. Say the values at each operation and diagnose the bug or limitation. **Review again** puts that question on the roadmap. **I explained it** is a self-rating, separate from the numeric checks. Only the ratings are saved in local browser storage. Scratch notes clear when you leave the lesson.
+
+Under **Foundations → Study roadmap** you can also use these resources.
+
+- **Math workshops** includes 18 short topics with worked examples and review links. Open the relevant ones within a lesson or browse the full list here.
+- **Predict the Python output** has one exercise per phase with five sets of inputs each. Check your prediction before changing the inputs. The app displays Python as text and compares numeric answers locally. Its practice counter resets on leaving this view.
+- **From paper to Python** walks through a complete two-step training program. It is also in Lessons 46 and 132. Reproduce the printed numbers without running it, change the future input and explain why the training output stays fixed.
+- **Before coding** also includes the ten paper projects. Work through a second problem with unfamiliar numbers and justify the evaluation design.
+
+The main guide uses numerical examples, definitions, design choices and derivations as appropriate. A longer argument may depend on later material. Follow its return link after that lesson. Research topics such as measure theory and stochastic differential equations are introductory workshops. The central limit theorem sketch explicitly identifies the Fourier results it uses. These exercises test specific skills and leave the explanation of open-ended choices to the learner.
+
 ## Curriculum (132 lessons; 18 phases)
 
 | Phase | Lessons | Intended understanding |
