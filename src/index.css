@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "katex/dist/katex.min.css";
+@import "./components/course/reading.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {

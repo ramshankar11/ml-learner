@@ -1,8 +1,8 @@
 export const INTRO = [
   ['What a model learns',
-    'A model is a rule for turning information into a prediction. In machine learning (ML) we use examples to decide which rule, or which settings of a rule, work well.',
-    'Consider three pairs of numbers. Input 1 goes with output 3. Input 2 goes with 5. Input 3 goes with 7. Every time the input increases by one, the output increases by two. That suggests trying a multiplier of two.',
-    'Try doubling alone on all three inputs. The answers are 2, 4 and 6. Subtract each from its target and the same gap of 1 appears three times. That shared gap is the reason for adding one to every prediction.',
+    'A model is a rule that turns an input into a prediction. Suppose we know the answers for inputs 1, 2 and 3. Can we predict the answer for 4?',
+    'The recorded answers, called targets, are 3, 5 and 7. Each time the input goes up by one, the answer goes up by two. That makes doubling a useful first guess.',
+    'Doubling gives 2, 4 and 6. Each is one short. Adding one fixes all three predictions. We have just used examples to choose the settings of a rule. This is the basic idea of machine learning (ML).',
     'We can now predict 9 for input 4. That prediction depends on an assumption that the pattern continues. The three pairs alone cannot prove it. Much of machine learning comes down to choosing a useful rule and checking whether it still works on examples we haven’t used.'],
   ['Inputs, targets and predictions',
     'Each pair in [1, 3], [2, 5], [3, 7] is one observation, also called an example. A collection of examples is a dataset. The information we can use to make a prediction is the input. Each measured part of the input is a feature.',
