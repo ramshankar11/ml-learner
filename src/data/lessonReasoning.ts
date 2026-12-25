@@ -8,13 +8,13 @@ export interface LessonReasoning {
 // Separate from each lesson’s worked example and its existing self-review.
 export const REASONING: Record<number, LessonReasoning> = {
   1: {
-    why: "A rule can stay fixed while the input changes. At ₹30 per item plus ₹10 delivery, two items cost ₹70 and three cost ₹100. In 30x + 10 the missing multiplication sign means 30 × x. A second rule can take the bill as its input.",
+    why: "A rule can stay fixed while the input changes. At ₹35 per box plus ₹10 delivery, two boxes cost ₹80 and three cost ₹115. In 35x + 10 the missing multiplication sign means 35 × x. A second rule can take the bill as its input.",
     question: "If a rule doubles the input and then adds 4, what comes out for input 5?",
     answer: 14,
     solution: "Double 5 to get 10, then add 4. Adding before doubling would give 18.",
   },
   2: {
-    why: "Compare the two bills from the same shop. One extra item raises the bill by ₹30. That is the slope. Work backward from ₹70 for two items and remove ₹60 of item cost. The remaining ₹10 is the intercept, the predicted bill at zero items if the rule still applies.",
+    why: "Compare the two bills from the same shop. One extra item raises the bill by ₹35. That is the slope. Work backward from ₹80 for two items and remove ₹70 of item cost. The remaining ₹10 is the intercept, the predicted bill at zero items if the rule still applies.",
     question: "Bills of ₹85 for 3 items and ₹135 for 5 follow one straight line. What is the fixed charge?",
     answer: 10,
     solution: "Two more items cost ₹50, so each costs ₹25. Subtract 3 × 25 from 85.",

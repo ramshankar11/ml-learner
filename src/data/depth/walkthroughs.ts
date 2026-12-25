@@ -11,7 +11,7 @@ export const WALKTHROUGHS: Record<number, Walkthrough> = {
     steps: [
       "Treat the bill as a list of operations. First count x items at w rupees each. That makes wx rupees.",
       "Delivery b is paid once per order. Add it after multiplying. The result f(x) is a number you can feed to another rule g.",
-      "For f(x)=2x+3 and g(u)=u², g(f(2))=49. Reverse the order and f(g(2))=11. Follow the innermost parentheses first.",
+      "To study the discount, start with the ₹70 food total as input instead. Now f adds ₹10 and g halves the amount. g(f(70)) = 40 and f(g(70)) = 45. Read the inner parentheses first.",
     ],
     trace: "bill ← price × count + delivery",
     question: "Why does (price + delivery) × count seem right for one item?",

@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { Children, Fragment, isValidElement, type ReactNode } from 'react';
+import { PredictChallenge } from '../engine/PredictChallenge';
 import { CheckCircle2, ChevronLeft, ChevronRight, Map as MapIcon } from 'lucide-react';
 import { getAdjacentLesson, getLessonById, getLessonsForPhase, PHASES, ACTIVE_LESSONS, ORIGINAL_LESSON_COUNT } from '../../data/curriculum';
 import { ConceptDeepDiveCard } from '../engine/ConceptDeepDiveCard';
@@ -6,6 +7,22 @@ import { IndependentCheck } from '../engine/IndependentCheck';
 import { FirstPrinciplesCard } from '../engine/FirstPrinciplesCard';
 
 const ACTIVE_PHASES = PHASES.filter(phase => ACTIVE_LESSONS.some(lesson => lesson.phase === phase.id));
+
+// The original labs return their own walkthrough followed by a scored challenge.
+// Keep the challenge visible and the live walkthrough accessible alongside the lab.
+function LabReading({children}: {children:ReactNode}) {
+  if (!isValidElement<{children: ReactNode}>(children) || children.type !== Fragment) return children;
+  const parts = Children.toArray(children.props.children);
+  const challenge = parts.findIndex(part => isValidElement(part) && part.type === PredictChallenge);
+  if (challenge < 1) return children;
+  return <>
+    <details className="rounded-xl border border-[#243249] bg-[#0D131F] p-4 space-y-5">
+      <summary className="cursor-pointer font-medium text-[#93C5FD]">Lab instructions and live calculations</summary>
+      {parts.slice(0, challenge)}
+    </details>
+    {parts.slice(challenge)}
+  </>;
+}
 
 interface LessonWorkspaceLayoutProps {
   lessonId: number;
@@ -52,7 +69,7 @@ export function LessonWorkspaceLayout({
       <h2 className="font-display text-2xl font-semibold">{isOriginal?'Try the interactive lab':'Experiment and practise'}</h2>
       <div className="rounded-2xl bg-[#111724] border border-[#1E293B] overflow-hidden">{sandbox}</div>
     </section>
-    {narrative}
+    {isOriginal && <LabReading>{narrative}</LabReading>}
     <IndependentCheck lessonId={lessonId} solved={solved} onSolve={onSolve}/>
   </div>;
 

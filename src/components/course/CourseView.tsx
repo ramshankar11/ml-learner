@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, List, Search, X } from 'lucide-react';
 import { COURSE, COURSE_STORAGE, COURSE_TOTAL, LABELS, PHASE_GROUPS, moveCourse, parseCourse, stepAt, type CourseStep } from '../../data/course';
-import { ORIGINAL_LESSON_COUNT, getLessonById } from '../../data/curriculum';
+import { ORIGINAL_LESSON_COUNT } from '../../data/curriculum';
 import type { ProgressState } from '../../store/progress';
 import { useRatings } from '../engine/DepthGuide';
 import { GlossaryDrawer } from '../shell/GlossaryDrawer';
 import type { ActiveView } from '../shell/TopBar';
+import { CHAPTERS } from '../../data/chapters';
+import { CONNECTIONS, HANDOFFS } from '../../data/courseConnections';
 import { Activity } from './Activity';
 
 type Open = (id:number)=>void;
@@ -19,6 +21,10 @@ interface Props {
 const secondary = 'inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm text-[#c0d2e6] hover:bg-[#1d2e42]';
 const primary = 'inline-flex items-center justify-center gap-2 px-5 py-3 font-semibold rounded-xl bg-[#8ddac5] text-[#09251f] hover:bg-[#adeeda]';
 const references = [['lesson','Lessons'],['algorithms','Algorithms'],['foundations','Foundations'],['tree','Skill Tree']] as const;
+
+function readingTitle(step: CourseStep) {
+  return step.kind === 'lesson' ? CHAPTERS[step.after][0] : step.title;
+}
 
 function initialCourse() {
   let saved: string | null = null;
@@ -120,7 +126,8 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
   function contents() { setFilter(''); setOutline(true); }
   const query = filter.trim().toLowerCase();
   const matches = (s: CourseStep) => !query || (isNaN(Number(query))
-    ? (s.title+' '+LABELS[s.kind]+' '+s.key).toLowerCase().includes(query)
+    ? [s.title, LABELS[s.kind], s.key, CONNECTIONS[s.key], ...(s.kind==='lesson' ? CHAPTERS[s.after] : [])]
+        .join(' ').toLowerCase().includes(query)
     : s.kind==='lesson' && s.after===Number(query));
 
   return <div className="min-h-[100dvh] flex flex-col">
@@ -153,12 +160,17 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
         <div className="text-[#8ddac5] font-semibold text-xs tracking-widest uppercase pt-2">
           {LABELS[step.kind]}{isLesson?' '+step.after:''}{course.studied.includes(step.key)?' · Revisit':''}
         </div>
-        {step.kind!=='lab' && <h1 className="font-display text-3xl sm:text-[40px] font-semibold leading-[1.12] tracking-tight text-white">{step.title}</h1>}
+        {step.kind!=='lab' && <h1 className="font-display text-3xl sm:text-[40px] font-semibold leading-[1.12] tracking-tight text-white">{readingTitle(step)}</h1>}
         {position===0 && !course.studied.length && legacy && (progress.activeLessonId>1 || progress.completedLessons.length>0) &&
           <button className={secondary+' border border-[#2c4255]'} onClick={()=>go(legacy)}>Already studying? Go to L{legacy.after} · {legacy.title} <ArrowRight size={16}/></button>}
       </div>
+      {CONNECTIONS[step.key] && <p className="max-w-[66ch] text-[17px] leading-8 text-[#d2e1f2]">{CONNECTIONS[step.key]}</p>}
       {!isEnd ? <div key={step.key} className="space-y-5">{content(step)}</div> :
         <section className="space-y-5">
+          <details className="text-[#cce3f6] space-y-3">
+            <summary className="cursor-pointer text-[#96cfff]">Compare your reply with Meera’s</summary>
+            <p>“Two for pickup, ₹70 for the same dish. What time will you collect them?” Confirm the current menu and kitchen availability. Drop the address, fee and travel forecast. A pickup time still depends on preparation. If a delivery was already booked, check its status before changing anything.</p>
+          </details>
           <p className="text-lg">{remaining.length ? 'Here’s what to revisit before your first implementation.' : 'You’ve worked through the full path. Now try a new example without the walkthrough.'}</p>
           <ul className="space-y-3 p-5 rounded-xl bg-[#101b29] text-[#c5d6e8]">
             <li>Course steps studied · {course.studied.length}/{COURSE_TOTAL}</li>
@@ -180,7 +192,7 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
               </button>)}
             </details>
           </div>}
-          <p>Pick a new input, predict the output, calculate one update and explain how you would test it. Compare against a simple baseline on fresh data.</p>
+
           <button className={secondary} onClick={()=>go(stepAt('training-1')!)}>Revisit the full training loop</button>
         </section>}
 
@@ -193,7 +205,8 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
       </div>}
       {step.kind==='trace' && course.python.includes(step.key) && <p className="text-[#8ddac5]">✓ Phase prediction passed</p>}
       {next && reviewNeeded(step) && <p className="text-sm text-[#b3c6db]">You can continue. Unfinished checks will stay on your review list.</p>}
-      {next && <p className="text-sm text-[#afc1d8]">Up next · {next.phase!==step.phase?'Phase '+next.phase+' · ':''}{LABELS[next.kind]}{next.kind==='lesson'?' '+next.after:''} · {next.title}</p>}
+      {next && next.phase!==step.phase && <p className="max-w-[65ch] border-l-2 border-[#8ddac5] pl-4 leading-7 text-[#d5e5f5]">{HANDOFFS[step.phase]}</p>}
+      {next && <p className="text-sm text-[#afc1d8]">Up next · {next.phase!==step.phase?'Phase '+next.phase+' · ':''}{LABELS[next.kind]}{next.kind==='lesson'?' '+next.after:''} · {readingTitle(next)}</p>}
     </main>
     <footer className="sticky bottom-0 z-30 border-t border-[#253249] bg-[#0e1520] pb-[env(safe-area-inset-bottom)]">
       <div className="max-w-[820px] mx-auto px-4 sm:px-8 py-2.5 flex gap-2 items-center justify-between">
@@ -209,7 +222,7 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
         {firstUnread && <button className={secondary} onClick={()=>go(firstUnread)}>First unstudied step</button>}
         <button className={secondary} onClick={()=>go(COURSE[COURSE_TOTAL])}>Course review</button>
       </div>
-      <input type="search" aria-label="Find a course step" placeholder="Lesson number, topic or activity" value={filter} onChange={e=>setFilter(e.target.value)}
+      <input type="search" aria-label="Find a course step" placeholder="Lesson number, concept or story" value={filter} onChange={e=>setFilter(e.target.value)}
         className="w-full p-3 bg-[#09111d] border border-[#304860] rounded-lg"/>
       {PHASE_GROUPS.map(group=>{
         const steps = group.steps.filter(matches);
@@ -219,7 +232,7 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
           {steps.map(s=><button key={s.key} aria-current={s===step?'step':undefined} onClick={()=>go(s)}
             className={'w-full p-3 rounded-lg text-left flex gap-3 items-center text-sm hover:bg-[#17273b] '+(s===step?'bg-[#192e44]':'')}>
             {course.studied.includes(s.key)?<Check size={16} className="shrink-0 text-[#8ddac5]"/>:<ChevronRight size={16} className="shrink-0"/>}
-            <span>{LABELS[s.kind]}{s.kind==='lesson'?' '+s.after:''} · {s.title}{course.studied.includes(s.key)&&reviewNeeded(s)?' · Review':''}</span>
+            <span>{LABELS[s.kind]}{s.kind==='lesson'?' '+s.after:''} · {s.title}{s.kind==='lesson' && <span className="block text-[#afc6d9]">{readingTitle(s)}</span>}{course.studied.includes(s.key)&&reviewNeeded(s)?' · Review':''}</span>
           </button>)}
         </details>;
       })}
@@ -229,7 +242,7 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
       </details>
     </Overlay>}
     {review && <Overlay key={review.key} title={review.kind==='lesson'?'Lesson '+review.after:'Review'} close={()=>setReview(undefined)}>
-      {review.kind==='lesson' && <h2 className="font-display text-xl">{getLessonById(review.after)?.title}</h2>}
+      {review.kind==='lesson' && <h2 className="font-display text-xl">{readingTitle(review)}</h2>}
       {content(review)}
     </Overlay>}
     <GlossaryDrawer guided open={glossary} onClose={()=>setGlossary(false)} onOpenLesson={openLesson} onOpenFoundations={()=>{setGlossary(false); contents();}}/>
