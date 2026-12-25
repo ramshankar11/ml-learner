@@ -81,8 +81,29 @@ function buildCourse() {
 }
 
 export const COURSE = buildCourse();
-export const PHASE_GROUPS = [{id:0, title:'Before your first formula'},...PHASES].map(p=>({
-  id:p.id, title:p.title, steps:COURSE.filter(s=>s.phase===p.id && s.kind!=='finish'),
+const phaseNames = [
+  'How models learn',
+  'Functions and notation',
+  'Vectors and matrices',
+  'Matrix geometry',
+  'Calculus',
+  'Statistics and probability',
+  'Information theory',
+  'Learning from data',
+  'Neural networks',
+  'Training neural networks',
+  'Model selection',
+  'Network architectures',
+  'Transformers',
+  'Generative AI',
+  'Reinforcement learning',
+  'Language models',
+  'AI systems',
+  'Advanced methods',
+  'Putting it together',
+];
+export const PHASE_GROUPS = phaseNames.map((title,id)=>({
+  id, title, steps:COURSE.filter(s=>s.phase===id && s.kind!=='finish'),
 }));
 export const COURSE_TOTAL = COURSE.length-1;
 export function stepAt(key?: string | null) {

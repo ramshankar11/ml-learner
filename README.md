@@ -4,30 +4,20 @@ A no-code learning path for understanding the mathematics, mechanisms, and pract
 
 ## How to study
 
-Open [Intuition Atlas](https://ramshankar11.github.io/ml-learner/) and follow **Continue**. The first visit opens a customer message at Meera’s lunch shop. Try quoting three boxes from two receipts. Keep that first guess for the final customer request. The next visit in this browser resumes your last course step. You can jump to your previous lesson if you studied in the earlier version.
+Open [Intuition Atlas](https://ramshankar11.github.io/ml-learner/) and follow **Continue**. The reading path has seven short introductions and all 132 lessons, followed by a review. The first example uses three input–output pairs to introduce a model. The last lessons work through a complete training update and the choice of a model for a new task.
 
-The [course sequence](src/data/course.ts) contains 235 steps across the introduction and 18 phases. It interleaves all 132 lessons with the workshops, algorithm labs, core ideas, spoken checks, projects and modern AI applications. Each phase ends with a Python prediction. You can read all of it in order without choosing tabs.
+The readings include the main explanations, notation and calculations in sequence. **Further maths and optional practice** contains extended derivations, additional examples and exercises. The course outline keeps the other 96 activities available beside their related lessons. These include 18 mathematical workshops, 11 algorithm labs, 10 paper projects and 18 Python predictions. Reading does not require a code editor or a quiz pass.
 
-- Predict the result on paper, reveal the reasoning, then try the experiment and independent calculation.
-- After Lesson 42 the linear regression lab opens next. Lesson 46 leads to a complete training loop and a house-price project. After Lesson 85, trace all eight Transformer stages and compare the 11 algorithms.
-- **Previous** retraces the course. **Course outline** lets you find a lesson by number or activity by name, go to the beginning without erasing scores, or open your review list. Prerequisites and glossary lessons open over the current step.
-- **Continue** records the study step and advances. It never awards an independent calculation, quiz or Python pass. Worksheets and explanation ratings are self-assessed. The final course review lists unstudied steps, outstanding checks and flagged explanations.
-- Progress stays in this browser’s local storage. Clearing site data removes it. Scratch notes and lab settings last only while the step is open. A link such as [?step=lesson-42](https://ramshankar11.github.io/ml-learner/?step=lesson-42) opens a specific course step.
-- The original tabs are optional references under **Course outline → Browse the original reference views**. Existing lesson links such as `?lesson=42` and view links still work. **Resume course** brings you back to your saved step.
+- **Continue** marks a page as studied and advances to the next reading. **Previous** returns to the preceding reading. From a bookmarked activity, Previous leads to its associated lesson and Continue moves to the following reading.
+- **Course outline** finds a lesson by number, title or wording from its explanation. It also offers a way to start again without erasing scores. The original tab views remain available for reference.
+- The review separates unread pages and topics explicitly marked for review from optional practice scores. Completing a reading does not award a practice pass.
+- The browser stores your place and progress locally. Clearing site data removes it. Existing links such as [Lesson 42](https://ramshankar11.github.io/ml-learner/?step=lesson-42) and older lesson and activity bookmarks still work. Temporary exercise notes and lab settings can reset when you leave the page.
 
-## Following the story
+## Editing the course
 
-Each lesson opens with a decision or puzzle. Read up to the question and try answering in your own words. Then work through the explanation and the formal mathematics. “Where does this rule come from?” opens the derivation. “Work through the arithmetic on paper” includes a worked example, which may change the numbers to test whether the idea transfers. The quizzes and independent calculations are still separate.
+The [chapter text](src/data/chapters.ts) uses one array of paragraphs per lesson ID. Wrap mathematical expressions in dollar signs. A formula in a paragraph of its own displays on a separate line. [Reading navigation](src/data/courseConnections.ts) derives the main path and optional material from the [full catalogue](src/data/course.ts). Keep destination keys stable for saved progress and bookmarks.
 
-Find a lesson in the outline by its number, technical title or a phrase you remember from the story. For example, “two minutes” and “z-score” both lead to Lesson 29.
-
-For contributors, keep the lesson number in `src/data/chapters.ts` aligned with the curriculum. Use the existing course step key in `src/data/courseConnections.ts` to explain why a workshop, lab or exercise belongs at that point in the story.
-
-## From the formulas to your first program
-
-Each lesson includes **Where does this rule come from?** and a **Before coding** question. Use the 18 math workshops, 10 paper projects and five sets of inputs per Python exercise to practise with unfamiliar numbers. The browser displays Python as text and checks predictions locally. A correct prediction on any variant counts for its phase in the course.
-
-The course revisits longer proofs after their required lessons. Research topics such as measure theory and stochastic differential equations are introductory workshops. The central limit theorem sketch identifies the Fourier results it uses. The [lesson-by-lesson review](docs/curriculum-audit.md) records earlier gaps and worked examples.
+Advanced mathematical workshops introduce topics such as measure theory and stochastic differential equations. Longer arguments and proof sketches are available with the related lessons. The [curriculum audit](docs/curriculum-audit.md) documents earlier revisions.
 
 ## Curriculum (132 lessons; 18 phases)
 

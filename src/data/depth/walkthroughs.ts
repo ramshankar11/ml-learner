@@ -9,23 +9,23 @@ export interface Walkthrough {
 export const WALKTHROUGHS: Record<number, Walkthrough> = {
   1: {
     steps: [
-      "Treat the bill as a list of operations. First count x items at w rupees each. That makes wx rupees.",
-      "Delivery b is paid once per order. Add it after multiplying. The result f(x) is a number you can feed to another rule g.",
-      "To study the discount, start with the ₹70 food total as input instead. Now f adds ₹10 and g halves the amount. g(f(70)) = 40 and f(g(70)) = 45. Read the inner parentheses first.",
+      "The multiplier w controls the change per unit of input. Adding b shifts every output by the same amount.",
+      "For f(x) = 2x + 1 and g(u) = u² the input to g is the entire value 2x + 1.",
+      "Expanding (2x + 1)(2x + 1) gives 4x² + 4x + 1. Reversing the order instead gives 2x² + 1.",
     ],
-    trace: "bill ← price × count + delivery",
-    question: "Why does (price + delivery) × count seem right for one item?",
-    explanation: "Both rules charge delivery once at count 1. Test two items and the second rule charges delivery twice.",
+    trace: "first ← 2 × x + 1 → output ← first × first",
+    question: "Why is the result of g(f(x)) different from 2x² + 1?",
+    explanation: "Squaring changes the entire output of f, including its added 1. The expression 2x² + 1 squares the input before applying f.",
   },
   2: {
     steps: [
-      "Assume a fixed increase w per unit. Two bills obey y₁=wx₁+b and y₂=wx₂+b.",
+      "Assume a fixed increase w per unit. Two points obey y₁=wx₁+b and y₂=wx₂+b.",
       "Subtract the first from the second. The same b cancels, leaving y₂−y₁=w(x₂−x₁). Divide by the change in input, then substitute back to get b.",
-      "The line predicts a value for any x. Subtract it from an actual bill to measure what the line missed. A positive residual here means an underestimate.",
+      "The line predicts a value for any x. Subtract it from the observed value to measure what the line missed. A positive residual here means an underestimate.",
     ],
     trace: "slope ← (y₂ − y₁) / (x₂ − x₁)",
-    question: "What if both orders contain two items?",
-    explanation: "The denominator is zero. Equal bills repeat one constraint. Different bills contradict the assumption of a single exact price rule.",
+    question: "What if both observations have the same input?",
+    explanation: "The denominator is zero. Equal outputs repeat one constraint. Different outputs contradict the assumption of a single exact line.",
   },
   3: {
     steps: [

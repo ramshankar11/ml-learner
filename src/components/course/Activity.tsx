@@ -1,8 +1,7 @@
 import { useState, type ReactNode } from 'react';
-import { Package, Lightbulb } from 'lucide-react';
 import type { CourseStep } from '../../data/course';
 import { ALGORITHMS_CATALOG } from '../../data/algorithmsCatalog';
-import { INTRO, PROJECTS } from '../../data/courseActivities';
+import { PROJECTS } from '../../data/courseActivities';
 import { MODERN_AI_BRIDGES, SELF_CHECK_QUESTIONS, UNIVERSAL_AI_TRICKS } from '../../data/deepMastery';
 import { ARGUMENTS } from '../../data/depth/proofs';
 import { WORKSHOPS } from '../../data/depth/workshops';
@@ -10,7 +9,6 @@ import { AlgorithmsLabView } from '../algorithms/AlgorithmsLabView';
 import { AlgorithmCompareTable } from '../algorithms/AlgorithmCompareTable';
 import { TracePractice } from '../engine/TracePractice';
 import { TrainingLoop } from '../engine/TrainingLoop';
-import { MathRefreshers } from '../engine/MathRefreshers';
 import { ReviewLinks } from '../engine/ReviewLinks';
 
 const card = 'space-y-5 rounded-2xl bg-[#101b29] border border-[#283a50] p-5 sm:p-7 text-base leading-7 text-[#d4dfeb]';
@@ -27,25 +25,6 @@ function Steps({items}: {items: string[]}) {
   return <ol className="space-y-4 list-decimal pl-5 marker:text-[#83d4bd]">
     {items.map((item,i)=><li key={i} className="pl-1">{item}</li>)}
   </ol>;
-}
-
-function ShopExample() {
-  const [shown,setShown] = useState(false);
-  return <>
-    <div className="grid grid-cols-3 gap-2 sm:gap-4" aria-label="Shop bills">
-      {[1,2,3].map(n=><div key={n} className={'rounded-xl border py-4 text-center '+(n===3?'border-[#427c71] bg-[#112e2e]':'border-[#263e57] bg-[#111f31]')}>
-        <div className="flex justify-center text-[#91caff] mb-2" aria-hidden="true">
-          {Array.from({length:n},(_,i)=><Package key={i} size={22} strokeWidth={1.5}/>)}
-        </div>
-        <div className="text-xs text-[#b2c6dc]">{n} {n===1?'box':'boxes'}</div>
-        <div className="text-2xl font-semibold tabular-nums pt-1" aria-live="polite">{n===3&&!shown?'?':'₹'+(35*n+10)}</div>
-      </div>)}
-    </div>
-    <button className={link} aria-expanded={shown} onClick={()=>setShown(!shown)}>
-      {shown?'Hide the reasoning':'Show the reasoning'}
-    </button>
-    {shown && <p className="border-l-2 border-[#64dabc] pl-4 text-[#bbefdc]">{INTRO[0][3]}</p>}
-  </>;
 }
 
 function OralCheck({index}: {index:number}) {
@@ -81,18 +60,6 @@ interface Props {
 export function Activity({step,openLesson,openLab,onSolve}:Props) {
   const i = step.index;
   switch (step.kind) {
-    case 'intro': {
-      const [,idea,prompt,answer] = INTRO[i];
-      return <>
-        <p className="text-base sm:text-xl leading-relaxed text-[#d3dfed]">{idea}</p>
-        <div className={card}>
-          <p className="flex gap-2 items-center font-medium text-sm text-[#ffdb99]"><Lightbulb size={18}/> Think it through</p>
-          <p>{prompt}</p>
-          {i===0?<ShopExample/>:<Reveal>{answer}</Reveal>}
-        </div>
-        {i===INTRO.length-1 && <MathRefreshers/>}
-      </>;
-    }
     case 'math': {
       const topic = WORKSHOPS[i];
       return <article className={card}>

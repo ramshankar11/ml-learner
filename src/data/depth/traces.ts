@@ -19,9 +19,9 @@ export function phaseTrace(phase: number, variant: number): Trace {
   }
   switch (phase) {
     case 1:
-      return make(2, 'Predict the delivery bill.', [
-        'rate = 12', 'fee = 7', 'items = '+n, 'bill = rate * items + fee', 'print(bill)',
-      ], 12*n+7, 'The item cost is '+12*n+'. Delivery adds 7 once per order.');
+      return make(2, 'Evaluate a straight line at the given input.', [
+        'w = 12', 'b = 7', 'x = '+n, 'prediction = w * x + b', 'print(prediction)',
+      ], 12*n+7, 'The product is '+12*n+'. Add the intercept once to get '+(12*n+7)+'.');
     case 2:
       return make(10, 'Combine the two features into one score.', [
         'x = [3, '+n+']', 'w = [4, -2]', 'score = x[0]*w[0] + x[1]*w[1]', 'print(score)',
