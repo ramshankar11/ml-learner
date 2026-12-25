@@ -82,9 +82,9 @@ export function Derivation({id, onOpen, guided}: {id: number; onOpen: OpenLesson
   const topics = WORKSHOPS.filter(w => w.lessons.includes(id));
   const later = extra?.revisit;
   return <div className="space-y-2" aria-label="Reasoning path">
-    <details open={guided} className={panel}>
+    <details className={panel}>
       <summary className={summary}>Where does this rule come from?</summary>
-      <p className="text-sm text-[#a8bbcf]">Cover the next step and predict it. Say which quantity changes and which stays fixed.</p>
+      {!guided && <p className="text-sm text-[#a8bbcf]">Cover the next step and predict it. Say which quantity changes and which stays fixed.</p>}
       <Steps items={guide.steps}/>
       {extra && !(guided && later) && <details className="border-t border-[#30425b] pt-3 space-y-3">
         <summary className={summary}>Go further · {extra.title}</summary>
@@ -92,7 +92,7 @@ export function Derivation({id, onOpen, guided}: {id: number; onOpen: OpenLesson
         <Steps items={extra.steps}/>
       </details>}
     </details>
-    {topics.length > 0 && <details className={panel}>
+    {!guided && topics.length > 0 && <details className={panel}>
       <summary className={summary}>Math behind this lesson · {topics.length}</summary>
       {topics.map(topic => <Workshop key={topic.title} topic={topic}/>)}
     </details>}
@@ -106,7 +106,7 @@ export function CodeTrace({id}: {id: number}) {
   const [draft, setDraft] = useState('');
   return <section className={panel} aria-label="Before coding">
     <h3 className="font-display text-xl font-semibold text-[#bcf5df]">Before coding</h3>
-    <p className="text-sm">Read this as instructions on paper. Trace the values from the worked example.</p>
+    <p className="text-sm">Follow the operations below on paper. The arrow ← stores a result.</p>
     <div className="bg-[#09121c] rounded-lg px-3 py-2 font-mono text-sm text-[#b0ead9]">
       {item.trace.split(' → ').map((line,i)=><p key={i} className="py-1">{i>0 && '→ '}{line}</p>)}
     </div>

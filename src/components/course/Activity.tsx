@@ -37,7 +37,7 @@ function ShopExample() {
         <div className="flex justify-center text-[#91caff] mb-2" aria-hidden="true">
           {Array.from({length:n},(_,i)=><Package key={i} size={22} strokeWidth={1.5}/>)}
         </div>
-        <div className="text-xs text-[#b2c6dc]">{n} {n===1?'item':'items'}</div>
+        <div className="text-xs text-[#b2c6dc]">{n} {n===1?'box':'boxes'}</div>
         <div className="text-2xl font-semibold tabular-nums pt-1" aria-live="polite">{n===3&&!shown?'?':'₹'+(35*n+10)}</div>
       </div>)}
     </div>
@@ -87,7 +87,7 @@ export function Activity({step,openLesson,openLab,onSolve}:Props) {
         <p className="text-base sm:text-xl leading-relaxed text-[#d3dfed]">{idea}</p>
         <div className={card}>
           <p className="flex gap-2 items-center font-medium text-sm text-[#ffdb99]"><Lightbulb size={18}/> Think it through</p>
-          <p>{i===0 ? "Both bills include delivery. What would you expect to pay for three items?" : prompt}</p>
+          <p>{prompt}</p>
           {i===0?<ShopExample/>:<Reveal>{answer}</Reveal>}
         </div>
         {i===INTRO.length-1 && <MathRefreshers/>}
@@ -104,14 +104,14 @@ export function Activity({step,openLesson,openLab,onSolve}:Props) {
     }
     case 'proof':
       return <article className={card}>
-        <p>Return to Lesson {i} with the tools you just learned.</p>
+        <p>From Lesson {i}</p>
         <Steps items={ARGUMENTS[i].steps}/>
         <ReviewLinks ids={[i]} onOpenLesson={openLesson}/>
       </article>;
     case 'project': {
       const [,ids,task,steps,question,answer] = PROJECTS[i];
       return <article className={card}>
-        <p className="text-sm text-[#afc7dd]">Solve on paper first. Check each intermediate value, then explain the result.</p>
+
         <p>{task}</p>
         <Reveal label="Compare your steps"><Steps items={steps}/></Reveal>
         <p className="text-[#ffdda5]">{question}</p>

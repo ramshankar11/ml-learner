@@ -4,7 +4,7 @@ A no-code learning path for understanding the mathematics, mechanisms, and pract
 
 ## How to study
 
-Open [Intuition Atlas](https://ramshankar11.github.io/ml-learner/) and follow **Continue**. The first visit opens Phase 0, a shop-bill example in seven parts. The next visit in this browser resumes your last course step. You can jump to your previous lesson if you studied in the earlier version.
+Open [Intuition Atlas](https://ramshankar11.github.io/ml-learner/) and follow **Continue**. The first visit opens a customer message at Meera’s lunch shop. Try quoting three boxes from two receipts. Keep that first guess for the final customer request. The next visit in this browser resumes your last course step. You can jump to your previous lesson if you studied in the earlier version.
 
 The [course sequence](src/data/course.ts) contains 235 steps across the introduction and 18 phases. It interleaves all 132 lessons with the workshops, algorithm labs, core ideas, spoken checks, projects and modern AI applications. Each phase ends with a Python prediction. You can read all of it in order without choosing tabs.
 
@@ -14,6 +14,14 @@ The [course sequence](src/data/course.ts) contains 235 steps across the introduc
 - **Continue** records the study step and advances. It never awards an independent calculation, quiz or Python pass. Worksheets and explanation ratings are self-assessed. The final course review lists unstudied steps, outstanding checks and flagged explanations.
 - Progress stays in this browser’s local storage. Clearing site data removes it. Scratch notes and lab settings last only while the step is open. A link such as [?step=lesson-42](https://ramshankar11.github.io/ml-learner/?step=lesson-42) opens a specific course step.
 - The original tabs are optional references under **Course outline → Browse the original reference views**. Existing lesson links such as `?lesson=42` and view links still work. **Resume course** brings you back to your saved step.
+
+## Following the story
+
+Each lesson opens with a decision or puzzle. Read up to the question and try answering in your own words. Then work through the explanation and the formal mathematics. “Where does this rule come from?” opens the derivation. “Work through the arithmetic on paper” includes a worked example, which may change the numbers to test whether the idea transfers. The quizzes and independent calculations are still separate.
+
+Find a lesson in the outline by its number, technical title or a phrase you remember from the story. For example, “two minutes” and “z-score” both lead to Lesson 29.
+
+For contributors, keep the lesson number in `src/data/chapters.ts` aligned with the curriculum. Use the existing course step key in `src/data/courseConnections.ts` to explain why a workshop, lab or exercise belongs at that point in the story.
 
 ## From the formulas to your first program
 
