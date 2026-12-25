@@ -1,4 +1,5 @@
 export interface MathWorkshop {
+  afterLesson: number;
   title: string;
   lessons: number[];
   idea: string;
@@ -9,6 +10,7 @@ export interface MathWorkshop {
 
 export const WORKSHOPS: MathWorkshop[] = [
   {
+    afterLesson: 1,
     title: "Logic and sets",
     lessons: [1, 5, 28, 32, 41, 48, 65, 83, 114, 130],
     idea: "A set collects distinct things. Write x∈S for “x belongs to S”. The intersection A∩B requires both conditions, the union A∪B requires at least one. A condition is a test that returns true or false.",
@@ -17,6 +19,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "A missing target, a missing input or both will fail. OR would keep rows that have just one.",
   },
   {
+    afterLesson: 3,
     title: "Sequences, series and limits",
     lessons: [3, 6, 20, 21, 23, 30, 55, 61, 62, 96, 97],
     idea: "A sequence lists terms. A series adds them. A limit describes the value approached as the step shrinks or the number of terms grows. For 1/n, making n larger than 1/tolerance makes the gap from zero smaller than that tolerance.",
@@ -25,6 +28,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "The full sum is 2. The first three give 1+.5+.25=1.75. The tail is .25. At r=1 there is no finite sum.",
   },
   {
+    afterLesson: 9,
     title: "Angles and trigonometry",
     lessons: [9, 10, 11, 16, 18, 21, 63, 80, 82],
     idea: "On a circle of radius 1, the angle in radians is the signed arc length from the rightmost point. Its horizontal and vertical coordinates are cosine and sine. Squaring and adding gives 1 by the right triangle rule.",
@@ -33,6 +37,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "The angle is π/2. Cosine is zero and sine is one. The result is (−3,2), still length √13.",
   },
   {
+    afterLesson: 5,
     title: "Proof techniques",
     lessons: [2, 3, 4, 8, 11, 19, 21, 27, 29, 38, 49, 58, 92, 97, 125],
     idea: "A definition fixes meaning. A derivation obtains a result from earlier rules. A proof must cover every allowed case. One counterexample refutes a universal claim. In a contradiction proof assume the opposite and show that it violates a known fact.",
@@ -41,6 +46,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "No. A rule could fail at 101. Prove a general step or another argument covering the whole domain.",
   },
   {
+    afterLesson: 21,
     title: "Taylor series and local error",
     lessons: [21, 24, 27, 40, 46, 57, 82, 123],
     idea: "A polynomial can match a smooth function near a point. Match its value, then slope, then higher derivatives. Differentiating hⁿ exactly n times produces n! (the product 1 through n). Dividing the nth coefficient by n! therefore matches the nth derivative.",
@@ -49,6 +55,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "If the next derivative is bounded by M throughout the interval, the degree-n Taylor error is at most M times the absolute step to power n+1 divided by (n+1)!. A local approximation need not work far away.",
   },
   {
+    afterLesson: 25,
     title: "Multivariable calculus",
     lessons: [25, 26, 27, 35, 42, 43, 46, 49, 54, 57, 60, 68, 99],
     idea: "Imagine a height map with one coordinate per adjustable weight. A partial derivative moves along one coordinate. A directional derivative moves several at once. For a differentiable function it equals the gradient dotted with the chosen direction.",
@@ -57,6 +64,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "The vector (1,−4) has dot product 4−4=0. Larger moves can still change the value through curvature.",
   },
   {
+    afterLesson: 53,
     title: "Matrix calculus",
     lessons: [42, 49, 53, 54, 55, 57, 58, 60, 71, 73, 76, 82, 85, 106, 131],
     idea: "A gradient with respect to an array has one entry per adjustable number. Trace one entry first. For y=xW with x a row, changing Wᵢⱼ by h changes output j by xᵢh. If the arriving slope is gⱼ, the weight slope is xᵢgⱼ.",
@@ -65,6 +73,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "W has six entries, so its gradient is 3×2. Xᵀ is 3×5 and the arriving slopes are 5×2. Their shared axis sums examples.",
   },
   {
+    afterLesson: 29,
     title: "Random variables and conditional expectation",
     lessons: [28, 29, 30, 33, 35, 36, 44, 70, 90, 93, 94, 96, 97, 99, 100, 118, 122, 130],
     idea: "A random variable assigns a number to an outcome. Its expectation is the long-run weighted average. Conditioning on information means computing the average among outcomes consistent with it. E[Y given X] is itself a rule returning a mean for each X.",
@@ -73,6 +82,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "15. At 15 the two errors are opposite. Shifting by d adds d² to their average squared error because the cross terms cancel.",
   },
   {
+    afterLesson: 28,
     title: "Joint and marginal distributions",
     lessons: [28, 31, 32, 33, 35, 39, 50, 77, 88, 90, 91, 96, 107, 121, 130],
     idea: "Joint probability counts two conditions together. A marginal sums across all alternatives for one variable. Conditional probability divides a joint probability by the probability of the condition. Use integrals for continuous densities.",
@@ -81,6 +91,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "No. The joint probability .3 differs from .4×.5=.2. Independence requires factorization for every pair.",
   },
   {
+    afterLesson: 27,
     title: "Convex optimization",
     lessons: [27, 35, 42, 43, 45, 46, 49, 50, 68, 108],
     idea: "A convex feasible region contains every straight segment between allowed points. A convex loss never lies above the chord between two values. A differentiable convex function lies above its tangent, so a horizontal tangent certifies a global minimum.",
@@ -89,6 +100,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "No. A constant loss is convex with all points tied. Duplicate regression features can create a flat direction.",
   },
   {
+    afterLesson: 48,
     title: "Lagrange multipliers and constraints",
     lessons: [49, 58, 68, 108, 109],
     idea: "At a smooth constrained optimum the objective cannot increase or decrease to first order along any allowed tangent. With one regular equality constraint g=0, the objective gradient must be parallel to the nonzero constraint gradient. Write ∇f=λ∇g.",
@@ -97,6 +109,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "At a regular constrained optimum complementary slackness gives αg=0. If g<0 the constraint has room to spare, so its multiplier must vanish.",
   },
   {
+    afterLesson: 17,
     title: "Numerical linear algebra",
     lessons: [6, 13, 16, 17, 19, 42, 49, 58, 68, 112, 125],
     idea: "Finite precision stores nearby representable values. A problem is sensitive if small input changes cause large output changes. A separate issue is whether the algorithm adds avoidable error.",
@@ -105,6 +118,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "Forming XᵀX squares the ratio between the largest and smallest nonzero stretches. QR uses perpendicular directions and SVD exposes tiny stretches directly. Both can avoid this extra sensitivity.",
   },
   {
+    afterLesson: 23,
     title: "Ordinary differential equations",
     lessons: [20, 23, 46, 94, 126],
     idea: "An ordinary differential equation specifies how fast a state changes with a single variable, often time. An initial value tells us which path to follow. A first approximation takes the current slope times a short time step.",
@@ -113,6 +127,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "It gives 1−2=−1 while the exact exponential stays positive. Check by halving the step and comparing endpoints.",
   },
   {
+    afterLesson: 92,
     title: "Stochastic processes",
     lessons: [73, 92, 93, 94, 96, 97, 98, 102, 126, 129],
     idea: "A stochastic process is a collection of random variables indexed by time or position. A transition specifies the distribution of the next state given the current information. A trajectory is one realization.",
@@ -121,6 +136,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "Only −2 and 2 remain. Variance is now 4. Identical one-step distributions do not determine the joint behavior.",
   },
   {
+    afterLesson: 79,
     title: "Fourier analysis and periodic features",
     lessons: [21, 71, 80, 126, 129],
     idea: "A frequency counts cycles per unit. Compare a signal with sine and cosine waves using dot products. Perpendicular waves on a suitable sampling grid can be measured separately, just like coordinates in a basis. A Fourier transform collects those frequency coefficients.",
@@ -129,6 +145,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "One periodic pair repeats every full cycle. Combining different rates distinguishes more positions. This use of waves is related to, but distinct from, computing a full transform.",
   },
   {
+    afterLesson: 41,
     title: "Learning theory and generalization",
     lessons: [36, 41, 44, 47, 56, 65, 70, 104, 118, 120, 132],
     idea: "Training error is an average on observed rows. Population risk is expected loss on a fresh draw. For a fixed predictor evaluated on n independent representative cases with losses in [0,1], Hoeffding’s inequality bounds the chance of an absolute gap at least ε by 2 exp(−2nε²).",
@@ -137,6 +154,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "No. The fixed candidate assumption may fail. An untouched test sample for a frozen model restores the intended evaluation setting. Distribution shifts also break the interpretation.",
   },
   {
+    afterLesson: 30,
     title: "Measure and continuous probability",
     lessons: [23, 28, 30, 32, 33, 38, 90, 91, 121, 130],
     idea: "A probability measure assigns mass to allowed events. The full space has mass one. Disjoint events add, including countably many. The allowed collection contains complements and countable unions. This lets us assign consistent probabilities to intervals and combinations of them.",
@@ -145,6 +163,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "Both may be zero. Use a conditional density such as joint density divided by positive marginal density, or a specified conditional distribution.",
   },
   {
+    afterLesson: 93,
     title: "Stochastic differential equations",
     lessons: [92, 93, 94, 126],
     idea: "A random continuous-time model can combine drift, a systematic velocity, with diffusion, a random disturbance. In dx=a dt+b dW, a short Brownian increment dW has mean zero and variance dt. Disjoint increments are independent.",

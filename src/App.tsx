@@ -1,3 +1,4 @@
+import { CourseView } from './components/course/CourseView';
 import { type ReactNode, useEffect, useState } from 'react';
 import { AlgorithmsLabView } from './components/algorithms/AlgorithmsLabView';
 import { FoundationsMapView } from './components/shell/FoundationsMapView';
@@ -243,6 +244,7 @@ function Lesson56Host({ render, ...p }: InnerProps) {
 }
 
 function ActiveLessonHost({
+  guided = false,
   lessonId,
   isPassed,
   onPass,
@@ -252,6 +254,7 @@ function ActiveLessonHost({
   solved,
   completedLessons,
 }: {
+  guided?: boolean;
   lessonId: number;
   isPassed: boolean;
   onPass: () => void;
@@ -263,7 +266,7 @@ function ActiveLessonHost({
 }) {
   const nextId = getAdjacentLesson(lessonId, 1)?.id;
   const nextLessonTitle = nextId ? getLessonById(nextId)?.shortTitle : undefined;
-  const nextHandler = nextId
+  const nextHandler = !guided && nextId
     ? () => {
         onSelectLesson(nextId);
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -278,7 +281,7 @@ function ActiveLessonHost({
   };
 
   const renderLayout = (current: { narrative: ReactNode; sandbox: ReactNode }) => (
-    <LessonWorkspaceLayout
+    <LessonWorkspaceLayout guided={guided}
       lessonId={lessonId}
       completedLessons={completedLessons}
       onSelectLesson={onSelectLesson}
@@ -412,17 +415,17 @@ function ActiveLessonHost({
   }
 }
 
+function currentView(): ActiveView {
+  if (typeof window === 'undefined') return 'course';
+  const p = new URLSearchParams(window.location.search);
+  const tab = p.get('view');
+  if (tab === 'tree' || tab === 'algorithms' || tab === 'foundations' || tab === 'lesson') return tab;
+  return !p.has('step') && getLessonById(Number(p.get('lesson'))) ? 'lesson' : 'course';
+}
+
 export default function App() {
   const { progress, setActiveLesson, markChallengePassed, markCalculationPassed } = useProgress();
-  const [view, setView] = useState<ActiveView>(() => {
-    if (typeof window === 'undefined') return 'lesson';
-    const p = new URLSearchParams(window.location.search);
-    const v = p.get('view');
-    if (v === 'tree') return 'tree';
-    if (v === 'algorithms') return 'algorithms';
-    if (v === 'foundations') return 'foundations';
-    return 'lesson';
-  });
+  const [view, setView] = useState<ActiveView>(currentView);
   const [selectedAlgoId, setSelectedAlgoId] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null;
     return new URLSearchParams(window.location.search).get('algo');
@@ -433,9 +436,8 @@ export default function App() {
     function restore() {
       const p = new URLSearchParams(window.location.search);
       const lesson = Number(p.get('lesson'));
-      const tab = p.get('view');
       if (getLessonById(lesson)) setActiveLesson(lesson);
-      setView(tab === 'tree' || tab === 'algorithms' || tab === 'foundations' ? tab : 'lesson');
+      setView(currentView());
       setSelectedAlgoId(p.get('algo'));
       setGlossaryOpen(false);
     }
@@ -451,9 +453,15 @@ export default function App() {
       url.searchParams.set('lesson', String(progress.activeLessonId));
       history.replaceState(null, '', url);
     }
-    url.searchParams.set('lesson', String(id));
-    if (tab === 'lesson') url.searchParams.delete('view');
-    else url.searchParams.set('view', tab);
+    url.searchParams.delete('step');
+    if (tab === 'course') {
+      url.searchParams.delete('lesson');
+      url.searchParams.delete('view');
+    } else {
+      url.searchParams.set('lesson', String(id));
+      if (tab === 'lesson') url.searchParams.delete('view');
+      else url.searchParams.set('view', tab);
+    }
     if (tab === 'algorithms' && algorithm) url.searchParams.set('algo', algorithm);
     else url.searchParams.delete('algo');
     if (url.href !== window.location.href) history.pushState(null, '', url);
@@ -490,6 +498,22 @@ export default function App() {
     setSelectedAlgoId(algoId);
     navigate('algorithms',progress.activeLessonId,algoId);
   }
+
+  if (view === 'course') return <CourseView
+    progress={progress}
+    browse={tab=>navigate(tab)}
+    glossary={glossaryOpen}
+    setGlossary={setGlossaryOpen}
+    lesson={(id,openLesson)=><ActiveLessonHost key={id} guided lessonId={id}
+      isPassed={progress.completedLessons.includes(id)}
+      solved={progress.passedCalculations.includes(id)}
+      onSolve={()=>markCalculationPassed(id)}
+      onPass={()=>markChallengePassed(id)}
+      onSelectLesson={openLesson}
+      onOpenTree={()=>navigate('tree')}
+      completedLessons={progress.completedLessons}
+    />}
+  />;
 
   return (
     <div className="min-h-screen bg-[#0A0E16] text-[#E6EBF5]">

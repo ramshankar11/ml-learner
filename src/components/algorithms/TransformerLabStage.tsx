@@ -22,6 +22,7 @@ export interface TransformerLiveSnapshot {
 }
 
 interface TransformerLabStageProps {
+  guided?: boolean;
   activeStepIdx: number;
   requestedStep: { idx: number; seq: number } | null;
   requestedTokenIdx?: number | null;
@@ -113,6 +114,7 @@ function MatrixTable({
 }
 
 export function TransformerLabStage({
+  guided,
   activeStepIdx,
   requestedStep,
   requestedTokenIdx,
@@ -207,7 +209,7 @@ export function TransformerLabStage({
     });
   }
 
-  const stageMeta = STAGES[stageIdx];
+  const visibleStages = guided ? STAGES : [STAGES[stageIdx]];
 
   return (
     <div className="p-4 sm:p-5 space-y-4">
@@ -223,6 +225,7 @@ export function TransformerLabStage({
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
+          {!guided && <>
           <button
             type="button"
             onClick={() => stepDelta(-1)}
@@ -251,6 +254,7 @@ export function TransformerLabStage({
           >
             <ChevronRight className="w-4 h-4" />
           </button>
+          </>}
           <button
             type="button"
             onClick={handleReset}
@@ -298,7 +302,7 @@ export function TransformerLabStage({
       </div>
 
       {/* 8-Stage Interactive Pipeline Flow Bar */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="tablist" aria-label="Transformer pipeline stages">
+      {!guided && <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="tablist" aria-label="Transformer pipeline stages">
         {STAGES.map((st) => {
           const active = st.id === stageIdx;
           return (
@@ -322,11 +326,11 @@ export function TransformerLabStage({
             </button>
           );
         })}
-      </div>
+      </div>}
 
-      {/* Active Stage Deep Visual */}
-      <div
-        data-testid={`transformer-stage-${stageIdx}`}
+      {visibleStages.map(stageMeta => (
+      <div key={stageMeta.id}
+        data-testid={`transformer-stage-${stageMeta.id}`}
         className="rounded-xl bg-[#0D131F] border border-[#1E293B] p-4 space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1A2334] pb-2.5">
@@ -342,12 +346,12 @@ export function TransformerLabStage({
         </div>
 
         {/* STAGE 0: TOKENIZATION */}
-        {stageIdx === 0 && (
+        {stageMeta.id === 0 && (
           <div className="space-y-3">
             <p className="text-xs text-[#CBD5E1] leading-relaxed">
               Neural nets cannot read letters directly. We break the sentence into tokens, map each to its integer ID in the vocabulary, and prepare to pull its 4-number meaning vector.
             </p>
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
               {trace.tokenInfos.map((info) => (
                 <div
                   key={info.pos}
@@ -363,7 +367,7 @@ export function TransformerLabStage({
         )}
 
         {/* STAGE 1: EMBEDDINGS + SINUSOIDAL POSITIONAL ENCODING */}
-        {stageIdx === 1 && (
+        {stageMeta.id === 1 && (
           <div className="space-y-3">
             <p className="text-xs text-[#CBD5E1] leading-relaxed">
               Because Transformers read all 5 tokens in parallel, order would vanish without adding sine/cosine position waves onto each word embedding: <strong>X = E + PE</strong>.
@@ -395,7 +399,7 @@ export function TransformerLabStage({
         )}
 
         {/* STAGE 2: Q, K, V PROJECTIONS */}
-        {stageIdx === 2 && (
+        {stageMeta.id === 2 && (
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-[#CBD5E1]">
@@ -425,7 +429,7 @@ export function TransformerLabStage({
         )}
 
         {/* STAGE 3: SCALED DOT-PRODUCT SELF-ATTENTION */}
-        {stageIdx === 3 && (
+        {stageMeta.id === 3 && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#0A0E16] border border-[#1E293B]">
@@ -557,7 +561,7 @@ export function TransformerLabStage({
         )}
 
         {/* STAGE 4: MULTI-HEAD CONCAT & W_O */}
-        {stageIdx === 4 && (
+        {stageMeta.id === 4 && (
           <div className="space-y-3">
             <p className="text-xs text-[#CBD5E1] leading-relaxed">
               Head 1 (order/syntax) and Head 2 (semantic links) run in parallel. We glue their 2D outputs side by side into <strong>[5×4]</strong>, then multiply by learned mixing matrix <strong>Wₒ</strong>.
@@ -570,7 +574,7 @@ export function TransformerLabStage({
         )}
 
         {/* STAGE 5: RESIDUAL STREAM + LAYERNORM */}
-        {stageIdx === 5 && (
+        {stageMeta.id === 5 && (
           <div className="space-y-3">
             <p className="text-xs text-[#CBD5E1] leading-relaxed">
               Add the untouched input <strong>X</strong> directly to attention output (skip highway preventing vanishing gradients), then apply <strong>LayerNorm</strong> so every row has mean 0.00 and std 1.00.
@@ -592,7 +596,7 @@ export function TransformerLabStage({
         )}
 
         {/* STAGE 6: FEED-FORWARD MLP (4 -> 8 -> 4) */}
-        {stageIdx === 6 && (
+        {stageMeta.id === 6 && (
           <div className="space-y-3">
             <p className="text-xs text-[#CBD5E1] leading-relaxed">
               Attention lets words swap messages; the <strong>Feed-Forward MLP</strong> expands each word vector privately from 4 → 8 neurons, bends through smooth <strong>GELU</strong>, contracts back to 4, then adds & LayerNorms again!
@@ -615,7 +619,7 @@ export function TransformerLabStage({
         )}
 
         {/* STAGE 7: OUTPUT LOGITS, SOFTMAX & REAL 1-STEP TRAINING */}
-        {stageIdx === 7 && (
+        {stageMeta.id === 7 && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="space-y-0.5">
@@ -704,6 +708,7 @@ export function TransformerLabStage({
           </div>
         )}
       </div>
+      ))}
 
       {/* Live Equation Trace Footer */}
       <div className="rounded-xl bg-[#0A0E16] border border-[#1E293B] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">

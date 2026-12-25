@@ -4,26 +4,22 @@ A no-code learning path for understanding the mathematics, mechanisms, and pract
 
 ## How to study
 
-1. Start with **Phase 0 · Before your first formula** in Lesson 1 or **Foundations → Study roadmap**. Seven short steps use a shop bill to explain which numbers come from data, which ones the model can change, and how to measure mistakes.
-2. In each lesson, read the problem and the reason for the rule. Say what each symbol means and calculate the example on paper. Open a prerequisite in the lesson or Skill Tree if you lose a step. Later applications are previews.
-3. Predict what will change in the experiment. Use **Try a different example** to enter a number and compare your work with the solution. Revealing the solution leaves the calculation unsolved. The roadmap tracks 56 quizzes, 76 worksheet reviews and 132 independent calculations separately.
-4. Use the 11 algorithm labs and the Foundations review links to revisit concepts. Open **Before coding** in the roadmap for ten paper projects with walkthroughs and follow-up questions. Start with the house price project after Lesson 46.
-5. Try a changed example without notes. Explain the assumptions, reproduce the intermediate values, identify a failure case and describe how you would test on fresh data. Use these skills to decide when to implement the same example in code.
+Open [Intuition Atlas](https://ramshankar11.github.io/ml-learner/) and follow **Continue**. The first visit opens Phase 0, a shop-bill example in seven parts. The next visit in this browser resumes your last course step. You can jump to your previous lesson if you studied in the earlier version.
 
-See the [lesson-by-lesson curriculum review](docs/curriculum-audit.md) for the original gaps, changes, worked explanations and verification limits.
+The [course sequence](src/data/course.ts) contains 235 steps across the introduction and 18 phases. It interleaves all 132 lessons with the workshops, algorithm labs, core ideas, spoken checks, projects and modern AI applications. Each phase ends with a Python prediction. You can read all of it in order without choosing tabs.
+
+- Predict the result on paper, reveal the reasoning, then try the experiment and independent calculation.
+- After Lesson 42 the linear regression lab opens next. Lesson 46 leads to a complete training loop and a house-price project. After Lesson 85, trace all eight Transformer stages and compare the 11 algorithms.
+- **Previous** retraces the course. **Course outline** lets you find a lesson by number or activity by name, go to the beginning without erasing scores, or open your review list. Prerequisites and glossary lessons open over the current step.
+- **Continue** records the study step and advances. It never awards an independent calculation, quiz or Python pass. Worksheets and explanation ratings are self-assessed. The final course review lists unstudied steps, outstanding checks and flagged explanations.
+- Progress stays in this browser’s local storage. Clearing site data removes it. Scratch notes and lab settings last only while the step is open. A link such as [?step=lesson-42](https://ramshankar11.github.io/ml-learner/?step=lesson-42) opens a specific course step.
+- The original tabs are optional references under **Course outline → Browse the original reference views**. Existing lesson links such as `?lesson=42` and view links still work. **Resume course** brings you back to your saved step.
 
 ## From the formulas to your first program
 
-Every lesson has an expandable **Where does this rule come from?** section. Follow the three steps, then try **Before coding** with the answer covered. Say the values at each operation and diagnose the bug or limitation. **Review again** puts that question on the roadmap. **I explained it** is a self-rating, separate from the numeric checks. Only the ratings are saved in local browser storage. Scratch notes clear when you leave the lesson.
+Each lesson includes **Where does this rule come from?** and a **Before coding** question. Use the 18 math workshops, 10 paper projects and five sets of inputs per Python exercise to practise with unfamiliar numbers. The browser displays Python as text and checks predictions locally. A correct prediction on any variant counts for its phase in the course.
 
-Under **Foundations → Study roadmap** you can also use these resources.
-
-- **Math workshops** includes 18 short topics with worked examples and review links. Open the relevant ones within a lesson or browse the full list here.
-- **Predict the Python output** has one exercise per phase with five sets of inputs each. Check your prediction before changing the inputs. The app displays Python as text and compares numeric answers locally. Its practice counter resets on leaving this view.
-- **From paper to Python** walks through a complete two-step training program. It is also in Lessons 46 and 132. Reproduce the printed numbers without running it, change the future input and explain why the training output stays fixed.
-- **Before coding** also includes the ten paper projects. Work through a second problem with unfamiliar numbers and justify the evaluation design.
-
-The main guide uses numerical examples, definitions, design choices and derivations as appropriate. A longer argument may depend on later material. Follow its return link after that lesson. Research topics such as measure theory and stochastic differential equations are introductory workshops. The central limit theorem sketch explicitly identifies the Fourier results it uses. These exercises test specific skills and leave the explanation of open-ended choices to the learner.
+The course revisits longer proofs after their required lessons. Research topics such as measure theory and stochastic differential equations are introductory workshops. The central limit theorem sketch identifies the Fourier results it uses. The [lesson-by-lesson review](docs/curriculum-audit.md) records earlier gaps and worked examples.
 
 ## Curriculum (132 lessons; 18 phases)
 

@@ -44,7 +44,7 @@ function subscribe(listener: () => void) {
   };
 }
 
-function useRatings() {
+export function useRatings() {
   return parseRatings(useSyncExternalStore(subscribe, snapshot, () => '{}'));
 }
 
@@ -76,17 +76,17 @@ function Workshop({topic, onOpen}: {topic: MathWorkshop; onOpen?: OpenLesson}) {
   </details>;
 }
 
-export function Derivation({id, onOpen}: {id: number; onOpen: OpenLesson}) {
+export function Derivation({id, onOpen, guided}: {id: number; onOpen: OpenLesson; guided?: boolean}) {
   const guide = WALKTHROUGHS[id];
   const extra = ARGUMENTS[id];
   const topics = WORKSHOPS.filter(w => w.lessons.includes(id));
   const later = extra?.revisit;
   return <div className="space-y-2" aria-label="Reasoning path">
-    <details className={panel}>
+    <details open={guided} className={panel}>
       <summary className={summary}>Where does this rule come from?</summary>
       <p className="text-sm text-[#a8bbcf]">Cover the next step and predict it. Say which quantity changes and which stays fixed.</p>
       <Steps items={guide.steps}/>
-      {extra && <details className="border-t border-[#30425b] pt-3 space-y-3">
+      {extra && !(guided && later) && <details className="border-t border-[#30425b] pt-3 space-y-3">
         <summary className={summary}>Go further · {extra.title}</summary>
         {later && <p className="text-sm">This argument uses later tools. Return after <button className="text-[#a9d5ff] underline" onClick={()=>onOpen(later)}>L{later} · {getLessonById(later)?.shortTitle}</button>.</p>}
         <Steps items={extra.steps}/>

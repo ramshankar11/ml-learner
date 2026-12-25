@@ -42,6 +42,7 @@ import {
 } from './TransformerLabStage';
 
 interface AlgorithmsLabViewProps {
+  guided?: boolean;
   initialAlgorithmId?: string | null;
   onOpenLesson: (lessonId: number) => void;
 }
@@ -49,6 +50,7 @@ interface AlgorithmsLabViewProps {
 type DetailTab = 'pipeline' | 'hyper' | 'why' | 'vs' | 'ai';
 
 export function AlgorithmsLabView({
+  guided,
   initialAlgorithmId,
   onOpenLesson,
 }: AlgorithmsLabViewProps) {
@@ -217,10 +219,63 @@ export function AlgorithmsLabView({
     setRequestedStep((prev) => ({ idx, seq: (prev?.seq ?? 0) + 1 }));
   }
 
+  const why = (
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+      <div className="space-y-4">
+        <div>
+          <h3 className="font-display text-base font-semibold text-[#F1F5F9] mb-1.5">
+            Why this was invented in the first place
+          </h3>
+          <p className="text-sm leading-relaxed text-[#CBD5E1]">
+            {activeAlgo.whyFirstPlace}
+          </p>
+        </div>
+        <div>
+          <h3 className="font-display text-base font-semibold text-[#F1F5F9] mb-1.5">
+            Why it’s called “{activeAlgo.name}”
+          </h3>
+          <p className="text-sm leading-relaxed text-[#CBD5E1]">
+            {activeAlgo.whyCalledThat}
+          </p>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <div>
+          <h3 className="font-display text-base font-semibold text-[#F1F5F9] mb-1.5">
+            What it actually means in plain English
+          </h3>
+          <p className="text-sm leading-relaxed text-[#CBD5E1]">
+            {activeAlgo.plainMeaning}
+          </p>
+        </div>
+        <div className="rounded-xl bg-[#0D131F] border border-[#1E293B] p-4">
+          <div className="text-xs font-medium text-[#6EE7B7] mb-1">
+            Explain it to a friend
+          </div>
+          <p className="text-sm leading-relaxed text-[#E6EBF5]">
+            {activeAlgo.friendAnalogy}
+          </p>
+        </div>
+        <div>
+          <h3 className="font-display text-sm font-semibold text-[#F1F5F9] mb-2">
+            Exact problems it solves
+          </h3>
+          <ul className="space-y-1.5 text-sm text-[#CBD5E1] list-disc pl-5">
+            {activeAlgo.whatItSolves.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  );
+
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 pb-14">
       {/* Row 1: Family filter + Compare All toggle | Row 2: Algorithm switcher (1..11) */}
-      <div className="space-y-2.5 py-3.5 border-b border-[#1A2334] mb-6">
+      {!guided && <div className="space-y-2.5 py-3.5 border-b border-[#1A2334] mb-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex items-center p-0.5 rounded-lg bg-[#0D131F] border border-[#1E293B] overflow-x-auto max-w-full">
             <button
@@ -309,7 +364,7 @@ export function AlgorithmsLabView({
             })}
           </div>
         )}
-      </div>
+      </div>}
 
       {showCompareAll ? (
         <AlgorithmCompareTable
@@ -332,7 +387,7 @@ export function AlgorithmsLabView({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {!guided && <div className="flex flex-wrap items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new CustomEvent('open-foundations'))}
@@ -349,9 +404,11 @@ export function AlgorithmsLabView({
                 <BookOpen className="w-3.5 h-3.5" />
                 Open Lesson {activeAlgo.linkedLessonId}: {getLessonById(activeAlgo.linkedLessonId)?.shortTitle}
               </button>
-            </div>
+            </div>}
           </header>
-          <ReviewLinks ids={activeAlgo.relatedLessons} onOpenLesson={onOpenLesson} />
+          {!guided && <ReviewLinks ids={activeAlgo.relatedLessons} onOpenLesson={onOpenLesson} />}
+
+          {guided && <div className="rounded-xl bg-[#111724] p-5">{why}</div>}
 
           {/* First-Glance Data Introduction & Record-by-Record Formula Pipeline */}
           {activeJourney && (
@@ -365,7 +422,7 @@ export function AlgorithmsLabView({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
             <section className="lg:col-span-7 rounded-2xl bg-[#111724] border border-[#1E293B] overflow-hidden min-w-0">
               {activeAlgo.id === 'transformer' ? (
-                <TransformerLabStage
+                <TransformerLabStage guided={guided}
                   key="transformer"
                   activeStepIdx={activeStepIdx}
                   requestedStep={requestedStep}
@@ -449,7 +506,7 @@ export function AlgorithmsLabView({
                               {step.title}
                             </span>
                           </div>
-                          {isCurr && (
+                          {(guided || isCurr) && (
                             <div className="pl-7 pt-2 space-y-2">
                               <p className="text-[13px] leading-relaxed text-[#CBD5E1]">
                                 {step.plain}
@@ -514,7 +571,7 @@ export function AlgorithmsLabView({
 
           {/* Below-the-Fold Deep Mastery Tabs */}
           <section className="rounded-2xl bg-[#111724] border border-[#1E293B] overflow-hidden">
-            <div className="flex items-center gap-1 px-4 pt-3 border-b border-[#1E293B] overflow-x-auto">
+            {!guided && <div className="flex items-center gap-1 px-4 pt-3 border-b border-[#1E293B] overflow-x-auto">
               {(
                 [
                   { id: 'pipeline', label: 'End-to-End Mechanics' },
@@ -541,10 +598,10 @@ export function AlgorithmsLabView({
                   </button>
                 );
               })}
-            </div>
+            </div>}
 
-            <div className="p-5 sm:p-6">
-              {detailTab === 'pipeline' && masterySpec && (
+            <div className="p-5 sm:p-6 space-y-6">
+              {(guided || detailTab === 'pipeline') && masterySpec && (
                 <div className="space-y-4">
                   <div className="text-sm text-[#94A3B8]">
                     Complete end-to-end execution lifecycle from raw input data to final fitted predictions:
@@ -575,7 +632,7 @@ export function AlgorithmsLabView({
                 </div>
               )}
 
-              {detailTab === 'hyper' && masterySpec && (
+              {(guided || detailTab === 'hyper') && masterySpec && (
                 <div className="space-y-6">
                   <div>
                     <h3 className="font-display text-base font-semibold text-[#F1F5F9] mb-3">
@@ -637,59 +694,9 @@ export function AlgorithmsLabView({
                 </div>
               )}
 
-              {detailTab === 'why' && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-                  <div className="space-y-4">
-                    <div>
-                      <h3 className="font-display text-base font-semibold text-[#F1F5F9] mb-1.5">
-                        Why this was invented in the first place
-                      </h3>
-                      <p className="text-sm leading-relaxed text-[#CBD5E1]">
-                        {activeAlgo.whyFirstPlace}
-                      </p>
-                    </div>
-                    <div>
-                      <h3 className="font-display text-base font-semibold text-[#F1F5F9] mb-1.5">
-                        Why it’s called “{activeAlgo.name}”
-                      </h3>
-                      <p className="text-sm leading-relaxed text-[#CBD5E1]">
-                        {activeAlgo.whyCalledThat}
-                      </p>
-                    </div>
-                  </div>
+              {!guided && detailTab === 'why' && why}
 
-                  <div className="space-y-4">
-                    <div>
-                      <h3 className="font-display text-base font-semibold text-[#F1F5F9] mb-1.5">
-                        What it actually means in plain English
-                      </h3>
-                      <p className="text-sm leading-relaxed text-[#CBD5E1]">
-                        {activeAlgo.plainMeaning}
-                      </p>
-                    </div>
-                    <div className="rounded-xl bg-[#0D131F] border border-[#1E293B] p-4">
-                      <div className="text-xs font-medium text-[#6EE7B7] mb-1">
-                        Explain it to a friend
-                      </div>
-                      <p className="text-sm leading-relaxed text-[#E6EBF5]">
-                        {activeAlgo.friendAnalogy}
-                      </p>
-                    </div>
-                    <div>
-                      <h3 className="font-display text-sm font-semibold text-[#F1F5F9] mb-2">
-                        Exact problems it solves
-                      </h3>
-                      <ul className="space-y-1.5 text-sm text-[#CBD5E1] list-disc pl-5">
-                        {activeAlgo.whatItSolves.map((line) => (
-                          <li key={line}>{line}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {detailTab === 'vs' && (
+              {(guided || detailTab === 'vs') && (
                 <div className="space-y-5">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     {activeAlgo.whyNotOthers.map((vs) => (
@@ -736,7 +743,7 @@ export function AlgorithmsLabView({
                 </div>
               )}
 
-              {detailTab === 'ai' && (
+              {(guided || detailTab === 'ai') && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
                   <div className="space-y-4">
                     <div className="space-y-2">
