@@ -5,6 +5,7 @@ import { getDeepMastery } from '../../data/deepMastery';
 
 interface ConceptDeepDiveCardProps {
   lessonId: number;
+  guided?: boolean;
 }
 
 type DeepTab = 'anatomy' | 'worked' | 'explain';
@@ -23,7 +24,7 @@ function renderEmphasis(text: string) {
   );
 }
 
-export function ConceptDeepDiveCard({ lessonId }: ConceptDeepDiveCardProps) {
+export function ConceptDeepDiveCard({ lessonId, guided }: ConceptDeepDiveCardProps) {
   const guide = getConceptGuide(lessonId);
   const mastery = getDeepMastery(lessonId);
   const [activeTab, setActiveTab] = useState<DeepTab>('anatomy');
@@ -51,14 +52,14 @@ export function ConceptDeepDiveCard({ lessonId }: ConceptDeepDiveCardProps) {
               <BookOpen className="w-3.5 h-3.5 shrink-0" />
               <span>Plain-English breakdown · Name, meaning &amp; purpose</span>
             </div>
-            <button
+            {!guided && <button
               type="button"
               onClick={openFoundationsMap}
               className="inline-flex items-center gap-1.5 text-xs font-medium text-[#6EE7B7] hover:text-[#A7F3D0] transition-colors whitespace-nowrap"
             >
               <Sparkles className="w-3 h-3 shrink-0" />
               <span>Foundations Map</span>
-            </button>
+            </button>}
           </div>
 
           <dl className="space-y-2 text-[13.5px] leading-relaxed">
@@ -86,7 +87,7 @@ export function ConceptDeepDiveCard({ lessonId }: ConceptDeepDiveCardProps) {
       {mastery && (
         <div className="pt-3 border-t border-[#1A2334] space-y-3">
           {/* Clean underline tab switcher */}
-          <div
+          {!guided && <div
             role="tablist"
             aria-label="First-principles formula mastery tabs"
             className="flex flex-wrap items-center gap-5 border-b border-[#1A2334]"
@@ -117,9 +118,9 @@ export function ConceptDeepDiveCard({ lessonId }: ConceptDeepDiveCardProps) {
                 </button>
               );
             })}
-          </div>
+          </div>}
 
-          {activeTab === 'anatomy' && (
+          {(guided || activeTab === 'anatomy') && (
             <div className="space-y-3">
               <p className="text-[13.5px] font-medium leading-snug text-[#F1F5F9]">
                 {mastery.formulaQuestion}
@@ -176,7 +177,7 @@ export function ConceptDeepDiveCard({ lessonId }: ConceptDeepDiveCardProps) {
             </div>
           )}
 
-          {activeTab === 'worked' && (
+          {(guided || activeTab === 'worked') && (
             <div className="space-y-3">
               <h3 className="text-[13.5px] font-medium text-[#F1F5F9]">
                 {mastery.workedExampleTitle}
@@ -197,7 +198,7 @@ export function ConceptDeepDiveCard({ lessonId }: ConceptDeepDiveCardProps) {
             </div>
           )}
 
-          {activeTab === 'explain' && (
+          {(guided || activeTab === 'explain') && (
             <div className="space-y-3 text-[13px] leading-relaxed">
               <div className="rounded-lg bg-[#0D131F] border border-[#1E293B] p-3.5 space-y-1.5">
                 <div className="text-xs font-semibold text-[#6EE7B7]">

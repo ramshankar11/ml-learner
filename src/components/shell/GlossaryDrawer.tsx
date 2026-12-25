@@ -10,12 +10,13 @@ interface GlossaryDrawerProps {
   open: boolean;
   onClose: () => void;
   onOpenFoundations: () => void;
+  guided?: boolean;
   onOpenLesson: (id:number)=>void;
 }
 
 type FilterCat = 'All' | GlossaryEntry['category'];
 
-export function GlossaryDrawer({ open, onClose, onOpenFoundations, onOpenLesson }: GlossaryDrawerProps) {
+export function GlossaryDrawer({ guided, open, onClose, onOpenFoundations, onOpenLesson }: GlossaryDrawerProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<FilterCat>('All');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -148,7 +149,7 @@ export function GlossaryDrawer({ open, onClose, onOpenFoundations, onOpenLesson 
             }}
             className="inline-flex items-center gap-1 text-xs font-medium text-[#6EE7B7] hover:text-[#A7F3D0] transition-colors whitespace-nowrap shrink-0"
           >
-            Open Foundations Map
+            {guided?'Course outline':'Open Foundations Map'}
             <ArrowRight className="w-3 h-3" />
           </button>
         </div>

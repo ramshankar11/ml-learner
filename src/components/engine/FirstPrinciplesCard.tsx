@@ -10,18 +10,19 @@ import { REASONING } from '../../data/lessonReasoning';
 
 interface Props {
   lessonId: number;
+  guided?: boolean;
   practiceInSidebar?: boolean;
   onSelectLesson: (id: number) => void;
 }
 
-export function FirstPrinciplesCard({ lessonId, onSelectLesson, practiceInSidebar = false }: Props) {
+export function FirstPrinciplesCard({ lessonId, onSelectLesson, guided = false, practiceInSidebar = false }: Props) {
   const lesson = getLessonById(lessonId);
   const guide = FIRST_PRINCIPLES[lessonId];
   if (!lesson || !guide) return null;
 
   return (
     <section aria-label="First principles" className="space-y-5 text-[15px] leading-relaxed text-[#CBD5E1]">
-      {lessonId === 1 && <BeforeYouStart expanded />}
+      {!guided && lessonId === 1 && <BeforeYouStart expanded />}
       <div className="space-y-2">
         <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">Start with the problem</h2>
         <p className="font-medium text-[#F1F5F9]">{guide.problem}</p>
@@ -58,7 +59,7 @@ export function FirstPrinciplesCard({ lessonId, onSelectLesson, practiceInSideba
         ))}
       </div>
 
-      <Derivation id={lessonId} onOpen={onSelectLesson} />
+      <Derivation guided={guided} id={lessonId} onOpen={onSelectLesson} />
 
       <div className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">Calculate it by hand</h2>
@@ -84,7 +85,7 @@ export function FirstPrinciplesCard({ lessonId, onSelectLesson, practiceInSideba
 
       <CodeTrace key={lessonId} id={lessonId} />
 
-      {(lessonId === 46 || lessonId === 132) && <TrainingLoop onOpen={onSelectLesson} />}
+      {!guided && (lessonId === 46 || lessonId === 132) && <TrainingLoop onOpen={onSelectLesson} />}
 
       {!practiceInSidebar && <div className="space-y-2 rounded-xl border border-[#243249] bg-[#111724] p-4">
         <h2 className="font-display text-lg font-semibold text-[#F1F5F9]">Can you do it on your own?</h2>
@@ -96,10 +97,10 @@ export function FirstPrinciplesCard({ lessonId, onSelectLesson, practiceInSideba
         </details>
       </div>}
 
-      <button type="button" onClick={() => document.getElementById('lesson-lab')?.scrollIntoView({ block: 'start', behavior: 'smooth' })}
+      {!guided && <button type="button" onClick={() => document.getElementById('lesson-lab')?.scrollIntoView({ block: 'start', behavior: 'smooth' })}
         className="rounded-lg bg-[#60A5FA] px-4 py-2 text-sm font-semibold text-[#08101C] hover:bg-[#93C5FD]">
         {practiceInSidebar ? 'Try the practice worksheet ↓' : 'Try the interactive lab ↓'}
-      </button>
+      </button>}
     </section>
   );
 }

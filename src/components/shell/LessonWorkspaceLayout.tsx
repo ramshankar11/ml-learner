@@ -9,6 +9,7 @@ const ACTIVE_PHASES = PHASES.filter(phase => ACTIVE_LESSONS.some(lesson => lesso
 
 interface LessonWorkspaceLayoutProps {
   lessonId: number;
+  guided?: boolean;
   completedLessons: number[];
   onSelectLesson: (id: number) => void;
   onOpenTree: () => void;
@@ -19,7 +20,7 @@ interface LessonWorkspaceLayoutProps {
 }
 
 export function LessonWorkspaceLayout({
-  lessonId,
+  lessonId, guided,
   completedLessons,
   onSelectLesson,
   onOpenTree,
@@ -40,6 +41,20 @@ export function LessonWorkspaceLayout({
     onSelectLesson(id);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
+
+  if (guided) return <div className="space-y-7">
+    <FirstPrinciplesCard guided lessonId={lessonId} onSelectLesson={onSelectLesson} practiceInSidebar={!isOriginal}/>
+    {isOriginal && <details className="rounded-xl border border-[#243249] bg-[#0D131F] p-4">
+      <summary className="cursor-pointer font-medium text-[#93C5FD]">More examples and common mistakes</summary>
+      <ConceptDeepDiveCard guided lessonId={lessonId}/>
+    </details>}
+    <section id="lesson-lab" className="space-y-3">
+      <h2 className="font-display text-2xl font-semibold">{isOriginal?'Try the interactive lab':'Experiment and practise'}</h2>
+      <div className="rounded-2xl bg-[#111724] border border-[#1E293B] overflow-hidden">{sandbox}</div>
+    </section>
+    {narrative}
+    <IndependentCheck lessonId={lessonId} solved={solved} onSolve={onSolve}/>
+  </div>;
 
   return (
     <div className="max-w-[1600px] mx-auto px-4 sm:px-6 pb-10">

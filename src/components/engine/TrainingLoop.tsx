@@ -47,8 +47,8 @@ print(baseline, abs(baseline-test_y))`,
   },
 ];
 
-export function TrainingLoop({onOpen}: {onOpen: (id:number)=>void}) {
-  return <details className="rounded-xl border border-[#3a5165] bg-[#101e29] p-4 space-y-4 text-sm leading-relaxed text-[#d5e1ef]">
+export function TrainingLoop({onOpen, expanded}: {onOpen: (id:number)=>void; expanded?:boolean}) {
+  return <details open={expanded} className="rounded-xl border border-[#3a5165] bg-[#101e29] p-4 space-y-4 text-sm leading-relaxed text-[#d5e1ef]">
     <summary className="cursor-pointer font-semibold text-base text-[#a4dcff]">From paper to Python · one complete training loop</summary>
     <p>Try after Lesson 46. Write a table with columns for the step, prediction, error, loss, weight slope and bias slope. These four blocks form one Python program. Read them in order. No editor is required.</p>
     {TRAINING_STEPS.map(({title,code,explain},index)=><div key={title} className="space-y-2">
@@ -69,6 +69,6 @@ export function TrainingLoop({onOpen}: {onOpen: (id:number)=>void}) {
       <p>Only the forecast line changes if the target stays 9. The new z is 3, prediction 8.25 and absolute miss .75. The training trace must be identical. If it changes, look for leaked test data.</p>
       <p>Moving the updates inside the inner loop changes the model after one row. The second row would then use different weights, and the running sums would also count the first gradient twice. For a per-row optimizer, recompute the gradient for that row alone and choose a suitable learning rate.</p>
     </details>
-    <ReviewLinks ids={[2,22,26,29,41,42,46,47,54,131]} onOpenLesson={onOpen}/>
+    {!expanded && <ReviewLinks ids={[2,22,26,29,41,42,46,47,54,131]} onOpenLesson={onOpen}/>}
   </details>;
 }

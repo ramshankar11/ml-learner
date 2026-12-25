@@ -1,6 +1,6 @@
 import { Search } from 'lucide-react';
 
-export type ActiveView = 'lesson' | 'algorithms' | 'foundations' | 'tree';
+export type ActiveView = 'course' | 'lesson' | 'algorithms' | 'foundations' | 'tree';
 
 interface TopBarProps {
   activeView: ActiveView;
@@ -15,10 +15,10 @@ export function TopBar({ activeView, onChangeView, onOpenGlossary }: TopBarProps
         {/* Zone 1: Single-line brand wordmark */}
         <button
           type="button"
-          onClick={() => onChangeView('lesson')}
+          onClick={() => onChangeView('course')}
           className="font-display text-base sm:text-lg font-semibold tracking-tight text-[#F1F5F9] whitespace-nowrap shrink-0 hover:text-white transition-colors"
         >
-          Intuition Atlas
+          ← Resume course
         </button>
 
         {/* Zone 2: Clean text navigation links */}
