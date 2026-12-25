@@ -1,3 +1,9 @@
+import { TrainingLoop } from '../engine/TrainingLoop';
+import { TracePractice } from '../engine/TracePractice';
+import { DepthRoadmap } from '../engine/DepthGuide';
+import { WALKTHROUGHS } from '../../data/depth/walkthroughs';
+import { WORKSHOPS } from '../../data/depth/workshops';
+import { ARGUMENTS } from '../../data/depth/proofs';
 import { useState } from 'react';
 import { ACTIVE_LESSONS, PHASES, getLessonsForPhase, ORIGINAL_LESSON_COUNT } from '../../data/curriculum';
 import { BeforeYouStart } from '../engine/BeforeYouStart';
@@ -29,6 +35,14 @@ export function CurriculumRoadmap({onOpenLesson,completedLessons,passedCalculati
   const next = ACTIVE_LESSONS.find(l=>!completedLessons.includes(l.id));
   const nextCalculation = ACTIVE_LESSONS.find(l=>!passedCalculations.includes(l.id));
   const q = query.trim().toLowerCase();
+  function matches(l: typeof ACTIVE_LESSONS[number]) {
+    if (!q) return true;
+    const walk = WALKTHROUGHS[l.id];
+    return [l.title, l.shortTitle, l.summary, REASONING[l.id].why, String(l.id),
+      ...walk.steps, walk.trace, walk.question, walk.explanation, ARGUMENTS[l.id]?.title ?? '',
+      ...WORKSHOPS.filter(w=>w.lessons.includes(l.id)).map(w=>w.title),
+    ].some(text=>text.toLowerCase().includes(q));
+  }
   const phases = PHASES.filter(p=>phase==='all'||String(p.id)===phase);
   return <section aria-label="Study roadmap" className="space-y-5">
     <div className="rounded-xl bg-[#111724] border border-[#243249] p-4 space-y-3">
@@ -44,6 +58,9 @@ export function CurriculumRoadmap({onOpenLesson,completedLessons,passedCalculati
         className="rounded-lg bg-[#60A5FA] px-4 py-2 text-sm font-semibold text-[#08101C]">Continue next unfinished lesson</button> : <p>All lessons reviewed. Try the paper projects below.</p>}
     </div>
     <BeforeYouStart />
+    <DepthRoadmap onOpen={onOpenLesson} />
+    <TracePractice onOpen={onOpenLesson} />
+    <TrainingLoop onOpen={onOpenLesson} />
     <Projects onOpenLesson={onOpenLesson} />
     <details className="rounded-xl bg-[#111724] border border-[#243249] p-4">
       <summary className="cursor-pointer font-semibold text-[#93C5FD]">Mastery checkpoints — can you explain these without notes?</summary>
@@ -66,7 +83,7 @@ export function CurriculumRoadmap({onOpenLesson,completedLessons,passedCalculati
       </label>
     </div>
     {phases.map(p=>{
-      const lessons = getLessonsForPhase(p.id).filter(l=>!q||[l.title,l.shortTitle,l.summary,REASONING[l.id].why,String(l.id)].some(t=>t.toLowerCase().includes(q)));
+      const lessons = getLessonsForPhase(p.id).filter(l=>matches(l));
       if (!lessons.length) return null;
       const all=getLessonsForPhase(p.id);
       const count=all.filter(l=>completedLessons.includes(l.id)).length;
@@ -82,6 +99,6 @@ export function CurriculumRoadmap({onOpenLesson,completedLessons,passedCalculati
         </div>
       </section>;
     })}
-    {!phases.some(p=>getLessonsForPhase(p.id).some(l=>!q||[l.title,l.shortTitle,l.summary,REASONING[l.id].why,String(l.id)].some(t=>t.toLowerCase().includes(q)))) && <p className="text-sm text-[#94A3B8]">No matching lessons. Try another term or select all phases.</p>}
+    {!phases.some(p=>getLessonsForPhase(p.id).some(l=>matches(l))) && <p className="text-sm text-[#94A3B8]">No matching lessons. Try another term or select all phases.</p>}
   </section>;
 }

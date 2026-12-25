@@ -542,7 +542,7 @@ export const REASONING: Record<number, LessonReasoning> = {
     solution: "The errors are 2 and −2. Average their squares, (4+4)/2.",
   },
   90: {
-    why: "A latent variable is a hidden description. The prior is a starting distribution over it. The posterior conditions on an observed example. The encoder proposes an approximation q because the exact posterior is often hard to calculate. Reuse one standard noise draw and change its scale and location. The supplied Gaussian KL identity below compares one such bell curve with a standard normal prior.",
+    why: "A latent variable is a hidden description. The prior is a starting distribution over it. The posterior conditions on an observed example. The encoder proposes an approximation q because the exact posterior is often hard to calculate. Reuse one standard noise draw and change its scale and location. The Gaussian KL formula derived in the walkthrough compares one such bell curve with a standard normal prior.",
     question: "For latent mean −1, standard deviation 2 and noise draw 1.5, what latent value is sampled?",
     answer: 2,
     solution: "Start with the noise draw, multiply by 2 and add −1. The random draw stays separate from the learned mean and scale.",

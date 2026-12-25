@@ -1,3 +1,5 @@
+import { TrainingLoop } from './TrainingLoop';
+import { CodeTrace, Derivation } from './DepthGuide';
 import { FIRST_PRINCIPLES } from '../../data/firstPrinciples';
 import { getLessonById } from '../../data/curriculum';
 import { GuideEquation } from './GuideEquation';
@@ -56,6 +58,8 @@ export function FirstPrinciplesCard({ lessonId, onSelectLesson, practiceInSideba
         ))}
       </div>
 
+      <Derivation id={lessonId} onOpen={onSelectLesson} />
+
       <div className="space-y-3">
         <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">Calculate it by hand</h2>
         <p className="text-sm text-[#94A3B8]">Use these fixed numbers first. {practiceInSidebar ? 'Then try the independent worksheet.' : 'The live lab may start with different values.'}</p>
@@ -77,6 +81,10 @@ export function FirstPrinciplesCard({ lessonId, onSelectLesson, practiceInSideba
         <h2 className="font-display text-xl font-semibold text-[#F1F5F9]">Where AI uses it · preview</h2>
         <p>{guide.application}</p>
       </div>
+
+      <CodeTrace key={lessonId} id={lessonId} />
+
+      {(lessonId === 46 || lessonId === 132) && <TrainingLoop onOpen={onSelectLesson} />}
 
       {!practiceInSidebar && <div className="space-y-2 rounded-xl border border-[#243249] bg-[#111724] p-4">
         <h2 className="font-display text-lg font-semibold text-[#F1F5F9]">Can you do it on your own?</h2>
