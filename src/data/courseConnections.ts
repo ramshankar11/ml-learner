@@ -1,3 +1,4 @@
+import { introductions, visualLessons } from './visualLessons';
 import { COURSE, type CourseStep } from './course';
 import { CHAPTERS } from './chapters';
 import { INTRO } from './courseActivities';
@@ -163,9 +164,15 @@ export function readingText(s: CourseStep) {
   return [];
 }
 
+export function figureFor(s:CourseStep) {
+  if (s.kind==='intro') return introductions[s.index];
+  if (s.kind==='lesson') return visualLessons[s.after];
+}
+
 export function matchesReading(s: CourseStep, query: string) {
   const q = query.trim().toLowerCase();
   if (!q) return true;
   if (/^\d+$/.test(q)) return s.kind === 'lesson' && s.after === Number(q);
-  return [headingFor(s), s.title, s.key, ...readingText(s)].join(' ').toLowerCase().includes(q);
+  const figure=figureFor(s);
+  return [figure?.question, figure?.insight, ...(figure?.headings.map(([,title])=>title) ?? []), headingFor(s), s.title, s.key, ...readingText(s)].join(' ').toLowerCase().includes(q);
 }

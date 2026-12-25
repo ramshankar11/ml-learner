@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import katex from 'katex';
 import { Reading } from '../../components/course/Reading';
 import { CHAPTERS } from '../chapters';
-import { headingFor, adjacentReadings, matchesReading, READINGS, OPTIONAL, readingText, READING_PATH } from '../courseConnections';
+import { figureFor, headingFor, adjacentReadings, matchesReading, READINGS, OPTIONAL, readingText, READING_PATH } from '../courseConnections';
 import { COURSE, moveCourse, parseCourse, stepAt } from '../course';
 import { ACTIVE_LESSONS } from '../curriculum';
 import { INTRO } from '../courseActivities';
@@ -64,7 +64,22 @@ test('Each paragraph and equation is rendered directly in the reading', () => {
     assert.equal(html.match(/<p>/g)?.length ?? 0, paragraphs.length-blocks.length,step.key);
     assert.equal(html.match(/class="katex"/g)?.length ?? 0, maths.length,step.key);
     assert.doesNotMatch(html, /<summary|<[^>]*\shidden\b|display:\s*none/);
-    assert.doesNotMatch(html,/<button|<details|<h[1-6]|<input|katex-error/);
+    assert.doesNotMatch(html,/<button|<details|katex-error|NaN|Infinity/);
+    assert.match(html, /<figure /);
+    assert.match(html, /<figcaption>/);
+    assert.doesNotMatch(html, /<input(?![^>]*type="range")/);
+    const example=figureFor(step)!;
+    assert.ok(example.after>0 && example.after<=paragraphs.length,step.key);
+    assert.equal(html.match(/<h2[ >]/g)?.length,example.headings.length+1,step.key);
+    assert.ok(matchesReading(step,example.question));
+    for (const [index,heading] of example.headings) {
+      assert.ok(index>=1 && index<=paragraphs.length,step.key);
+      assert.ok(matchesReading(step,heading));
+    }
+    if (example.picture.kind==='table') {
+      const rows=example.picture.rows;
+      assert.ok(rows.length>1 && rows.every(row=>row.length===rows[0].length),step.key);
+    }
   }
 });
 
@@ -81,7 +96,7 @@ test('Worked reasoning stays on the main path from scaling through the backward 
     29: ['[9, 11]', '(12-10)/1=2', '(12-10)/5=0.4'],
     42: ['6t-2', '\\partial w', '16/3-4=4/3', '12/13'],
     54: ['\\partial W_{ij}', 'X^T G', 'GW^T'],
-    82: ['4.113/5.113', '3.57'],
+    82: ['4.113/5.113', '3.56'],
     83: ['19.6%', 'negative infinity'],
     131: ['-0.0802', '+0.0401', 'finite difference'],
     132: ['2(4)+12=20', 'ten highest scores'],
@@ -90,4 +105,15 @@ test('Worked reasoning stays on the main path from scaling through the backward 
     const page = READINGS.find(s=>s.key==='lesson-'+id)!;
     for (const term of terms) assert.ok(matchesReading(page,term),id+' '+term);
   }
+});
+
+test('Initial visual answers agree with the numerical examples',()=>{
+  const figure = (id:number) => renderToStaticMarkup(createElement(Reading,{step:stepAt('lesson-'+id)!})).split('<figure ')[1].split('</figure>')[0];
+  assert.match(figure(29),/z = 2</);
+  assert.match(figure(29),/z = 0.4</);
+  assert.match(figure(42),/Sum of squared errors = 6\/9/);
+  assert.match(figure(54),/2 × 2 × 2 = 8/);
+  const attention = (2*Math.exp(Math.SQRT2)+10)/(Math.exp(Math.SQRT2)+1);
+  assert.ok(figure(82).includes(attention.toFixed(2)));
+  assert.match(figure(132),/10 × 4 = 40 versus 2 × 4 \+ 12 = 20/);
 });

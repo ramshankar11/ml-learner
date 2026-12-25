@@ -6,7 +6,9 @@ A no-code learning path for understanding the mathematics, mechanisms, and pract
 
 Open [Intuition Atlas](https://ramshankar11.github.io/ml-learner/) and follow **Continue**. The reading path has seven short introductions and all 132 lessons, followed by a review. The first example uses three input–output pairs to introduce a model. The last lessons work through a complete training update and the choice of a model for a new task.
 
-The readings work through the notation, derivations and numerical examples on the page. For example, Lesson 42 derives the slope and intercept from three observations and checks the result against predicting the mean. **Practise this lesson** opens the paper exercise, lab or worksheet and independent check separately. The course outline keeps the other 96 activities available beside their related lessons. These include 18 mathematical workshops, 11 algorithm labs, 10 paper projects and 18 Python predictions. Reading does not require a code editor or a quiz pass.
+Each reading puts a worked visual example beside the explanation. In Lesson 29 the same observation is measured against two different spreads. In Lesson 42, moving a line changes the three prediction errors and their total. The diagrams, calculations and reasoning are visible immediately. Sliders let you vary the numbers without leaving the page or changing your progress.
+
+The readings work through the notation and derivations on the page. For example, Lesson 42 derives the slope and intercept from three observations and checks the result against predicting the mean. **Practise this lesson** opens the paper exercise, lab or worksheet and independent check separately. The course outline keeps the other 96 activities available beside their related lessons. These include 18 mathematical workshops, 11 algorithm labs, 10 paper projects and 18 Python predictions. Reading does not require a code editor or a quiz pass.
 
 - **Continue** marks a page as studied and advances to the next reading. **Previous** returns to the preceding reading. From a bookmarked activity, Previous leads to its associated lesson and Continue moves to the following reading.
 - **Course outline** finds a lesson by number, title or wording from its explanation. It also offers a way to start again without erasing scores. The original tab views remain available for reference.
@@ -16,6 +18,8 @@ The readings work through the notation, derivations and numerical examples on th
 ## Editing the course
 
 The [chapter text](src/data/chapters.ts) uses one array of paragraphs per lesson ID. Wrap mathematical expressions in dollar signs. A formula in a paragraph of its own displays on a separate line. [Reading navigation](src/data/courseConnections.ts) derives the main path and optional material from the [full catalogue](src/data/course.ts). Keep destination keys stable for saved progress and bookmarks.
+
+[Visual lessons](src/data/visualLessons.ts) pairs each reading with a question, a diagram or worked comparison and an interpretation. The first argument to `show` is the one-based paragraph number after which the example appears. Heading pairs specify the paragraph where a new section begins. When editing a lesson, check those positions and verify that the numbers in the [figure](src/components/course/Figure.tsx) agree with the surrounding calculation. Search includes questions and headings.
 
 Advanced mathematical workshops introduce topics such as measure theory and stochastic differential equations. Longer arguments and proof sketches are available with the related lessons. The [curriculum audit](docs/curriculum-audit.md) documents earlier revisions.
 
