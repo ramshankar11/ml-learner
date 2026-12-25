@@ -3,6 +3,7 @@ import { PredictChallenge } from '../engine/PredictChallenge';
 import { CheckCircle2, ChevronLeft, ChevronRight, Map as MapIcon } from 'lucide-react';
 import { getAdjacentLesson, getLessonById, getLessonsForPhase, PHASES, ACTIVE_LESSONS, ORIGINAL_LESSON_COUNT } from '../../data/curriculum';
 import { ConceptDeepDiveCard } from '../engine/ConceptDeepDiveCard';
+import { CodeTrace } from '../engine/DepthGuide';
 import { IndependentCheck } from '../engine/IndependentCheck';
 import { FirstPrinciplesCard } from '../engine/FirstPrinciplesCard';
 
@@ -60,11 +61,7 @@ export function LessonWorkspaceLayout({
   }
 
   if (guided) return <div className="space-y-7">
-    <FirstPrinciplesCard guided lessonId={lessonId} onSelectLesson={onSelectLesson} practiceInSidebar={!isOriginal}/>
-    {isOriginal && <details className="rounded-xl border border-[#243249] bg-[#0D131F] p-4">
-      <summary className="cursor-pointer font-medium text-[#93C5FD]">More examples and common mistakes</summary>
-      <ConceptDeepDiveCard guided lessonId={lessonId}/>
-    </details>}
+    <CodeTrace id={lessonId}/>
     <section id="lesson-lab" className="space-y-3">
       <h2 className="font-display text-2xl font-semibold">{isOriginal?'Try the interactive lab':'Experiment and practise'}</h2>
       <div className="rounded-2xl bg-[#111724] border border-[#1E293B] overflow-hidden">{sandbox}</div>

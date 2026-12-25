@@ -3,7 +3,7 @@ import test from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import katex from 'katex';
-import { Reading, Supplement } from '../../components/course/Reading';
+import { Reading } from '../../components/course/Reading';
 import { CHAPTERS } from '../chapters';
 import { headingFor, adjacentReadings, matchesReading, READINGS, OPTIONAL, readingText, READING_PATH } from '../courseConnections';
 import { COURSE, moveCourse, parseCourse, stepAt } from '../course';
@@ -39,7 +39,7 @@ test('Saved optional steps keep their place and reconnect to the adjacent readin
   }
 });
 
-test('Readings are self-contained prose, all maths renders, interactive supplements start closed', () => {
+test('Each paragraph and equation is rendered directly in the reading', () => {
   assert.deepEqual(Object.keys(CHAPTERS).map(Number), ACTIVE_LESSONS.map(l=>l.id));
   const seen = new Set<string>();
   for (const step of READINGS) {
@@ -59,10 +59,13 @@ test('Readings are self-contained prose, all maths renders, interactive suppleme
     }
     const html=renderToStaticMarkup(createElement(Reading,{step}));
     assert.match(html,/<article/);
+    const maths = paragraphs.flatMap(p=>p.split('$').filter((_,i)=>i%2));
+    const blocks = paragraphs.filter(p=>/^\$[^$]+\$$/.test(p));
+    assert.equal(html.match(/<p>/g)?.length ?? 0, paragraphs.length-blocks.length,step.key);
+    assert.equal(html.match(/class="katex"/g)?.length ?? 0, maths.length,step.key);
+    assert.doesNotMatch(html, /<summary|<[^>]*\shidden\b|display:\s*none/);
     assert.doesNotMatch(html,/<button|<details|<h[1-6]|<input|katex-error/);
   }
-  const extra=renderToStaticMarkup(createElement(Supplement,{title:'Optional',children:'practice form'}));
-  assert.doesNotMatch(extra,/practice form| open=/);
 });
 
 test('Search accepts topic, number and phrases from an explanation',()=>{
@@ -71,4 +74,20 @@ test('Search accepts topic, number and phrases from an explanation',()=>{
   }
   assert.ok(matchesReading(stepAt('lesson-29')!, 'z-score'));
   assert.ok(matchesReading(stepAt('lesson-82')!, 'softmax'));
+});
+
+test('Worked reasoning stays on the main path from scaling through the backward pass',()=>{
+  const steps: Record<number,string[]> = {
+    29: ['[9, 11]', '(12-10)/1=2', '(12-10)/5=0.4'],
+    42: ['6t-2', '\\partial w', '16/3-4=4/3', '12/13'],
+    54: ['\\partial W_{ij}', 'X^T G', 'GW^T'],
+    82: ['4.113/5.113', '3.57'],
+    83: ['19.6%', 'negative infinity'],
+    131: ['-0.0802', '+0.0401', 'finite difference'],
+    132: ['2(4)+12=20', 'ten highest scores'],
+  };
+  for(const [id,terms] of Object.entries(steps)) {
+    const page = READINGS.find(s=>s.key==='lesson-'+id)!;
+    for (const term of terms) assert.ok(matchesReading(page,term),id+' '+term);
+  }
 });
