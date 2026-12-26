@@ -4,6 +4,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import katex from 'katex';
 import { Reading } from '../../components/course/Reading';
+import { workings } from '../workings';
 import { CHAPTERS } from '../chapters';
 import { figureFor, headingFor, adjacentReadings, matchesReading, READINGS, OPTIONAL, readingText, READING_PATH } from '../courseConnections';
 import { COURSE, moveCourse, parseCourse, stepAt } from '../course';
@@ -59,10 +60,24 @@ test('Each paragraph and equation is rendered directly in the reading', () => {
     }
     const html=renderToStaticMarkup(createElement(Reading,{step}));
     assert.match(html,/<article/);
-    const maths = paragraphs.flatMap(p=>p.split('$').filter((_,i)=>i%2));
+    const work=workings[step.key];
+    assert.ok(work.title && work.conclusion && work.rows.length>=2,step.key);
+    assert.ok(!work.after || (work.after>0 && work.after<=paragraphs.length));
+    assert.ok(matchesReading(step,work.title),step.key);
+    assert.ok(html.includes('class="worked"'));
+    for(const [operation,math] of work.rows){
+      assert.ok(operation && math);
+      katex.renderToString(math,{throwOnError:true,strict:'error'});
+    }
+    const maths = [...paragraphs,work.conclusion].flatMap(p=>p.split('$').filter((_,i)=>i%2));
     const blocks = paragraphs.filter(p=>/^\$[^$]+\$$/.test(p));
     assert.equal(html.match(/<p>/g)?.length ?? 0, paragraphs.length-blocks.length,step.key);
-    assert.equal(html.match(/class="katex"/g)?.length ?? 0, maths.length,step.key);
+    const content=html.replace(/<section class="worked"[\s\S]*?<\/section>/,'');
+    const inline = paragraphs.flatMap(p=>p.split('$').filter((_,i)=>i%2));
+    assert.equal(content.match(/class="katex"/g)?.length ?? 0,inline.length,step.key);
+    for (const item of maths) katex.renderToString(item,{throwOnError:true,strict:'error'});
+    assert.equal(html.match(/class="worked-value"/g)?.length,work.rows.length);
+    for (const p of paragraphs) assert.doesNotMatch(p.split('$').filter((_,i)=>i%2===0).join(' '),/[=×÷]/,step.key);
     assert.doesNotMatch(html, /<summary|<[^>]*\shidden\b|display:\s*none/);
     assert.doesNotMatch(html,/<button|<details|katex-error|NaN|Infinity/);
     assert.match(html, /<figure /);

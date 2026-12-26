@@ -193,7 +193,7 @@ export const visualLessons: Record<number,Illustration> = {
   48: show(2,'What did 90% accuracy overlook?',table(['Outcome','Always negative','Classifier'],['Found','0','8'],['Missed','10','2'],['False alarms','0','12'],['Correct','90','86']),
     'The classifier recovers eight positives and loses twelve correct negatives. Whether that trade is worthwhile depends on the consequences of each kind of mistake.',
     [5,'Choosing a denominator'],[8,'Comparing rankings without a threshold']),
-  49: show(2,'Can one number preserve two features?',plane([[1,1],[-1,-1],[1,-1]]),
+  49: show(2,'Can one number preserve two features?',table(["Data point","Along diagonal","Across it"],["[−1, −1]","−√2","0"],["[0, 0]","0","0"],["[1, 1]","√2","0"]),
     'All three data points, including the origin, lie on one diagonal. On the other diagonal their projections are all zero. Only one direction carries variation.',
     [6,'Why the direction must have length one']),
   50: show(1,'Who votes on the label for 6.5?',table(['Point','Distance','Class'],['9','2.5','B'],['3','3.5','A'],['11','4.5','B'],['1','5.5','A']),

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PracticeText } from '../course/MathText';
 import { REASONING } from '../../data/lessonReasoning';
 
 export function readNumber(raw: string): number | null {
@@ -26,7 +27,7 @@ export function IndependentCheck({lessonId, solved, onSolve}: Props) {
   const finished = result === 'right' || result === 'shown';
   return <section className="rounded-xl border border-[#315049] bg-[#0e1c20] p-4 space-y-3" aria-label="Independent calculation">
     <h2 className="font-display text-xl font-semibold text-[#b7f6df]">Try a different example</h2>
-    <p>{question}</p>
+    <p><PracticeText text={question}/></p>
     <form className="flex flex-wrap gap-2" onSubmit={e=>{
       e.preventDefault();
       if (finished) return;
@@ -43,7 +44,7 @@ export function IndependentCheck({lessonId, solved, onSolve}: Props) {
     <div aria-live="polite" className="text-sm">
       {result==='invalid' && <p>Enter a number using a decimal point if needed. Leave out units and percent signs.</p>}
       {result==='again' && <p className="text-amber-200">Try again. Check the signs, units and order of operations against the worked example.</p>}
-      {finished && <div className="space-y-1"><strong>{result==='right' ? 'Correct' : 'Worked solution'} · {answer}</strong><p>{solution}</p></div>}
+      {finished && <div className="space-y-1"><strong>{result==='right' ? 'Correct' : 'Worked solution'} · {answer}</strong><p><PracticeText text={solution}/></p></div>}
       {solved && <p className="text-[#76e1bf] mt-2">Calculation passed · {lessonId}</p>}
     </div>
     {!finished ? <button type="button" className="text-sm text-[#99caff]" onClick={()=>setResult('shown')}>Show solution without recording a pass</button> :

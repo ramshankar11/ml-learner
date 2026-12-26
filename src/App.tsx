@@ -499,7 +499,7 @@ export default function App() {
     navigate('algorithms',progress.activeLessonId,algoId);
   }
 
-  if (view === 'course') return <CourseView
+  if (view === 'course') return <CourseView onCalculation={markCalculationPassed}
     progress={progress}
     browse={tab=>navigate(tab)}
     glossary={glossaryOpen}

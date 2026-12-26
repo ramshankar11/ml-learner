@@ -150,10 +150,10 @@ function Experiment({name}:{name:Demo}){
     }
     case 'line':{
       const w=choice??2;
-      return <><Plot bounds={[0,4,-2,14]} series={[[`Output = ${w} × input + ${bias}`,x=>x*w+bias,mint]]}>
+      return <><Plot bounds={[0,4,-2,16]} series={[[`Output = ${w} × input + ${bias}`,x=>x*w+bias,mint]]}>
         {a=>[0,1,2,3,4].map(n=><g key={n}>{dot(a,n,w*n+bias)}</g>)}</Plot>
         {control('Multiplier',w,0,3)}
-        <Slider title="Amount added" value={bias} min={0} max={2} set={setBias}/>
+        <Slider title="Amount added" value={bias} min={0} max={3} set={setBias}/>
         <output>Input 3 gives {w} × 3 + {bias} = {w*3+bias}.</output></>;
     }
     case 'loss':{

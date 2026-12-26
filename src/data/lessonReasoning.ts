@@ -111,7 +111,7 @@ export const REASONING: Record<number, LessonReasoning> = {
   },
   18: {
     why: "If each new horizontal unit is two old units, halve the horizontal coordinate on the way back. For the shear (x,y) → (x+y,y), new coordinates (a,b) become (2a,b), then (2a+b,b), then (a+b/2,b). This is why the inverse surrounds the original map on the left.",
-    question: "Under that same change of units and shear, what is the first new coordinate starting from (4,6) in new units?",
+    question: "One horizontal unit equals two ordinary units. Convert (4,6) to ordinary units, apply the shear (x,y) → (x+y,y), then convert back. What is the first coordinate?",
     answer: 7,
     solution: "Convert to (8,6), shear to (14,6), then divide 14 by 2.",
   },
@@ -273,19 +273,19 @@ export const REASONING: Record<number, LessonReasoning> = {
   },
   45: {
     why: "For a positive weight the slope of its absolute value is 1. For a negative weight it is −1. At zero the two slopes disagree. Squaring gives the smooth slope 2w instead. Scaling an input by 10 lets one tenth of the weight give the same prediction, changing its penalty.",
-    question: "For w=−3 and λ=.5, what is the derivative of the L2 penalty alone?",
+    question: "For the penalty λw² without a factor of one half, what is its derivative with respect to w at w = −3 and λ = 0.5?",
     answer: -3,
     solution: "2 × .5 × (−3) = −3. Subtracting a small multiple moves the weight toward zero.",
   },
   46: {
     why: "Picture a slope measured at the current point. The gradient is uphill locally, so subtraction takes a downhill step when the step is small enough. Momentum keeps part of the previous direction. Here the full new gradient is added. L61 also shows a weighted-average convention.",
-    question: "With velocity 4, retention .5 and new gradient −1, what is the new velocity under this convention?",
+    question: "Use new velocity = retention × old velocity + gradient. With old velocity 4, retention 0.5 and new gradient −1, what is the new velocity?",
     answer: 1,
     solution: "Keep .5 × 4 = 2, then add −1. The previous direction still matters.",
   },
   47: {
     why: "Take two rows with targets 2 and 4 and predictions equal to w. At w=0 their squared-error gradients are −4 and −8. Using the first at step size .25 gives w=1. Recompute the second gradient as 2(1−4)=−6. Using the stale −8 would train on a different starting point.",
-    question: "After that first update to w=1, use the second gradient −6 and step size .25. What is w now?",
+    question: "Start this step at w = 1. With gradient −6 and step size 0.25, what is the new weight?",
     answer: 2.5,
     solution: "1 − .25 × (−6) = 2.5. A single full-batch update from zero would instead use the mean gradient −6 once.",
   },
@@ -333,9 +333,9 @@ export const REASONING: Record<number, LessonReasoning> = {
   },
   55: {
     why: "Repeated multiplication by small slopes can shrink learning signals. Normalization adjusts feature scale. A skip connection gives an additional route for the gradient. Neither guarantees stable training. In normalization, ε is a small positive number preventing division by zero. A learned scale and offset can change the final spread and mean.",
-    question: "Two features are both 7. Center and normalize with positive ε, then apply scale 2 and offset 3. What is the first output?",
-    answer: 3,
-    solution: "Centering gives zero. Zero divided by a positive number is zero. Scaling preserves zero, then the offset adds 3.",
+    question: "A gradient starts at 8 and passes backwards through two layers, each with local slope 0.5. What gradient reaches the input?",
+    answer: 2,
+    solution: "Each layer halves the returning slope. Eight becomes four, then two.",
   },
   56: {
     why: "A unit kept with probability .8 contributes only four times in five on average. Multiplying kept values by 1/.8 compensates during training. At inference use all units with no extra compensation. Early stopping instead chooses a training checkpoint using validation data.",
@@ -417,7 +417,7 @@ export const REASONING: Record<number, LessonReasoning> = {
   },
   69: {
     why: "Count the point itself in its neighborhood here. A core point has enough neighbors. A border point lacks enough neighbors but is close to a core point. A point that is neither is noise under the chosen settings. Changing the distance scale can change all three roles.",
-    question: "For [0,1,2,8], radius 1.1 and minimum count 3, how many core points are there?",
+    question: "For [0,1,2,8], radius 1.1 and minimum count 3 including the point itself, how many core points are there?",
     answer: 1,
     solution: "Only 1 sees three points. The points 0 and 2 are border points, and 8 is noise.",
   },
@@ -453,7 +453,7 @@ export const REASONING: Record<number, LessonReasoning> = {
   },
   75: {
     why: "The reset gate decides how much old state goes into the candidate. With old state .8 and reset .25, only .2 enters that part of the calculation. The update gate then mixes candidate and old state. In this convention z=1 selects the candidate. There is no separate cell as in the LSTM.",
-    question: "Old state 2, candidate −1, update gate .6. What is the new state?",
+    question: "Old state 2, candidate −1. If the candidate gets a share of 0.6 and the old state gets the rest, what is the new state?",
     answer: 0.2,
     solution: "The old contribution is .4 × 2 = .8. The new contribution is .6 × (−1) = −.6.",
   },
@@ -471,7 +471,7 @@ export const REASONING: Record<number, LessonReasoning> = {
   },
   78: {
     why: "A graph represents things as nodes and connections as edges. Reusing one rule for all neighbors means changing the order of the neighbor list leaves a mean unchanged. A node without neighbors needs a convention, such as using a zero neighbor message.",
-    question: "A node’s feature is 3. Its neighbors have features 2 and 6. With own weight 2, neighbor weight .5 and no bias, what is its positive ReLU output?",
+    question: "A node has value 3 and neighbours 2 and 6. Multiply its own value by 2 and the neighbour mean by 0.5. Add them and apply ReLU. What is the output?",
     answer: 8,
     solution: "The mean is 4. Add 2 × 3 + .5 × 4 = 8.",
   },
@@ -507,7 +507,7 @@ export const REASONING: Record<number, LessonReasoning> = {
   },
   84: {
     why: "Suppose two heads see scalar values 2 and 6. The first assigns weights [.75,.25] for output 3, the other [.25,.75] for output 5. Concatenating gives [3,5]. An output projection can now combine the two kinds of evidence.",
-    question: "If that concatenated row [3,5] meets output column [2,−1], what number results?",
+    question: "A concatenated row [3,5] meets output column [2,−1]. What number results?",
     answer: 1,
     solution: "3 × 2 + 5 × (−1) = 1.",
   },
@@ -555,7 +555,7 @@ export const REASONING: Record<number, LessonReasoning> = {
   },
   92: {
     why: "Start with a signal and mix in independent noise. If each step retains .8 of the signal’s variance contribution, two steps retain .8 × .8 = .64. Multiplying a variable by a factor squares that factor in its variance, so the amplitude multiplier is √.64=.8.",
-    question: "If each of two steps has β=.1, what is the cumulative retained fraction after both steps?",
+    question: "If each step removes β = 0.1 of the remaining signal power, what fraction of the original power survives two steps?",
     answer: 0.81,
     solution: "Each step retains 1−.1=.9. Multiply .9 × .9.",
   },
@@ -573,9 +573,9 @@ export const REASONING: Record<number, LessonReasoning> = {
   },
   95: {
     why: "Two distinct uses of conditioning appear here. Contrastive learning asks which caption belongs with an image and scores that match with a log loss. Guidance compares two noise predictions, one with the prompt and one without. Scale 0 ignores the prompt. Scale 1 uses the conditional prediction directly.",
-    question: "With an unconditional prediction .1, a conditional prediction .4 and guidance scale 3, what is the guided prediction?",
-    answer: 1,
-    solution: "The difference is .3. Add three times .3 to .1. This prediction is not a class probability.",
+    question: "Two captions have scores ln(5) and 0 at temperature 1. What probability does softmax give the first caption? Round to three decimals.",
+    answer: 5/6,
+    solution: "Exponentiating gives weights 5 and 1. Divide 5 by their total 6 to get about 0.833.",
   },
   96: {
     why: "A state describes the situation, an action is a choice and a reward scores its immediate result. A policy assigns probabilities to choices. Discounting gives later rewards less weight when γ is below 1. For an episode that ends, stop adding rewards at its end.",
@@ -657,7 +657,7 @@ export const REASONING: Record<number, LessonReasoning> = {
   },
   109: {
     why: "Compare each answer with its own reference probability. Policy [.8,.2] versus reference [.5,.5] gives ratios 1.6 and .4. The difference of their logs is ln(1.6/.4)=ln 4. A larger preferred-versus-rejected gap lowers the preference loss at positive β.",
-    question: "The two policy-to-reference ratios are 2 and .5. What is the log-ratio gap to three decimals?",
+    question: "For chosen and rejected replies the policy-to-reference ratios are 2 and 0.5 respectively. Subtract the natural log of the second from that of the first. Round to three decimals.",
     answer: 1.386,
     solution: "Subtract the logs, equivalently take ln(2/.5)=ln 4.",
   },
