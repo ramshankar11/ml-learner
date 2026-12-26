@@ -1,3 +1,4 @@
+import { PracticeText } from './MathText';
 import { useState, type ReactNode } from 'react';
 import type { CourseStep } from '../../data/course';
 import { ALGORITHMS_CATALOG } from '../../data/algorithmsCatalog';
@@ -23,7 +24,7 @@ function Reveal({children, label='Show the reasoning'}: {children: ReactNode; la
 
 function Steps({items}: {items: string[]}) {
   return <ol className="space-y-4 list-decimal pl-5 marker:text-[#83d4bd]">
-    {items.map((item,i)=><li key={i} className="pl-1">{item}</li>)}
+    {items.map((item,i)=><li key={i} className="pl-1"><PracticeText text={item}/></li>)}
   </ol>;
 }
 
@@ -64,9 +65,9 @@ export function Activity({step,openLesson,openLab,onSolve}:Props) {
       const topic = WORKSHOPS[i];
       return <article className={card}>
         <p>{topic.idea}</p>
-        <p className="border-l-2 border-[#70c2af] pl-4">{topic.example}</p>
-        <p className="text-[#ffdda5]">{topic.question}</p>
-        <Reveal>{topic.solution}</Reveal>
+        <p className="border-l-2 border-[#70c2af] pl-4"><PracticeText text={topic.example}/></p>
+        <p className="text-[#ffdda5]"><PracticeText text={topic.question}/></p>
+        <Reveal><PracticeText text={topic.solution}/></Reveal>
       </article>;
     }
     case 'proof':
@@ -79,10 +80,10 @@ export function Activity({step,openLesson,openLab,onSolve}:Props) {
       const [,ids,task,steps,question,answer] = PROJECTS[i];
       return <article className={card}>
 
-        <p>{task}</p>
+        <p><PracticeText text={task}/></p>
         <Reveal label="Compare your steps"><Steps items={steps}/></Reveal>
-        <p className="text-[#ffdda5]">{question}</p>
-        <Reveal label="Check your explanation">{answer}</Reveal>
+        <p className="text-[#ffdda5]"><PracticeText text={question}/></p>
+        <Reveal label="Check your explanation"><PracticeText text={answer}/></Reveal>
         <ReviewLinks ids={ids} onOpenLesson={openLesson}/>
       </article>;
     }
@@ -97,7 +98,7 @@ export function Activity({step,openLesson,openLab,onSolve}:Props) {
         <p>{block.whatBreaksWithoutIt}</p>
         {block.examples.map((ex,index)=><section key={index} className="border-t border-[#293d55] pt-4">
           <h2 className="font-semibold text-white">{ex.where}{ex.lessonId && ex.lessonId>step.after?' · preview':''}</h2>
-          <p className="text-[#ffda98] font-mono text-sm my-2">{ex.formula}</p>
+          <p className="text-[#ffda98] font-mono text-sm my-2"><PracticeText text={ex.formula}/></p>
           <p>{ex.plainReason}</p>
         </section>)}
         <Reveal label="Preview the modern AI connection">{block.modernAIUsage}</Reveal>

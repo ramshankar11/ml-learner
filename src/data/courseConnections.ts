@@ -1,6 +1,7 @@
 import { introductions, visualLessons } from './visualLessons';
 import { COURSE, type CourseStep } from './course';
 import { CHAPTERS } from './chapters';
+import { workings } from './workings';
 import { INTRO } from './courseActivities';
 
 // Short reading titles keep the full catalogue terminology searchable.
@@ -174,5 +175,6 @@ export function matchesReading(s: CourseStep, query: string) {
   if (!q) return true;
   if (/^\d+$/.test(q)) return s.kind === 'lesson' && s.after === Number(q);
   const figure=figureFor(s);
-  return [figure?.question, figure?.insight, ...(figure?.headings.map(([,title])=>title) ?? []), headingFor(s), s.title, s.key, ...readingText(s)].join(' ').toLowerCase().includes(q);
+  const work=workings[s.key];
+  return [work?.title, work?.conclusion, ...(work?.rows.flat() ?? []), figure?.question, figure?.insight, ...(figure?.headings.map(([,title])=>title) ?? []), headingFor(s), s.title, s.key, ...readingText(s)].join(' ').replaceAll('\\%', '%').replaceAll('$', '').toLowerCase().includes(q);
 }

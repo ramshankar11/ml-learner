@@ -1,3 +1,5 @@
+import { IndependentCheck } from '../engine/IndependentCheck';
+import { FinalReview } from './FinalReview';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, List, Search, X } from 'lucide-react';
 import { COURSE, COURSE_STORAGE, LABELS, PHASE_GROUPS, moveCourse, parseCourse, stepAt, type CourseStep } from '../../data/course';
@@ -12,6 +14,7 @@ import { Activity } from './Activity';
 type Open = (id:number)=>void;
 interface Props {
   progress: ProgressState;
+  onCalculation: (id:number)=>void;
   lesson: (id:number, open:Open)=>ReactNode;
   browse: (tab: ActiveView)=>void;
   glossary: boolean;
@@ -48,7 +51,7 @@ function Overlay({title, close, children}: {title:string;close:()=>void;children
   </dialog>;
 }
 
-export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props) {
+export function CourseView({progress,onCalculation,lesson,browse,glossary,setGlossary}: Props) {
   const [course,setCourse] = useState(initialCourse);
   const [saved,setSaved] = useState(true);
   const [practice,setPractice] = useState(false);
@@ -65,6 +68,7 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
   const isLesson = step.kind==='lesson';
   const unread = READINGS.filter(s=>!course.studied.includes(s.key));
   const firstUnread = unread[0];
+  const unchecked = READINGS.filter(s=>s.kind==="lesson" && !progress.passedCalculations.includes(s.after));
   const flagged = READINGS.filter(s=>s.kind==='lesson' && ratings[s.after]==='review');
   const remaining = READINGS.filter(s=>unread.includes(s) || flagged.includes(s));
   const heading = useRef<HTMLDivElement>(null);
@@ -153,19 +157,20 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
         {step===COURSE[0] && !course.studied.length && legacy && (progress.activeLessonId>1 || progress.completedLessons.length>0) &&
           <button className={secondary+' border border-[#2c4255]'} onClick={()=>go(legacy)}>Already studying? Go to L{legacy.after} · {headingFor(legacy)} <ArrowRight size={16}/></button>}
       </div>
-      {!isEnd ? <div key={step.key} className="space-y-6">{content(step)}</div> :
+      {!isEnd ? <div key={step.key} className="space-y-6">
+        {content(step)}
+        {isLesson && <IndependentCheck lessonId={step.after}
+          solved={progress.passedCalculations.includes(step.after)} onSolve={()=>onCalculation(step.after)}/>}
+      </div> :
         <section className="space-y-5 leading-7 text-[#dbe6f2]">
           <p>You’ve read {READINGS.length-unread.length} of {READINGS.length} pages.
             {unread.length ? ' You can return to the readings you skipped.' : ' Try applying the ideas to a fresh set of numbers.'}</p>
-          <p>Take inputs 1 and 2 with targets 3 and 5. Start with a weight of 1 and bias of 0.
-            Can you predict both outputs, measure the average squared error and explain why both parameters should increase?</p>
-          <div className="space-y-3">
-            <p>Predictions 1 and 2 give errors −2 and −3. The mean squared error is (4 + 9) / 2 = 6.5.
-              Both predictions are low and both inputs positive. The weight gradient is −2 × 1 − 3 × 2 = −8.
-              The bias gradient is −2 − 3 = −5. The factor of two from squaring cancels the division by two examples.</p>
-            <p>Subtracting each gradient times 0.1 gives w = 1.8 and b = 0.5. Predictions 2.3 and 4.1 give
-              an average loss of 0.65. This is evidence of a better fit on these examples. Assess generalisation on other examples.</p>
-          </div>
+          <FinalReview openLesson={openLesson}/>
+          <p className="text-[#b9d4ed]">Independent calculations passed · {progress.passedCalculations.length}/132</p>
+          {unchecked.length>0 && <details>
+            <summary className="cursor-pointer text-[#9fcfff]">Calculations to revisit ({unchecked.length})</summary>
+            {unchecked.map(renderEntry)}
+          </details>}
           {remaining.length>0 && <details>
             <summary className="cursor-pointer text-[#9fcfff]">Unread or marked for review ({remaining.length})</summary>
             {remaining.map(renderEntry)}
@@ -173,14 +178,14 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
           <details className="text-sm text-[#b9cce2] space-y-2">
             <summary className="cursor-pointer">Optional practice record</summary>
             <p>Lesson quizzes passed or worksheets reviewed · {progress.completedLessons.length}/132</p>
-            <p>Independent calculations passed · {progress.passedCalculations.length}/132</p>
+
             <p>Python predictions passed · {course.python.length}/18</p>
             <button className={secondary} onClick={()=>go(stepAt('training-1')!)}>Revisit the training loop</button>
           </details>
         </section>}
       {next && <div className="flex flex-wrap items-center gap-3 justify-between pt-3 border-t border-[#243248]">
         <p className="text-sm text-[#afc1d8]">Next · {headingFor(next)}</p>
-        {isLesson && <button className={secondary} onClick={()=>setPractice(true)}>Practise this lesson</button>}
+        {isLesson && <button className={secondary} onClick={()=>setPractice(true)}>More practice</button>}
       </div>}
     </main>
     <footer className="border-t border-[#253249] bg-[#0e1520] pb-[env(safe-area-inset-bottom)]">
@@ -194,7 +199,7 @@ export function CourseView({progress,lesson,browse,glossary,setGlossary}: Props)
       {lesson(step.after,openLesson)}
     </Overlay>}
     {outline && <Overlay title="Course outline" close={()=>setOutline(false)}>
-      <p className="text-sm text-[#b5c7dd]">{READINGS.length-unread.length} of {READINGS.length} readings completed.
+      <p className="text-sm text-[#b5c7dd]">{READINGS.length-unread.length} of {READINGS.length} readings completed. {progress.passedCalculations.length} of 132 independent calculations passed.
         Continue follows the readings in order. Find related exercises and reference material below each group.</p>
       <div className="flex flex-wrap gap-2">
         <button className={secondary} onClick={()=>go(COURSE[0])}>Go to the beginning</button>
