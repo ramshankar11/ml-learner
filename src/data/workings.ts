@@ -688,6 +688,7 @@ export const workings: Record<string, Working> = {
     conclusion: "The second split removes more impurity. Use the midpoint 2.5 as the threshold. An input of 2.2 goes left to the leaf containing two A labels, so the tree predicts A. Other features and cutoffs can compete by this same rule.",
   },
   'lesson-67': {
+    after: 6,
     title: "Let the next tree correct a miss",
     rows: [
       ["Current predictions", "[3,3,3]"],
@@ -708,6 +709,7 @@ export const workings: Record<string, Working> = {
     conclusion: "Doubling the entire score leaves its zero in place and halves the distance between these two score levels. Margin methods constrain the labelled scores while preferring shorter weight vectors.",
   },
   'lesson-69': {
+    after: 7,
     title: "Does a neighbourhood include its centre?",
     rows: [
       ["Points and radius", "[0,1,2,9],\\quad r=1"],
@@ -799,6 +801,7 @@ export const workings: Record<string, Working> = {
     conclusion: "The sum doubles while the mean is unchanged. A sum can encode how many neighbours contributed. The mean makes the scale more comparable across nodes with different degrees.",
   },
   'lesson-79': {
+    after: 6,
     title: "What a shorter sequence costs",
     rows: [
       ["Before one merge", "[a,b,a,b,c]"],
