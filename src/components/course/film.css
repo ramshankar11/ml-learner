@@ -42,15 +42,13 @@
 @media(prefers-reduced-motion:no-preference) {
   .film-art :is(rect,circle,line,text,polygon,path,g) {transition:all 1.15s cubic-bezier(.25,.55,.2,1)}
   .film .ink {stroke-dasharray:1;animation:draw-line 1.4s ease-out both}
-  .film .enter,.film-caption span {animation:come-in .32s ease-out both}
+  .film .enter {animation:come-in .32s ease-out both}
   .film-expression .katex-html>.base {animation:come-in .55s ease-out both}
   .film-expression .katex-html>.base:nth-child(2){animation-delay:.32s}
   .film-expression .katex-html>.base:nth-child(n+3){animation-delay:.62s}
 }
 @keyframes come-in {from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @keyframes draw-line {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.film-caption span{grid-area:1/1}
-.film-caption span[aria-hidden=true]{visibility:hidden;animation:none}
 .film-expression {min-height:3.4em}
 .film-expression .katex-html {white-space:normal}
 .film :focus-visible {outline:2px solid #ffc479;outline-offset:-2px}
@@ -95,4 +93,70 @@
   .film:fullscreen .illustrate {min-height:120px}
   .film:fullscreen :is(.film-top,.film-controls,.film-track,.film-status){grid-column:1/-1}
   .film:fullscreen .film-top{padding-top:.35rem}
+}
+
+/* The chapter menu and slider share the same index in the guided lesson. */
+.guided-film .film-top {gap:.6rem; padding:.65rem .9rem .4rem}
+.guided-film .film-top>span:first-child{min-width:0}
+.guided-film .film-top>span:last-child{white-space:nowrap;font-size:.8rem}
+.guided-chapters {max-width:100%;border-radius:.42rem;padding:.35rem .15rem;color:#c6e8fa;cursor:pointer;text-overflow:ellipsis;background:#13263b}
+.teaching-stage {display:grid;grid-template-rows:1fr auto;min-height:clamp(335px,69cqw,444px)}
+.teaching-stage[data-prose=true] {grid-template-rows:1fr}
+.teaching-stage[data-prose=true] .film-caption {background:none;font-size:clamp(1.08rem,4.6cqw,1.48rem);line-height:1.65;max-width:36em;margin:auto}
+.teaching-stage .film-board {min-height:0;align-content:center}
+.teaching-stage .film-art {max-height:clamp(155px,54cqw,265px)}
+.teaching-stage .film-caption {padding:.85rem 1.1rem;line-height:1.54;min-width:0}
+.teaching-stage .film-caption>div{min-width:0}
+.teaching-stage .film-expression {min-height:2.2em;font-size:clamp(1rem,4.75cqw,1.48rem);padding:.4rem .2rem}
+.teaching-stage .atlas-token {padding-inline:.22em}
+.teaching-stage .atlas-token.long {margin:.2rem 0}
+.teaching-stage .teaching-diagram {background:none;padding:0;margin:0;border:0;min-width:0}
+.teaching-diagram .atlas-board {margin:0;font-size:clamp(.78rem,3.8cqw,1rem);line-height:1.35}
+.teaching-diagram .atlas-board svg {max-height:195px}
+.teaching-diagram .atlas-board .atlas-sketch svg {max-height:118px}
+.teaching-diagram .atlas-data :is(th,td) {padding:.46em .25em}
+.teaching-diagram .atlas-steps li {text-align:left}
+.teaching-diagram[data-ask=true] tbody tr>:last-child {color:transparent;background:#21364b;border-radius:4px}
+.teaching-diagram[data-ask=true] .atlas-steps strong {color:transparent;background:#21364b;border-radius:4px}
+.teaching-diagram[data-ask=true] .atlas-data tbody tr>:last-child>* {opacity:0}
+.teaching-diagram[data-ask=true] .atlas-mask tbody tr>:last-child {color:inherit;background:inherit}
+.guided-work .worked-row {display:grid;gap:.12rem;padding:.4rem;align-items:center;min-width:0;color:#b9d1e2}
+.guided-work .worked-row >span {font-size:.9em}
+.guided-work .worked-row:not([data-active=true]) .film-expression,.last-equation .film-expression {color:#a7bed9;font-size:1rem}
+.guided-work .worked-row[data-active=true]{background:#143643;border-radius:10px;color:#edf6ff}
+.guided-work .film-expression {font-size:clamp(1rem,4.8cqw,1.23rem);min-height:1.3em}
+.equation-run .film-expression + .film-expression {border-top:1px solid #2b4058}
+.lesson-seek {position:relative;margin:0 1.1rem;height:2rem;display:flex;align-items:center}
+.lesson-seek input{width:100%;cursor:pointer;accent-color:var(--accent);height:1.75rem;min-width:0}
+.lesson-seek i{position:absolute;top:2px;height:5px;width:2px;background:#7dabbf;pointer-events:none}
+.guided-film:fullscreen {display:flex;flex-direction:column;overflow-y:auto}
+.guided-film:fullscreen .teaching-stage {flex:1;min-height:auto}
+.guided-film:fullscreen .film-board {min-height:0}
+.guided-film:fullscreen .lesson-seek,.guided-film:fullscreen .film-top,.guided-film:fullscreen .film-controls{flex-shrink:0}
+.guided-film:fullscreen .teaching-stage .film-art {max-height:min(46dvh,54cqw)}
+.guided-film:fullscreen .teaching-stage .film-expression {font-size:clamp(1rem,4.5cqw,1.8rem)}
+.guided-film:fullscreen .teaching-stage .film-caption {padding:1rem max(1.1rem,6vw)}
+@media(max-height:570px) and (orientation:landscape) {
+  .guided-film:fullscreen .teaching-stage{grid-template-columns:minmax(0,55fr) minmax(0,45fr);grid-template-rows:1fr}
+  .guided-film:fullscreen .teaching-stage[data-prose=true]{grid-template-columns:1fr}
+  .guided-film:fullscreen .teaching-stage .film-board,.guided-film:fullscreen .teaching-stage .film-caption{grid-area:auto;padding:.45rem;font-size:.92rem}
+  .guided-film:fullscreen .teaching-stage .film-expression{font-size:1.05rem}
+  .guided-film:fullscreen .teaching-stage .film-art{max-height:39dvh}
+  .guided-film:fullscreen .illustrate{min-height:110px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .teaching-stage .film-caption>div,.worked-row[data-active=true],.teaching-diagram .atlas-data tbody tr{animation:come-in .44s ease-out both}
+  .teaching-diagram .atlas-data tbody tr:nth-child(n+2){animation-delay:.22s}
+  .teaching-diagram .atlas-data tbody tr:nth-child(n+3){animation-delay:.44s}
+  .teaching-stage .atlas-plot polyline{stroke-dasharray:1200;animation:plot-ink 1.8s ease-out both}
+  @keyframes plot-ink {from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
+}
+.part-name {display:flex;align-items:center;position:relative;padding:.4rem .5rem;gap:.3rem;border-radius:.5rem;line-height:1.38;background:#13263b;color:#c6e8fa}
+.part-name svg{flex-shrink:0}
+.part-name .guided-chapters {position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.part-name:focus-within {outline:2px solid #ffc479}
+@container(max-width:315px){.guided-film .film-controls .toggle-play{font-size:.83rem;gap:.22rem;padding-inline:.5rem}}
+@media(prefers-reduced-motion:no-preference){
+  .measured-bar{animation:extend-measure .92s cubic-bezier(.25,.55,.2,1) both}
+  @keyframes extend-measure{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }

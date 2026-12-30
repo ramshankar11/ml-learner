@@ -18,9 +18,12 @@ test('Every reading opens with its own question and a playable explanation',()=>
     if(seen.size)assert.ok(film.earlier && seen.has(film.earlier),key);
     seen.add(key);
     assert.match(film.frames[0][1],/\?/,key);
-    const html=renderToStaticMarkup(createElement(FilmPlayer,{code:key}));
-    assert.match(html,/aria-label="Play"/);
-    assert.match(html,/aria-label="Next step"/);
+    const lesson=renderToStaticMarkup(createElement(FilmPlayer,{code:key}));
+    assert.match(lesson,/aria-label="Lesson position"/);
+    assert.doesNotMatch(lesson,/katex-error|NaN|undefined/);
+    const html=renderToStaticMarkup(createElement(FilmPlayer,{code:key,recall:true}));
+    assert.match(lesson,/aria-label="Play"/);
+    assert.match(lesson,/aria-label="Next step"/);
     assert.doesNotMatch(html,/katex-error|NaN|undefined/);
     assert.equal((html.match(/aria-label="Step \d+"/g)??[]).length,film.frames.length);
   }
@@ -69,4 +72,80 @@ test('Recall spacing follows local calendar days and cannot be accelerated by re
     day+=delay;
   }
   assert.equal(rate(state,'intro-1',false,day)['intro-1'].level,0);
+});
+
+import {lessonTrack,chapters} from '../lessonTrack';
+import {derivations} from '../derivations';
+import {readingText} from '../courseConnections';
+import {workings} from '../workings';
+import {GuidedBoard} from '../../components/course/GuidedBoard';
+
+test('The player reaches the entire lesson and every line of its worked example',()=>{
+  for(const step of READINGS){
+    const code=step.key;
+    const track=lessonTrack(code);
+    const covered=derivations[code]?.covered??0;
+    assert.ok(track.length>films[code].frames.length);
+    assert.equal(chapters(track)[0].start,0);
+    assert.ok(chapters(track).length>=2);
+    for(const [p,raw] of readingText(step).entries()){
+      if(p<covered)continue;
+      const inTrack=track.filter(beat=>beat.paragraph===p+1);
+      if(/^\$[^$]+\$$/.test(raw)){
+        assert.equal(inTrack[0].equation,raw.slice(1,-1));
+        assert.ok(inTrack[0].text.length>30);
+      }else assert.equal(inTrack.map(t=>t.text).join(' '),raw,code);
+    }
+    const work=workings[code];
+    assert.deepEqual(track.filter(b=>b.work!==undefined&&b.equation).map(b=>b.equation),work.rows.map(r=>r[1]));
+    assert.ok(track.some(b=>b.work===work.rows.length));
+    if(covered===0)assert.ok(track.some(b=>b.picture==='explain'));
+  }
+});
+test('Every narrated step has a valid diagram or text and well-formed notation',()=>{
+  for(const {key:code} of READINGS){
+    const track=lessonTrack(code);
+    for(const [index,b] of track.entries()){
+      assert.ok(b.text.trim().length>0,code);
+      if(b.equation)katex.renderToString(b.equation,{throwOnError:true,strict:'error'});
+      const html=renderToStaticMarkup(createElement(GuidedBoard,{code,track,index,pause:()=>{}}));
+      assert.doesNotMatch(html,/katex-error|NaN|>undefined<|Infinity/,code+' '+index);
+      if(b.shot)assert.match(html,/role="img"/);
+    }
+  }
+});
+test('The reasoning from measured perturbations to an actual update agrees numerically',()=>{
+  const loss=(a:number,b:number)=>(2*a*b-3)**2;
+  const check=(key:string,value:number)=>{
+    const beat=lessonTrack('lesson-54').find(b=>b.shot===key)!;
+    assert.ok(beat.equation?.includes(value.toFixed(key==='bp10'?3:4)),key);
+  };
+  check('bp3',loss(1.01,2));
+  check('bp4',loss(1,2.01));
+  check('bp10',loss(1-.01*8,2-.01*4));
+  const s=Math.exp(2/Math.sqrt(2)),a=s/(s+1);
+  assert.ok((1-a)*10>a*2);
+  assert.ok(lessonTrack('lesson-82').find(b=>b.shot==='att7')?.equation?.includes((2*a+10*(1-a)).toFixed(2)));
+});
+
+test('Every reading has either a directed sequence or a two-stage transfer question',()=>{
+  for(const {key} of READINGS){
+    const track=lessonTrack(key);
+    if(derivations[key]){
+      assert.ok(track.filter(b=>b.shot).length>=5,key);
+      assert.ok(!track.some(b=>b.experiment),key);
+    } else {
+      const [ask,answer]=track.slice(-2);
+      assert.ok(ask.experiment,key);
+      assert.equal(ask.experiment,answer.experiment);
+      assert.equal(ask.reveal,false);
+      assert.equal(answer.reveal,true);
+      assert.match(ask.text,/\?/,key);
+      assert.ok(answer.text.length>=50,key);
+      for(const pair of ask.experiment.pairs){
+        assert.ok(pair[0].length);
+        assert.ok(pair.slice(1).every(Number.isFinite));
+      }
+    }
+  }
 });
