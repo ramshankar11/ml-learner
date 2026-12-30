@@ -1,3 +1,7 @@
+import { Recap } from './Recap';
+import { RECAP_STORAGE, dueReadings, parseSchedule, rate } from '../../data/recap';
+import { FilmPlayer } from './Film';
+import { films } from '../../data/films';
 import { IndependentCheck } from '../engine/IndependentCheck';
 import { FinalReview } from './FinalReview';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -36,6 +40,7 @@ function Overlay({title, close, children}: {title:string;close:()=>void;children
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(()=>{
     const el = ref.current!;
+    window.dispatchEvent(new Event('atlas-pause'));
     el.showModal();
     const old = document.body.style.overflow;
     document.body.style.overflow='hidden';
@@ -58,9 +63,18 @@ export function CourseView({progress,onCalculation,lesson,browse,glossary,setGlo
   const [outline,setOutline] = useState(false);
   const [filter,setFilter] = useState('');
   const [review,setReview] = useState<CourseStep>();
+  const [recap,setRecap]=useState<CourseStep[]>();
+  const [schedule,setSchedule]=useState(()=>{
+    try{return parseSchedule(localStorage.getItem(RECAP_STORAGE));}
+    catch{return parseSchedule(null);}
+  });
+  const [recapSaved,setRecapSaved]=useState(true);
+  const due=dueReadings(course.studied,schedule);
   const ratings = useRatings();
   const step = stepAt(course.current)!;
   const {previous, next} = adjacentReadings(step);
+  const earlier=stepAt(films[step.key]?.earlier);
+  const available=READINGS.filter(s=>s===step || course.studied.includes(s.key) || schedule[s.key]);
   const phase = PHASE_GROUPS[step.phase];
   const phaseReadings = phase.steps.filter(isReading);
   const within = phaseReadings.indexOf(step);
@@ -81,12 +95,20 @@ export function CourseView({progress,onCalculation,lesson,browse,glossary,setGlo
   },[course]);
 
   useEffect(()=>{
+    try {localStorage.setItem(RECAP_STORAGE,JSON.stringify(schedule));}
+    catch {setRecapSaved(false);}
+  },[schedule]);
+  useEffect(()=>{
+    if(glossary)window.dispatchEvent(new Event('atlas-pause'));
+  },[glossary]);
+  useEffect(()=>{
     function restore() {
       const linked = stepAt(new URLSearchParams(location.search).get('step'));
       if (linked) setCourse(c=>moveCourse(c,linked));
       setOutline(false);
       setPractice(false);
       setReview(undefined);
+      setRecap(undefined);
     }
     window.addEventListener('popstate',restore);
     return ()=>window.removeEventListener('popstate',restore);
@@ -109,6 +131,7 @@ export function CourseView({progress,onCalculation,lesson,browse,glossary,setGlo
     setOutline(false);
     setPractice(false);
     setReview(undefined);
+    setRecap(undefined);
   }
 
   function openLesson(id:number) {
@@ -137,7 +160,11 @@ export function CourseView({progress,onCalculation,lesson,browse,glossary,setGlo
           <BookOpen className="text-[#8ddac5] hidden min-[370px]:block" size={21}/>Intuition Atlas
         </div>
         <div className="flex gap-1">
-          <button type="button" onClick={contents} aria-label="Course outline" className={secondary}><List size={17}/> <span><span className="hidden min-[365px]:inline">Course </span>outline</span></button>
+          {available.length>0 && <button className={secondary} aria-label="Recap" onClick={()=>
+            setRecap(due.length?due.slice(0,5):available.slice(-5).reverse())}>
+            <span className="text-[#8ddac5]">Recap{due.length?' · '+due.length:''}</span>
+          </button>}
+          <button type="button" onClick={contents} aria-label="Course outline" className={secondary}><List size={17}/> <span className="hidden sm:inline">Course outline</span></button>
           <button type="button" aria-label="Open glossary" className={secondary} onClick={()=>setGlossary(true)}>
             <Search size={17}/><span className="hidden sm:inline">Glossary</span>
           </button>
@@ -158,7 +185,14 @@ export function CourseView({progress,onCalculation,lesson,browse,glossary,setGlo
           <button className={secondary+' border border-[#2c4255]'} onClick={()=>go(legacy)}>Already studying? Go to L{legacy.after} · {headingFor(legacy)} <ArrowRight size={16}/></button>}
       </div>
       {!isEnd ? <div key={step.key} className="space-y-6">
+        {films[step.key] && <FilmPlayer code={step.key}/>}
+        {earlier && <button className="text-left text-sm text-[#9fcfff] underline-offset-4 hover:underline"
+          onClick={()=>setRecap([earlier])}>Builds on · {headingFor(earlier)}</button>}
         {content(step)}
+        {isLesson && COURSE.filter(s=>s.kind==='lab' && s.after===step.after).map(lab=>
+          <button key={lab.key} className={secondary+' border border-[#304860] mr-2'} onClick={()=>setReview(lab)}>
+            Try {headingFor(lab)} <ChevronRight size={15}/>
+          </button>)}
         {isLesson && <IndependentCheck lessonId={step.after}
           solved={progress.passedCalculations.includes(step.after)} onSolve={()=>onCalculation(step.after)}/>}
       </div> :
@@ -183,6 +217,10 @@ export function CourseView({progress,onCalculation,lesson,browse,glossary,setGlo
             <button className={secondary} onClick={()=>go(stepAt('training-1')!)}>Revisit the training loop</button>
           </details>
         </section>}
+      {isReading(step)&&<div className="flex flex-wrap items-center gap-2">
+        <button className={secondary+' border border-[#304860]'} onClick={()=>setRecap([step])}>Recall this idea</button>
+        {within===phaseReadings.length-1 && <button className={secondary} onClick={()=>setRecap(phaseReadings.filter(s=>available.includes(s)))}>Recap this section</button>}
+      </div>}
       {next && <div className="flex flex-wrap items-center gap-3 justify-between pt-3 border-t border-[#243248]">
         <p className="text-sm text-[#afc1d8]">Next · {headingFor(next)}</p>
         {isLesson && <button className={secondary} onClick={()=>setPractice(true)}>More practice</button>}
@@ -195,6 +233,10 @@ export function CourseView({progress,onCalculation,lesson,browse,glossary,setGlo
           <button className={primary} onClick={contents}>Course outline</button>}
       </div>
     </footer>
+    {recap && <Overlay title="Recap" close={()=>setRecap(undefined)}>
+      {!recapSaved && <p>Recap progress lasts for this visit only.</p>}
+      <Recap steps={recap} rate={(key,ok)=>setSchedule(s=>rate(s,key,ok))} close={()=>setRecap(undefined)}/>
+    </Overlay>}
     {practice && isLesson && <Overlay title={'Practice · Lesson '+step.after} close={()=>setPractice(false)}>
       {lesson(step.after,openLesson)}
     </Overlay>}
@@ -228,6 +270,7 @@ export function CourseView({progress,onCalculation,lesson,browse,glossary,setGlo
     </Overlay>}
     {review && <Overlay key={review.key} title={review.kind==='lesson'?'Lesson '+review.after:'Review'} close={()=>setReview(undefined)}>
       {review.kind==='lesson' && <h2 className="font-display text-xl">{headingFor(review)}</h2>}
+      {isReading(review) && <FilmPlayer code={review.key}/>}
       {content(review)}
     </Overlay>}
     <GlossaryDrawer guided open={glossary} onClose={()=>setGlossary(false)} onOpenLesson={openLesson} onOpenFoundations={()=>{setGlossary(false); contents();}}/>

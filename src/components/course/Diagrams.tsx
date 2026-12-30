@@ -1,0 +1,117 @@
+// These sequences use the same numbers and operations as their spoken examples.
+// A path shows dependencies. A comparison keeps both alternatives aligned.
+const paths:Record<string, [string,string,string,string,string]>={
+  'intro-2':['Input 4','predict','Guess 9','check','Actual 11'],
+  'intro-6':['Fit','reserve','New cases','measure','Error'],
+  'intro-7':['Examples','learn','Rule','apply','Decision'],
+  'lesson-4':['1','× 2 × 2','4','× 2 × 2 × 2','32'],
+  'lesson-5':['3, 5, 8','start at 2','5, 8','add','13'],
+  'lesson-6':['1.004','round','1.00','subtract','Zero gap'],
+  'lesson-14':['[2, 4]','add','[1, 5]','result','[3, 9]'],
+  'lesson-15':['4 × 6 × 8','one row','6 × 8','average','8 features'],
+  'lesson-22':['x = 2','× 3','6','square','36'],
+  'lesson-25':['Weight','× input','Score','square','Loss'],
+  'lesson-30':['4 readings','sum','SD 12','÷ 4','SD 3'],
+  'lesson-31':['m → cm','× 100','Covariance','÷ scale','Same r'],
+  'lesson-34':['0.8','÷ 0.2','4 to 1','reverse','1 to 4'],
+  'lesson-35':['2 wins','1 loss','p²(1 − p)','peak','2/3'],
+  'lesson-36':['Fair win','repeat','5 in a row','chance','1 in 32'],
+  'lesson-37':['1','halve','1/2','halve twice','1/8'],
+  'lesson-38':['Fair coin','surprise','1 bit','less entropy','0 extra'],
+  'lesson-39':['1 bit','see copy','0 unknown','gain','1 bit'],
+  'lesson-41':['14','− mean','4','÷ spread','2'],
+  'lesson-43':['Score 0','exp','Odds 1','convert','50%'],
+  'lesson-51':['Input','weight','Line','cut at 0','Bend'],
+  'lesson-53':['4 × 3','3 features','3 × 5','5 neurons','4 × 5'],
+  'lesson-55':['Slope 1','halve','0.5','9 more','1/1024'],
+  'lesson-57':['3 inputs','2 outputs','6 slopes','scalar loss','3 × 3 entries'],
+  'lesson-58':['2 axes','stretch','× 5, × 0','survives','1 axis'],
+  'lesson-59':['Inputs × 2','sum','Variance × 2','rescale','Same spread'],
+  'lesson-60':['−3 to −1','ReLU','0 to 0','slope','0'],
+  'lesson-61':['Velocity 2','keep 90%','1.8','add zero','1.8'],
+  'lesson-62':['Weight 10','decay 1%','Shrink 0.1','subtract','9.9'],
+  'lesson-64':['1, 4, 7','median','4','fill gap','4, 100'],
+  'lesson-67':['−2 and 6','average','2','× 0.25','+0.5'],
+  'lesson-72':['1, 2, 3','overlap','2, 3, 4','overlap','3, 4, 5'],
+  'lesson-75':['State 5','keep 80%','4','write 0','State 4'],
+  'lesson-77':['Source','encoder','Memory','decoder','Output'],
+  'lesson-78':['Node A','layer 1','Node B','layer 2','Node C'],
+  'lesson-81':['Query','match keys','Scores','mix values','Output'],
+  'lesson-85':['Tokens','attention','Mix tokens','network','Mix features'],
+  'lesson-86':['Source','encode','Memory','decode','Next token'],
+  'lesson-89':['Input','compress','Code','rebuild','Copy'],
+  'lesson-90':['Input','encode','Distribution','sample','Code'],
+  'lesson-91':['Noise','generator','Sample','judge','Real?'],
+  'lesson-93':['Noisy input','model','Noise guess','update','Less noise'],
+  'lesson-94':['2','¼ time','3.5','¾ time','8'],
+  'lesson-96':['5 later','× 0.5','2.5','× 0.5','1.25 now'],
+  'lesson-97':['Value 10','× 0.8','8','+ reward 3','11'],
+  'lesson-98':['Estimate 4','gap to 10','6','use ¼','New 5.5'],
+  'lesson-99':['Return 6','− baseline 9','−3','reduce','Probability'],
+  'lesson-101':['Old records','A and B','Estimate C','check','No trials'],
+  'lesson-104':['1/4','− log','ln 4','exp','4'],
+  'lesson-106':['100','project','2','expand','100'],
+  'lesson-108':['Preferences','fit','Reward','optimise','Policy'],
+  'lesson-109':['Policy 3','÷ reference','1','log','0'],
+  'lesson-111':['Prefix','cache','Keys, values','new query','Read again'],
+  'lesson-113':['Text','tokenize','IDs','look up','Vectors'],
+  'lesson-114':['Query','similarity','Passage','verify','Evidence'],
+  'lesson-115':['Index','rank','Top 5','read','Answer'],
+  'lesson-116':['Propose','validate','Execute','inspect','Result'],
+  'lesson-119':['8 requests','batch','2 seconds','divide','4 per sec'],
+  'lesson-120':['Inputs','monitor','Shift','test labels','Error rate'],
+  'lesson-121':['Odds 1 : 4','× 2','Odds 1 : 2','convert','1/3'],
+  'lesson-124':['Token','router','8 scores','select','2 experts'],
+  'lesson-126':['8','× 0.5','4','halve twice','1'],
+  'lesson-127':['All 5s','average','5','subtract','All zeros'],
+  'lesson-128':['2 and 8','weight','10 + 0','÷ 10','Mean 1'],
+  'lesson-132':['2 misses','save','8','− 7 alarms','Save 1'],
+};
+
+type Pair=[string,string,string];
+const compare:Record<string,[Pair,Pair]>={
+  'intro-3':[['3','Double → 6','Add → 7'],['3','Add → 4','Double → 8']],
+  'lesson-1':[['1','Add → 4','Double → 8'],['1','Double → 2','Add → 5']],
+  'lesson-13':[['[1, 0]','[2, 0]','[0, 2]'],['[1, 0]','[0, 1]','[0, 1]']],
+  'lesson-17':[['[2, 3]','Drop y','[2, 0]'],['[2, 9]','Drop y','[2, 0]']],
+  'lesson-18':[['6 across','÷ 2','3 steps'],['4 up','÷ 2','2 steps']],
+  'lesson-21':[['a³','+100','a³ + 100'],['b³','+100','b³ + 100']],
+  'lesson-24':[['x²','Slope 2x','Valley'],['−x²','Slope −2x','Peak']],
+  'lesson-27':[['Centre','Move in x','Rise'],['Centre','Move in y','Fall']],
+  'lesson-40':[['2','+ 10','12'],['0','+ 10','10']],
+  'lesson-44':[['Sample A','Train','Guess 3'],['Sample B','Train','Guess 17']],
+  'lesson-45':[['[3, 0]','L1 = 3','Squares 9'],['[2, 2]','L1 = 4','Squares 8']],
+  'lesson-47':[['Both','Slope +1','Decrease'],['Second','Slope −4','Increase']],
+  'lesson-50':[['KNN','Labels','Vote flips'],['K-means','Coordinates','No change']],
+  'lesson-52':[['A','ID 1','1, 0, 0'],['B','ID 2','0, 1, 0']],
+  'lesson-56':[['Training','Error falls','Keep fitting?'],['Validation','Error rises','Stop earlier']],
+  'lesson-65':[['Rule 1','Input 2','Output 4'],['Rule 2','Input 2','Output 100']],
+  'lesson-69':[['20','K-means','Centre'],['20','DBSCAN','Noise']],
+  'lesson-73':[['1 then 3','Double 1','2 + 3 = 5'],['3 then 1','Double 3','6 + 1 = 7']],
+  'lesson-76':[['Input','Flat branch','Slope 0'],['Input','Direct path','Slope 1']],
+  'lesson-80':[['First A','Same row','+ Position 1'],['Last A','Same row','+ Position 3']],
+  'lesson-83':[['Score 2','Visible','Weight 1'],['Score 0','Blocked','Weight 0']],
+  'lesson-88':[['Picture','Classify','Label'],['Label','Generate','Picture']],
+  'lesson-95':[['A and B','Match','Closer'],['A and C','Mismatch','Apart']],
+  'lesson-100':[['Ratio','1.5','1.5 A'],['Clipped','1.2','1.2 A']],
+  'lesson-103':[['A','Predict','B'],['A, B','Predict','C']],
+  'lesson-107':[['6 and 4','Subtract','Gap 2'],['16 and 14','Subtract','Gap 2']],
+  'lesson-118':[['System A','90 of 90','0 of 10'],['System B','81 of 90','9 of 10']],
+  'lesson-122':[['Sample mean','More data','Less spread'],['New reading','More data','Same noise']],
+  'lesson-125':[['Block 1','2 and 2','2 shares'],['Block 2','8','1 share']],
+  'lesson-129':[['Random','Uses day 5','Leakage'],['Time order','Through 3','Predict 4']],
+};
+
+export function diagram(code:string,n:number){
+  const path=paths[code], comparison=compare[code];
+  if(!path&&!comparison)return null;
+  const rows=comparison??[[path[0],path[2],path[4]]];
+  return <div className="illustrate" role="img" aria-label={rows.map(r=>r.slice(0,n+1).join(" to ")).join(". ")}>
+    {rows.map((row,j)=><div className="journey" key={j}>
+      {row.map((label,i)=><div className="node" key={i} data-state={i>n?'future':i===n?'current':'seen'}>
+        {i>0&&<span className="edge">{path?.[i*2-1]}</span>}
+        <span>{i<=n?label:'?'}</span>
+      </div>)}
+    </div>)}
+  </div>;
+}
