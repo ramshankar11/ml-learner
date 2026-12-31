@@ -1038,13 +1038,13 @@ export const workings: Record<string, Working> = {
     conclusion: "At the first position the model sees A and predicts B. At the second it sees A and B and predicts the reply A. There is no future token in either input prefix. Keep these two rows for fine-tuning.",
   },
   'lesson-104': {
-    title: "Perplexity on those same two predictions",
+    title: "Return to the two predictions from Lesson 103",
     rows: [
       ["Probability of the continuation", "0.25(0.5)=0.125"],
       ["Typical probability per token", "\\sqrt{0.125}\\approx0.354"],
       ["Invert the typical probability", "1/\\sqrt{0.125}\\approx2.828"],
     ],
-    conclusion: "The square root shares a product across two positions. This is the geometric mean. Exponentiating the mean log loss gives its reciprocal. A change in tokenisation changes what a position means.",
+    conclusion: "Why did perplexity fall from four to about 2.83? One probability stayed at a half. The other doubled from an eighth to a quarter, so the area doubled. The side of the square grew by a factor of $\\sqrt{2}$. Its reciprocal shrinks by the same factor, so $4/\\sqrt{2}\\approx2.83$. This comparison assumes the same tokenisation.",
   },
   'lesson-105': {
     title: "Only the reply should contribute directly",
