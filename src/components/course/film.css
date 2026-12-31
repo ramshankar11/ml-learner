@@ -101,8 +101,6 @@
 .guided-film .film-top>span:last-child{white-space:nowrap;font-size:.8rem}
 .guided-chapters {max-width:100%;border-radius:.42rem;padding:.35rem .15rem;color:#c6e8fa;cursor:pointer;text-overflow:ellipsis;background:#13263b}
 .teaching-stage {display:grid;grid-template-rows:1fr auto;min-height:clamp(335px,69cqw,444px)}
-.teaching-stage[data-prose=true] {grid-template-rows:1fr}
-.teaching-stage[data-prose=true] .film-caption {background:none;font-size:clamp(1.08rem,4.6cqw,1.48rem);line-height:1.65;max-width:36em;margin:auto}
 .teaching-stage .film-board {min-height:0;align-content:center}
 .teaching-stage .film-art {max-height:clamp(155px,54cqw,265px)}
 .teaching-stage .film-caption {padding:.85rem 1.1rem;line-height:1.54;min-width:0}
@@ -120,12 +118,6 @@
 .teaching-diagram[data-ask=true] .atlas-steps strong {color:transparent;background:#21364b;border-radius:4px}
 .teaching-diagram[data-ask=true] .atlas-data tbody tr>:last-child>* {opacity:0}
 .teaching-diagram[data-ask=true] .atlas-mask tbody tr>:last-child {color:inherit;background:inherit}
-.guided-work .worked-row {display:grid;gap:.12rem;padding:.4rem;align-items:center;min-width:0;color:#b9d1e2}
-.guided-work .worked-row >span {font-size:.9em}
-.guided-work .worked-row:not([data-active=true]) .film-expression,.last-equation .film-expression {color:#a7bed9;font-size:1rem}
-.guided-work .worked-row[data-active=true]{background:#143643;border-radius:10px;color:#edf6ff}
-.guided-work .film-expression {font-size:clamp(1rem,4.8cqw,1.23rem);min-height:1.3em}
-.equation-run .film-expression + .film-expression {border-top:1px solid #2b4058}
 .lesson-seek {position:relative;margin:0 1.1rem;height:2rem;display:flex;align-items:center}
 .lesson-seek input{width:100%;cursor:pointer;accent-color:var(--accent);height:1.75rem;min-width:0}
 .lesson-seek i{position:absolute;top:2px;height:5px;width:2px;background:#7dabbf;pointer-events:none}
@@ -138,7 +130,6 @@
 .guided-film:fullscreen .teaching-stage .film-caption {padding:1rem max(1.1rem,6vw)}
 @media(max-height:570px) and (orientation:landscape) {
   .guided-film:fullscreen .teaching-stage{grid-template-columns:minmax(0,55fr) minmax(0,45fr);grid-template-rows:1fr}
-  .guided-film:fullscreen .teaching-stage[data-prose=true]{grid-template-columns:1fr}
   .guided-film:fullscreen .teaching-stage .film-board,.guided-film:fullscreen .teaching-stage .film-caption{grid-area:auto;padding:.45rem;font-size:.92rem}
   .guided-film:fullscreen .teaching-stage .film-expression{font-size:1.05rem}
   .guided-film:fullscreen .teaching-stage .film-art{max-height:39dvh}
@@ -167,4 +158,37 @@
     transition-timing-function:cubic-bezier(.22,.61,.24,1);
     transition-duration:.85s;
   }
+}
+.guided-drawing {position:relative; display:grid; justify-items:center; gap:.1em}
+.guided-drawing .film-art {max-height:clamp(153px,54cqw,282px)}
+.retrace {color:#afd0eb; font-size:.78rem; line-height:1; display:block; min-height:30px; padding:.38rem .8rem; border-radius:9px; background:#172a40; cursor:pointer}
+.retrace:hover {background:#253e56;color:white}
+.guided-film .film-board {align-content:center; padding:.45rem .75rem; gap:.25rem}
+.guided-film .film-caption {min-height:5em; padding:.78rem 1rem; border-top:1px solid #21374d}
+@media(max-height:570px) and (orientation:landscape) {
+  .guided-film:fullscreen .guided-drawing .film-art{max-height:34dvh}
+}
+
+.film-options {display:flex; align-items:center; justify-content:space-between; gap:.25rem; padding:0 .85rem .5rem; margin-top:-.3rem; font-size:.82rem; color:#bfd3e7}
+.film-options label {display:flex; gap:.45rem; align-items:center; min-height:36px; cursor:pointer}
+.film-options input {width:1rem; height:1rem; accent-color:var(--accent)}
+.prediction {padding:.45rem 1rem .65rem; background:#142739; text-align:center; color:#c7dfef; font-size:.9rem}
+.prediction>div {display:flex; gap:.38rem; justify-content:center; margin-top:.4rem}
+.prediction button {flex:1; max-width:8rem; min-height:40px; border-radius:9px; color:#f9ce8a; border:1px solid #ae8b5766; cursor:pointer}
+.prediction button:first-letter {text-transform:uppercase}
+.prediction button:hover,.prediction button:focus-visible {background:#ffcb8221}
+.guided-film:fullscreen .film-options,.guided-film:fullscreen .prediction {flex-shrink:0}
+@container (max-width:310px) {
+  .film-options {font-size:.78rem}
+  .film-options .retrace {padding-inline:.58rem}
+  .prediction {font-size:.84rem; padding-inline:.6rem}
+}
+
+.guided-film {scroll-margin-block:4.5rem 1rem}
+.teaching-diagram .atlas-board > * + * {margin-top:.4rem}
+@container (max-width:340px) {
+  .teaching-diagram .atlas-board svg {max-height:142px}
+  .teaching-diagram .atlas-board > output {padding:.35em .4em}
+  .teaching-diagram .atlas-slider input {height:29px}
+  .guided-film .film-caption {line-height:1.44}
 }

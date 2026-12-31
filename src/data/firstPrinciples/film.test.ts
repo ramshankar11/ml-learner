@@ -83,7 +83,8 @@ import {lessonTrack,chapters,recapTrack} from '../lessonTrack';
 import {derivations} from '../derivations';
 import {readingText} from '../courseConnections';
 import {workings} from '../workings';
-import {GuidedBoard} from '../../components/course/GuidedBoard';
+import {GuidedBoard,companionScene} from '../../components/course/GuidedBoard';
+import {plans,planId} from '../../components/course/visuals/Companion';
 
 test('The player reaches the entire lesson and every line of its worked example',()=>{
   for(const step of READINGS){
@@ -107,7 +108,7 @@ test('The player reaches the entire lesson and every line of its worked example'
     if(covered===0)assert.ok(track.some(b=>b.picture==='explain'));
   }
 });
-test('Every narrated step has a valid diagram or text and well-formed notation',()=>{
+test('Every narrated step contains a drawing or a live visual demonstration and well-formed notation',()=>{
   for(const {key:code} of READINGS){
     const track=lessonTrack(code);
     for(const [index,b] of track.entries()){
@@ -115,10 +116,56 @@ test('Every narrated step has a valid diagram or text and well-formed notation',
       if(b.equation)katex.renderToString(b.equation,{throwOnError:true,strict:'error'});
       const html=renderToStaticMarkup(createElement(GuidedBoard,{code,track,index,pause:()=>{}}));
       assert.doesNotMatch(html,/katex-error|NaN|>undefined<|Infinity/,code+' '+index);
+      const board=html.split('class="film-expression"')[0].split('class="film-caption"')[0];
+      // Ignore KaTeX SVGs, icons and captions. A demonstration needs an
+      // adjustable control as well as a visible representation of its state.
+      if(/<svg\b/.test(board)){
+        assert.match(board,/<(?:path|circle|line|rect|polyline|ellipse|polygon)\b/,code+' '+index);
+      }else{
+        assert.match(board,/class="atlas-(ratio|bars|mask)"/,code+' '+index);
+        assert.match(board,/type="range"/,code+' '+index);
+      }
       if(b.shot||b.visual)assert.match(html,/role="img"/);
     }
   }
 });
+test('Each reading has reachable scenes and the worked example changes shape',()=>{
+  assert.equal(Object.keys(plans).length,READINGS.length);
+  for(const {key} of READINGS){
+    const plan=plans[planId(key)];
+    const frames=lessonTrack(key);
+    const seen=new Set<string>();
+    const states=new Set<string>();
+    if(plan.work.cues)assert.equal(plan.work.cues.length,workings[key].rows.length,key);
+    for(const [i,beat] of frames.entries()){
+      const s=companionScene(key,frames,i);
+      if(!s)continue;
+      seen.add(s.section);
+      if(Array.isArray(s.seq)){
+        assert.ok(frames[s.n]?.visual||frames[s.n]?.shot,key);
+      }else{
+        assert.ok(Number.isInteger(s.n)&&s.n>=0&&s.n<s.seq.count,key);
+        if(beat.work!==undefined){
+          const markup=renderToStaticMarkup(s.seq.render(s.n));
+          states.add(markup.replace(/<text.*?<\/text>/g,''));
+        }
+      }
+    }
+    for(const start in plan.sections)assert.ok(seen.has('p'+start),key+' paragraph '+start);
+    if(plan.figure)assert.ok(seen.has('figure'),key);
+    assert.ok(states.size>=2,key+' only changes text');
+  }
+});
+
+test('Unequal bin widths preserve the 4 to 1 ratio of areas',()=>{
+  const diagram=plans[28].sections[7];
+  assert.ok(!Array.isArray(diagram));
+  const html=renderToStaticMarkup(diagram.render(diagram.count-1));
+  const [[w1,h1],[w2,h2]]=Array.from(html.matchAll(/<rect[^>]*width="([\d.]+)" height="([\d.]+)"/g),m=>[Number(m[1]),Number(m[2])]);
+  assert.equal(w2,3*w1);
+  assert.ok(Math.abs(w1*h1/(w2*h2)-4)<1e-8);
+});
+
 test('The reasoning from measured perturbations to an actual update agrees numerically',()=>{
   const loss=(a:number,b:number)=>(2*a*b-3)**2;
   const check=(key:string,value:number)=>{

@@ -151,7 +151,13 @@ function Experiment({name}:{name:Demo}){
     case 'line':{
       const w=choice??2;
       return <><Plot bounds={[0,4,-2,16]} series={[[`Output = ${w} × input + ${bias}`,x=>x*w+bias,mint]]}>
-        {a=>[0,1,2,3,4].map(n=><g key={n}>{dot(a,n,w*n+bias)}</g>)}</Plot>
+        {a=><>
+          <path d={'M'+a.x(1)+' '+a.y(w+bias)+'H'+a.x(3)+'V'+a.y(3*w+bias)}
+            fill="none" stroke={sky} strokeDasharray="4 3" strokeWidth="2"/>
+          <text x={a.x(2)} y={a.y(w+bias)+16} style={{fill:sky}} textAnchor="middle">2 across</text>
+          <text x={a.x(3)+6} y={a.y(2*w+bias)-6} style={{fill:gold}}>{2*w} up</text>
+          {[0,1,2,3,4].map(n=><g key={n}>{dot(a,n,w*n+bias)}</g>)}
+        </>}</Plot>
         {control('Multiplier',w,0,3)}
         <Slider title="Amount added" value={bias} min={0} max={3} set={setBias}/>
         <output>Input 3 gives {w} × 3 + {bias} = {w*3+bias}.</output></>;
@@ -238,7 +244,25 @@ function Experiment({name}:{name:Demo}){
       const t=choice??3;
       const history=[4,7,10,9,6], window=history.slice(t-3,t);
       return <>{control('Last observed position',t,3,4)}
-        <Table rows={[[ 'Available values','Mean forecast','Next actual'],[window.join(', '),round(window.reduce((a,b)=>a+b)/3),history[t]]]}/>
+        <svg className="atlas-plot" role="img" aria-label={'Forecast from '+window.join(', ')+' compared with the next observation'} viewBox="0 0 340 145">
+          <rect x={3+40*(t-3)} y="10" width="120" height="119" fill={sky} opacity=".09"/>
+          <path d="M9 129H210" stroke={sky}/>
+          <polyline points={history.slice(0,t).map((v,i)=>(23+40*i)+','+(129-v*10)).join(' ')} stroke={sky} fill="none" strokeWidth="2"/>
+          {history.slice(0,t).map((v,i)=><g key={i} opacity={i<t-3?.35:1}>
+            <circle cx={23+40*i} cy={129-v*10} r="4" fill={sky}/>
+            <text x={23+40*i} y={118-v*10} textAnchor="middle">{v}</text>
+          </g>)}
+          {[history[t-1],history[t],window.reduce((a,b)=>a+b)/3].map((v,i)=>{
+            const x=23+40*t,y=129-v*10,c=[gold,mint,lilac][i];
+            return <g key={i}>
+              {i!==1&&<path d={'M'+(x-40)+' '+y+'H'+x} strokeDasharray="4 3" stroke={c} strokeWidth="2"/>}
+              <circle cx={x} cy={y} r="4" fill={c}/>
+              <path d={'M'+(x+5)+' '+y+' L217 '+(30+i*38)} stroke={c}/>
+              <text x="223" y={35+i*38} style={{fill:c}}>{['Last','Actual','Mean'][i]} {round(v)}</text>
+            </g>;
+          })}
+        </svg>
+        <output>Mean of {window.join(', ')} = {round(window.reduce((a,b)=>a+b)/3)}</output>
         <output>Last-value forecast = {history[t-1]} · Actual = {history[t]}</output></>;
     }
     case 'cost':{

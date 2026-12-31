@@ -67,9 +67,26 @@ function Fit({n,kind}:{n:number;kind:string}){
     {regression&&n>=8&&<>
       {n>=10&&<>{segment(5,y(16/3),225,y(16/3),gold,1,true)}{segment(x(2),y(16/3)-42,x(2),167,gold,1,true)}
       <circle cx={x(2)} cy={y(16/3)} r="7" stroke={gold} strokeWidth="2" fill="none"/></>}
-      {label(276,31,n<12?'Errors':'Centred',blue)}
-      {(n<12?['+ ⅓','− ⅔','+ ⅓']:['−1   −7/3','0     2/3','1     5/3']).map((s,i)=>
-        <g key={i}>{label(276,62+31*i,s,n<12?rose:mint)}</g>)}
+      {n<14?<>{label(276,31,n<12?'Errors':'Centred',blue)}
+        {(n<12?['+ ⅓','− ⅔','+ ⅓']:['−1   −7/3','0     2/3','1     5/3']).map((s,i)=>
+          <g key={i}>{label(276,62+31*i,s,n<12?rose:mint)}</g>)}
+        {n===13&&[1,3].map(i=><g key={i}>
+          {segment(x(2),y(16/3),x(i),y(16/3),blue,3)}
+          {segment(x(i),y(16/3),x(i),y(targets[i-1]),mint,3)}
+        </g>)}
+      </>:n<16?<>{label(285,31,'Products',blue)}
+        {['u²','uv'].map((s,j)=><g key={s}>
+          {label(278,60+54*j,s,white)}
+          {rect(240,68+54*j,j?42:18,19,blue,2)}
+          {rect(j?282:258,68+54*j,j?30:18,19,gold,2)}
+        </g>)}
+        {n===15&&label(279,169,'4 ÷ 2 = 2',mint)}
+      </>:<>
+        {segment(x(0),y(16/3),x(0),y(4/3),blue,4)}
+        {dot(x(0),y(4/3),mint,5)}
+        {label(62,157,'b = 4/3',mint)}
+        {label(283,85,'At x = 0',blue)}{label(283,111,'Drop 4',white)}
+      </>}
     </>}
   </>);
 }
@@ -323,6 +340,13 @@ function Extras({kind,n}:{kind:string;n:number}){
     {segment(89,41,161,83,mint,3)}{segment(89,133,161,91,gold,2)}
     {label(125,43,'× 2',mint)}{label(125,143,'× 1',gold)}
     {label(191,93,vals[2],white,21)}{segment(208,88,250,88,blue,2)}
+    {(n===1||n===2)&&arrow(249,103,205,103,rose,2)}
+    {n===2&&<>{arrow(157,75,99,40,rose,3)}{arrow(157,102,99,134,rose,2)}</>}
+    {n>=3&&<>
+      {segment(208,136,318,136,grid,2)}{dot(263,136,gold,5)}
+      {dot(263+(vals[2]-5)*16,136,mint,n===3?3:6)}
+      {n===4&&segment(269,136,304,136,rose,2,true)}
+    </>}
     {label(286,93,'Loss '+vals[3],blue)}{label(171,181,n===2?'Weight slope −12    Bias slope −6':n===1?'Prediction slope −6':'Target 5')}
   </>);
 }
