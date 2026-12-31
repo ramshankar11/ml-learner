@@ -471,9 +471,9 @@ function Experts({n}:{n:number}){
       return <g key={i} opacity={active?1:.29}>
         {segment(75,98,140,y,c,n===0?1:n>1&&i<2?12*s/.8:12*s)}
         {box(166,y,57,29,n>=3&&i<2?i?8:2:'E'+(i+1),c,active)}
-        {n>0&&active&&label(99,y-8,n>1?i?.25:.75:s,c,13)}
+        {n>0&&active&&label(69,y-6,n>1?i?.25:.75:s,c,13)}
         {n>=3&&i<2&&<>{arrow(195,y,249,96+i*9,c,n===3?2:i?6:4)}
-          {n>=4&&label(231,y-5,i?2:1.5,c,15)}</>}
+          {n>=4&&label(263,y-6,i?2:1.5,c,15)}</>}
       </g>;
     })}
     {n===5&&<>
