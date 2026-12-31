@@ -492,9 +492,9 @@ function Adam({n}:Frame){
     const tiny=n===3;
     return <>
       {label(170,20,tiny?'Mean of squares':'Mean of gradients')}
-      {n===0?rect(20,49,300,42,grid,3):range(10).map(i=><g key={i}>
-        {rect(20+30*i,49,28,42,!tiny&&i===9?mint:grid,2)}
-        {label(34+30*i,76,!tiny&&i===9?'5':'0',!tiny&&i===9?'#102237':dim)}
+      {range(10).map(i=><g key={i}>
+        {rect(20+30*i,49,28,42,n>0&&!tiny&&i===9?mint:grid,2)}
+        {label(34+30*i,76,n===0?'?':!tiny&&i===9?'5':'0',!tiny&&i===9&&n>0?'#102237':dim)}
       </g>)}
       {tiny&&<>{rect(317.7,49,.3,42,mint,0)}{dot(318,89,mint,3)}</>}
       {n<=1?<>

@@ -1,7 +1,7 @@
 import { useMemo, useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { chapters, lessonTrack, recapTrack, visualLessons } from '../../data/lessonTrack';
-import { GuidedBoard } from './GuidedBoard';
+import { GuidedBoard, companionScene } from './GuidedBoard';
 import { spoken } from './Speech';
 function speechAvailable(){
   return typeof window!=='undefined' && !!window.speechSynthesis && !!window.SpeechSynthesisUtterance;
@@ -60,6 +60,11 @@ function useNarration(index:number,line:string, running:boolean, sound:boolean, 
   return {failed,retry:()=>setFailed(false)};
 }
 
+const directions=['lower','the same','higher'];
+function comparison(first:number,second:number){
+  return directions[1+Math.sign(second-first)];
+}
+
 export function FilmPlayer({code,recall=false,practice=false}:{code:string;recall?:boolean;practice?:boolean}) {
   const frames=useMemo(()=>recall?recapTrack(code,practice):lessonTrack(code),[code,recall,practice]);
   const parts=useMemo(()=>chapters(frames),[frames]);
@@ -72,7 +77,22 @@ export function FilmPlayer({code,recall=false,practice=false}:{code:string;recal
     try { return speechAvailable() && localStorage.getItem('atlas-muted')!=='true'; }
     catch { return speechAvailable(); }
   });
+  const [think,setThink]=useState(()=>{
+    try{return localStorage.getItem('atlas-think')==='true';}catch{return false;}
+  });
+  const [waiting,setWaiting]=useState(false);
+  const [guess,setGuess]=useState<string>();
+  const [trace,setTrace]=useState<number>();
+  const scene=useMemo(()=>companionScene(code,frames,index),[code,frames,index]);
+  const end=scene&&!Array.isArray(scene.seq)?scene.n:0;
+  useEffect(()=>{
+    if(trace===undefined)return;
+    const timer=window.setTimeout(()=>setTrace(trace+1<end?trace+1:undefined),980);
+    return ()=>window.clearTimeout(timer);
+  },[trace,end]);
   const beat=frames[index];
+  const pairs=beat.experiment?.pairs;
+  const result=pairs&&pairs.every(p=>p[2]===undefined)?comparison(pairs[0][1],pairs[1][1]):undefined;
   const line=useMemo(()=>spoken(beat),[beat]);
   const part=parts.filter(p=>p.start<=index).at(-1)!;
   useEffect(()=>{
@@ -94,7 +114,10 @@ export function FilmPlayer({code,recall=false,practice=false}:{code:string;recal
   const last=index===frames.length-1;
   const {failed,retry}=useNarration(index,line,running,sound,speed,()=>{
     if(last){setRunning(false);setEnded(true);}
-    else setIndex(index+1);
+    else if(!recall&&think&&(beat.text.trim().endsWith('?')||beat.picture==='ask'||beat.reveal===false)){
+      setWaiting(true);
+      setRunning(false);
+    }else setIndex(index+1);
   });
   const region=useRef<HTMLElement>(null);
   const [full,setFull]=useState(false);
@@ -127,17 +150,22 @@ export function FilmPlayer({code,recall=false,practice=false}:{code:string;recal
   },[]);
   function seek(i:number){
     if(!recall&&i===0){try{localStorage.setItem(bookmark,'0');}catch{/* private mode */}}
+    setTrace(undefined);
+    setGuess(undefined);
+    setWaiting(false);
     setIndex(i);
     setRunning(false);
     setEnded(false);
   }
   function play(){
+    setTrace(undefined);
     if(ended)seek(0);
+    else if(waiting)seek(index+1);
     setRunning(!running);
   }
 
   const muted=!sound||failed;
-  const playLabel=running?'Pause':ended?'Replay':index?'Play from here':recall?'Play answer':'Play';
+  const playLabel=running?'Pause':ended?'Replay':waiting?'Continue to next step':index?'Play from here':recall?'Play answer':'Play';
   return <section className="film guided-film" ref={region} aria-label="Visual explanation">
     <div className="film-top">
       <span>{recall||parts.length<2 ? part.title :
@@ -151,7 +179,17 @@ export function FilmPlayer({code,recall=false,practice=false}:{code:string;recal
         </button>}
       </span>
     </div>
-    <GuidedBoard code={code} track={frames} index={index} pause={()=>setRunning(false)}/>
+    <GuidedBoard code={code} track={frames} index={index} scene={scene} trace={trace} pause={()=>setRunning(false)}/>
+    {result&&!beat.reveal&&<div className="prediction" role="group" aria-label="Predict the second value">
+      <span>How will the second value compare?</span>
+      <div>{directions.map(value=><button key={value} onClick={()=>{
+        seek(index+1);
+        setGuess(value);
+      }}>{value}</button>)}</div>
+    </div>}
+    {result&&beat.reveal&&guess&&<div className="prediction" role="status">
+      {guess===result?'You called it. The second value is '+result+'.':'You predicted “'+guess+'”. The second value is '+result+'.'}
+    </div>}
     {recall && frames.length<=9 ? <div className="film-track">{frames.map((_,i)=>
       <button key={i} aria-current={index===i?'step':undefined} aria-label={'Step '+(i+1)} data-past={index>i} onClick={()=>seek(i)}><span/></button>)}</div> :
     <div className="lesson-seek">
@@ -160,7 +198,7 @@ export function FilmPlayer({code,recall=false,practice=false}:{code:string;recal
       {parts.slice(1).map(p=><i key={p.start} style={{left:(p.start/(frames.length-1)*100)+'%'}}/>)}
     </div>}
     <div className="film-controls">
-      <button className="toggle-play" onClick={play} aria-label={playLabel}>{running?<Pause/>:ended?<RotateCcw/>:<Play/>}{running?'Pause':ended?'Replay':recall||index?'Play':'Play lesson'}</button>
+      <button className="toggle-play" onClick={play} aria-label={playLabel}>{running?<Pause/>:ended?<RotateCcw/>:<Play/>}{running?'Pause':ended?'Replay':waiting?'Next':recall||index?'Play':'Play lesson'}</button>
       <button disabled={!index} aria-label="Previous step" onClick={()=>seek(index-1)}><ChevronLeft/></button>
       <button disabled={last} aria-label="Next step" onClick={()=>seek(index+1)}><ChevronRight/></button>
       <select value={speed} onChange={e=>setSpeed(Number(e.target.value))} aria-label="Playback speed">
@@ -171,6 +209,17 @@ export function FilmPlayer({code,recall=false,practice=false}:{code:string;recal
         try{localStorage.setItem('atlas-muted',String(!muted));}catch{/* preferences are optional */}
       }}>{muted?<VolumeX/>:<Volume2/>}</button>}
     </div>
+    {!recall&&<div className="film-options">
+      <label><input type="checkbox" checked={think} onChange={e=>{
+        setThink(e.target.checked);
+        try{localStorage.setItem('atlas-think',String(e.target.checked));}catch{/* private mode */}
+      }}/>Pause at questions</label>
+      {end>0&&<button className="retrace" aria-label={trace===undefined?'Trace this diagram again':'Return to current diagram'}
+        title="Replay the changes in the diagram" onClick={()=>{
+          setRunning(false);
+          setTrace(trace===undefined?0:undefined);
+        }}>{trace===undefined?'↺ Trace':'End trace'}</button>}
+    </div>}
     {(!speechAvailable()||failed)&&<div className="film-status">No voice available. Playback uses timed captions.</div>}
   </section>;
 }
