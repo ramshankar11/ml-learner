@@ -250,7 +250,7 @@ function Experiment({name}:{name:Demo}){
   }
 }
 
-function Diagram({picture:p}:{picture:Picture}){
+export function Diagram({picture:p}:{picture:Picture}){
   switch(p.kind){
     case 'plane':return <Vectors {...p}/>;
     case 'curve':return <Curve {...p}/>;
