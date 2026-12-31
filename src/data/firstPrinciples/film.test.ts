@@ -25,7 +25,12 @@ test('Every reading opens with its own question and a playable explanation',()=>
     assert.match(lesson,/aria-label="Play"/);
     assert.match(lesson,/aria-label="Next step"/);
     assert.doesNotMatch(html,/katex-error|NaN|undefined/);
-    assert.equal((html.match(/aria-label="Step \d+"/g)??[]).length,film.frames.length);
+    const review=recapTrack(key);
+    assert.ok(review.every(b=>b.shot||b.visual),key);
+    if(review.length<=9)assert.equal((html.match(/aria-label="Step \d+"/g)??[]).length,review.length);
+    else assert.match(html,/aria-label="Lesson position"/);
+    const practice=renderToStaticMarkup(createElement(FilmPlayer,{code:key,recall:true,practice:true}));
+    assert.equal((practice.match(/aria-label="Step \d+"/g)??[]).length,film.frames.length);
   }
 });
 
@@ -74,7 +79,7 @@ test('Recall spacing follows local calendar days and cannot be accelerated by re
   assert.equal(rate(state,'intro-1',false,day)['intro-1'].level,0);
 });
 
-import {lessonTrack,chapters} from '../lessonTrack';
+import {lessonTrack,chapters,recapTrack} from '../lessonTrack';
 import {derivations} from '../derivations';
 import {readingText} from '../courseConnections';
 import {workings} from '../workings';
@@ -110,7 +115,7 @@ test('Every narrated step has a valid diagram or text and well-formed notation',
       if(b.equation)katex.renderToString(b.equation,{throwOnError:true,strict:'error'});
       const html=renderToStaticMarkup(createElement(GuidedBoard,{code,track,index,pause:()=>{}}));
       assert.doesNotMatch(html,/katex-error|NaN|>undefined<|Infinity/,code+' '+index);
-      if(b.shot)assert.match(html,/role="img"/);
+      if(b.shot||b.visual)assert.match(html,/role="img"/);
     }
   }
 });
@@ -128,7 +133,30 @@ test('The reasoning from measured perturbations to an actual update agrees numer
   assert.ok(lessonTrack('lesson-82').find(b=>b.shot==='att7')?.equation?.includes((2*a+10*(1-a)).toFixed(2)));
 });
 
-test('Every reading has either a directed sequence or a two-stage transfer question',()=>{
+test('Every reading starts with a visual argument that survives removing the labels',()=>{
+  for(const {key:code} of READINGS){
+    const track=recapTrack(code);
+    assert.ok(track.length>=5,code);
+    assert.deepEqual(lessonTrack(code).slice(0,track.length),track,code);
+    assert.ok(track.slice(0,-1).some(b=>b.text.endsWith('?')),code);
+    const diagrams=new Set<string>(),geometry=new Set<string>(),lines=new Set<string>();
+    for(const [index,beat] of track.entries()){
+      assert.ok(beat.equation?.trim(),code);
+      assert.doesNotMatch(beat.text,/[\\$<>{}]/,code);
+      lines.add(beat.text);
+      const html=renderToStaticMarkup(createElement(GuidedBoard,{code,track,index,pause:()=>{}}));
+      const svg=html.match(/<svg[^>]*>(.*?)<\/svg>/s)?.[1];
+      assert.ok(svg,code);
+      diagrams.add(svg);
+      geometry.add(svg.replace(/<text.*?<\/text>/gs,''));
+    }
+    assert.equal(lines.size,track.length,code);
+    assert.ok(diagrams.size>=5,code);
+    assert.ok(geometry.size>=3,code);
+  }
+});
+
+test('Follow-up experiments keep the prediction separate from the reveal',()=>{
   for(const {key} of READINGS){
     const track=lessonTrack(key);
     if(derivations[key]){
@@ -147,5 +175,35 @@ test('Every reading has either a directed sequence or a two-stage transfer quest
         assert.ok(pair.slice(1).every(Number.isFinite));
       }
     }
+  }
+});
+
+test('The diagrams preserve the quantities used to explain each transformation',()=>{
+  function illustration(id:number,index:number){
+    const code='lesson-'+id,track=recapTrack(code);
+    return renderToStaticMarkup(createElement(GuidedBoard,{code,track,index,pause:()=>{}}))
+      .match(/<svg.*?<\/svg>/s)![0];
+  }
+  // The transformed square must retain the area of the two-step event.
+  const area=(index:number,color:string)=>{
+    const svg=illustration(104,index);
+    const rect=svg.match(new RegExp('<rect[^>]*width="([^"]+)" height="([^"]+)"[^>]*fill="'+color+'"'));
+    assert.ok(rect);
+    return Number(rect[1])*Number(rect[2]);
+  };
+  const event=area(1,'#76e9ca'),square=area(2,'#ffca7f');
+  assert.ok(Math.abs(event-square)<1e-6);
+  assert.ok(Math.abs(square/136**2-0.25*0.5)<1e-9);
+  // A shift multiplies both masses by two, unlike changing temperature.
+  for(const [index,count,share] of [[2,4,75],[4,10,90],[5,8,75]]){
+    const board=illustration(40,index);
+    const tiles=board.match(/<rect [^>]*width="21" height="14"[^>]*>/g)??[];
+    assert.equal(tiles.length,count);
+    assert.equal(100*tiles.filter(t=>t.includes('#76e9ca')).length/count,share);
+    assert.ok(board.includes(share+'%'));
+  }
+  for(const [i,gamma] of [0.5,0.25,1/3].entries()){
+    const value=2+6*gamma;
+    assert.ok(illustration(96,i+2).includes('B counts for '+value));
   }
 });

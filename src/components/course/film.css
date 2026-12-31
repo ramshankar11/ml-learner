@@ -160,3 +160,11 @@
   .measured-bar{animation:extend-measure .92s cubic-bezier(.25,.55,.2,1) both}
   @keyframes extend-measure{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 }
+/* Geometry is interpolated in place as the same example advances. */
+@media(prefers-reduced-motion:no-preference) {
+  .lesson-visual :is(rect,circle,line,text,polygon,path,g) {
+    transition-property:x,y,cx,cy,width,height,r,opacity,fill,stroke,stroke-width,d;
+    transition-timing-function:cubic-bezier(.22,.61,.24,1);
+    transition-duration:.85s;
+  }
+}

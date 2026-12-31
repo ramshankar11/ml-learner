@@ -1,6 +1,6 @@
 import { useMemo, useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
-import { chapters, lessonTrack, recapTrack } from '../../data/lessonTrack';
+import { chapters, lessonTrack, recapTrack, visualLessons } from '../../data/lessonTrack';
 import { GuidedBoard } from './GuidedBoard';
 import { spoken } from './Speech';
 function speechAvailable(){
@@ -60,10 +60,10 @@ function useNarration(index:number,line:string, running:boolean, sound:boolean, 
   return {failed,retry:()=>setFailed(false)};
 }
 
-export function FilmPlayer({code,recall=false}:{code:string;recall?:boolean}) {
-  const frames=useMemo(()=>recall?recapTrack(code):lessonTrack(code),[code,recall]);
+export function FilmPlayer({code,recall=false,practice=false}:{code:string;recall?:boolean;practice?:boolean}) {
+  const frames=useMemo(()=>recall?recapTrack(code,practice):lessonTrack(code),[code,recall,practice]);
   const parts=useMemo(()=>chapters(frames),[frames]);
-  const bookmark='atlas-lesson-playback-'+code;
+  const bookmark='atlas-lesson-playback-v2-'+code;
   const [index,setIndex]=useState(0);
   const [running,setRunning]=useState(false);
   const [ended,setEnded]=useState(false);
@@ -78,10 +78,14 @@ export function FilmPlayer({code,recall=false}:{code:string;recall?:boolean}) {
   useEffect(()=>{
     if(recall)return;
     try{
-      const value=Number(localStorage.getItem(bookmark));
+      // Keep old bookmarks at the same worked step when the new opening is added.
+      const id=Number(code.split('-')[1]);
+      const saved=localStorage.getItem(bookmark);
+      const old=saved===null?Number(localStorage.getItem('atlas-lesson-playback-'+code)):0;
+      const value=old>0?old+(code.startsWith('lesson-')?visualLessons[id]?.frames.length??0:0):Number(saved);
       if(Number.isInteger(value)&&value>0&&value<frames.length)setIndex(value);
     }catch{/* private mode */}
-  },[bookmark,recall,frames.length]);
+  },[bookmark,code,recall,frames.length]);
   useEffect(()=>{
     if(!recall && index>0){
       try{localStorage.setItem(bookmark,ended?'0':String(index));}catch{/* private mode */}
@@ -122,7 +126,7 @@ export function FilmPlayer({code,recall=false}:{code:string;recall?:boolean}) {
     };
   },[]);
   function seek(i:number){
-    if(!recall&&i===0){try{localStorage.removeItem(bookmark);}catch{/* private mode */}}
+    if(!recall&&i===0){try{localStorage.setItem(bookmark,'0');}catch{/* private mode */}}
     setIndex(i);
     setRunning(false);
     setEnded(false);
@@ -148,7 +152,7 @@ export function FilmPlayer({code,recall=false}:{code:string;recall?:boolean}) {
       </span>
     </div>
     <GuidedBoard code={code} track={frames} index={index} pause={()=>setRunning(false)}/>
-    {recall ? <div className="film-track">{frames.map((_,i)=>
+    {recall && frames.length<=9 ? <div className="film-track">{frames.map((_,i)=>
       <button key={i} aria-current={index===i?'step':undefined} aria-label={'Step '+(i+1)} data-past={index>i} onClick={()=>seek(i)}><span/></button>)}</div> :
     <div className="lesson-seek">
       <input type="range" min={0} max={frames.length-1} value={index} aria-label="Lesson position"

@@ -3,6 +3,7 @@ import { figureFor } from '../../data/courseConnections';
 import { stepAt } from '../../data/course';
 import { workings } from '../../data/workings';
 import type { Beat } from '../../data/lessonTrack';
+import { LessonVisual } from './LessonVisual';
 import { Diagram } from './Figure';
 import { Sketch } from './Sketch';
 import { DerivationBoard, ExperimentBoard } from './Derivation';
@@ -46,6 +47,12 @@ function priorExpression(track:Beat[],index:number){
 function Blackboard({code,track,index}:{code:string;track:Beat[];index:number}){
   const beat=track[index];
   const example=figureFor(stepAt(code)!)!;
+  if(beat.visual){
+    return <>
+      <LessonVisual {...beat.visual} description={beat.title+' '+beat.text}/>
+      <Formula math={beat.equation!}/>
+    </>;
+  }
   if(beat.recap!==undefined || beat.shot){
     return <>{beat.shot?<DerivationBoard state={beat.shot}/>:drawing(code,beat.recap!)}
       <Formula math={beat.equation!}/></>;
@@ -66,7 +73,7 @@ function Blackboard({code,track,index}:{code:string;track:Beat[];index:number}){
   }
   const current=expressions(beat);
   const lastMath=priorExpression(track,index);
-  if(beat.picture || (!current.length && beat.paragraph!<=example.after && !lastMath)){
+  if(beat.picture){
     return <div className="atlas-figure teaching-diagram" data-ask={beat.picture==='ask'}>
       <div className="atlas-board">
         {example.sketch && <div className="atlas-sketch"><Sketch name={example.sketch}/></div>}
@@ -85,11 +92,10 @@ function Blackboard({code,track,index}:{code:string;track:Beat[];index:number}){
 }
 export function GuidedBoard({code,track,index,pause}:{code:string;track:Beat[];index:number;pause:()=>void}){
   const beat=track[index];
-  const example=figureFor(stepAt(code)!)!;
-  const proseOnly=beat.paragraph!==undefined && beat.paragraph>example.after &&
+  const proseOnly=beat.paragraph!==undefined &&
     !expressions(beat).length && !priorExpression(track,index);
   const compact=beat.work!==undefined&&beat.equation&&!beat.lead;
-  return <div className="teaching-stage" data-prose={proseOnly} data-key={beat.shot}>
+  return <div className="teaching-stage" data-prose={proseOnly} data-key={beat.visual?code+'-'+beat.visual.n:beat.shot}>
     {!proseOnly && <div className="film-board" onInput={pause}>
       <Blackboard code={code} track={track} index={index}/>
     </div>}
