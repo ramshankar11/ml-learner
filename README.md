@@ -6,7 +6,9 @@ A no-code learning path for understanding the mathematics, mechanisms, and pract
 
 Open [Intuition Atlas](https://ramshankar11.github.io/ml-learner/) and follow **Continue**. The reading path has seven short introductions and all 132 lessons, followed by a review. The first example uses three input–output pairs to introduce a model. The last lessons work through a complete training update and the choice of a model for a new task.
 
-Each reading puts a worked visual example beside the explanation. In Lesson 29 the same observation is measured against two different spreads. In Lesson 42, moving a line changes the three prediction errors and their total. The diagrams, calculations and reasoning are visible immediately. Sliders let you vary the numbers without leaving the page or changing your progress.
+Each reading starts with **Play lesson**. Watch one example change, pause at the question and predict the next picture. The chapter menu lets you revisit a step. Narration uses the browser’s English voice when available. Muting it keeps the timed captions. **Recall this idea** replays the visual reasoning, and **Check reasoning** offers a separate practice question.
+
+Each reading also puts a worked visual example beside the explanation. In Lesson 29 the same observation is measured against two different spreads. In Lesson 42, moving a line changes the three prediction errors and their total. The diagrams, calculations and reasoning are visible immediately. Sliders let you vary the numbers without leaving the page or changing your progress.
 
 The readings work through the notation and derivations on the page. For example, Lesson 42 derives the slope and intercept from three observations and checks the result against predicting the mean. **Practise this lesson** opens the paper exercise, lab or worksheet and independent check separately. The course outline keeps the other 96 activities available beside their related lessons. These include 18 mathematical workshops, 11 algorithm labs, 10 paper projects and 18 Python predictions. Reading does not require a code editor or a quiz pass.
 
@@ -18,6 +20,8 @@ The readings work through the notation and derivations on the page. For example,
 ## Editing the course
 
 The [chapter text](src/data/chapters.ts) uses one array of paragraphs per lesson ID. Wrap mathematical expressions in dollar signs. A formula in a paragraph of its own displays on a separate line. [Reading navigation](src/data/courseConnections.ts) derives the main path and optional material from the [full catalogue](src/data/course.ts). Keep destination keys stable for saved progress and bookmarks.
+
+[Lesson playback](src/data/lessonTrack.ts) links each reading to either a [multi-part derivation](src/data/derivations.ts) or a sequence in [math](src/data/mathScenes.ts), [models](src/data/modelScenes.ts), [neural networks](src/data/neuralScenes.ts) or [modern AI](src/data/modernScenes.ts). The frame index connects the equation and spoken text to [the drawing](src/components/course/LessonVisual.tsx). Keep the example consistent. End a spoken step with a question before showing the answer so the player leaves thinking time. Run `npm test` to check coverage, equations, geometry changes and selected numerical examples.
 
 [Visual lessons](src/data/visualLessons.ts) pairs each reading with a question, a diagram or worked comparison and an interpretation. The first argument to `show` is the one-based paragraph number after which the example appears. Heading pairs specify the paragraph where a new section begins. When editing a lesson, check those positions and verify that the numbers in the [figure](src/components/course/Figure.tsx) agree with the surrounding calculation. Search includes questions and headings.
 

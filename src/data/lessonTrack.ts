@@ -5,12 +5,22 @@ import { equationNotes } from './equationNotes';
 import { workings } from './workings';
 import { experiments, type Experiment } from './experiments';
 import { films } from './films';
+import { mathScenes } from './mathScenes';
+import { modelScenes } from './modelScenes';
+import { neuralScenes } from './neuralScenes';
+import { modernScenes } from './modernScenes';
+import type { LessonScene } from './sceneTypes';
+
+export const visualLessons:Record<number,LessonScene> = {
+  ...mathScenes,...modelScenes,...neuralScenes,...modernScenes
+};
 
 export type Beat = {
   title:string;
   text:string;
   equation?:string;
   shot?:string;
+  visual?:{id:number;n:number};
   paragraph?:number;
   picture?:'ask'|'explain';
   work?:number;
@@ -19,7 +29,10 @@ export type Beat = {
   lead?:boolean;
   recap?:number;
 };
-export function recapTrack(key:string):Beat[] {
+// Keep review on the same example through its conclusion. The separate
+// practice question uses its own numbers and never overwrites a bookmark.
+export function recapTrack(key:string,practice=false):Beat[] {
+  if(!practice)return lessonTrack(key).filter(b=>b.shot||b.visual);
   return films[key].frames.map(([equation,text],i)=>({title:i?'Check the idea':'Try from memory',equation,text,recap:i}));
 }
 
@@ -47,7 +60,10 @@ export function lessonTrack(key:string):Beat[]{
   const work=workings[key];
   const guide=derivations[key];
   const covered=guide?.covered??0;
-  const beats:Beat[]=[];
+  const opening=visualLessons[step.after];
+  const beats:Beat[]=opening?opening.frames.map(([equation,text],n)=>({
+    title:opening.title,visual:{id:step.after,n},equation,text,
+  })):[];
   let equationIndex=0;
   let title=headingFor(step);
   const headings=new Map(example.headings);

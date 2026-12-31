@@ -1,3 +1,4 @@
+import {arrow,box,rect} from './Stage';
 import type {ReactNode} from 'react';
 import type {Experiment} from '../../data/experiments';
 
@@ -105,16 +106,30 @@ function Square({n}:{n:number}){
   </>);
 }
 function Chain({n}:{n:number}){
-  return board('Compare input, intermediate value and loss before and after the same nudge.',<>
-    {['Input x','Middle u','Loss'].map((s,i)=><g key={i}>
-      {label(47+123*i,20,s,blue)}
-      {label(47+123*i,59,n>0||i===0?[2,4,16][i]:'?')}
-      {n>=2 && label(47+123*i,107,i===2&&n===2?'?':[2.01,4.03,16.2409][i],mint)}
-      {n>=2 && (i<2||n>=3)&& label(47+123*i,147,['+0.01','+0.03','+0.2409'][i],gold)}
+  const limit=n===6;
+  const amounts=limit?[1,3,24]:[.01,.03,.2409];
+  return board(limit?'For each unit of input change, the local rates are one, three and twenty-four.':
+    'The top row stays fixed. The bars measure changes from that row on one scale.',<>
+    {n>=2&&segment(13,169,327,169)}
+    {['Input x','Middle u','Loss L'].map((s,i)=>{
+      const x=47+123*i,h=amounts[i]*(limit?2.75:275),known=i!==2||n>2;
+      return <g key={i}>
+        {label(x,17,s,blue)}
+        {box(x,38,84,26,n>0||i===0?[2,4,16][i]:'?',blue)}
+        {i<2&&arrow(x+44,38,x+77,38,blue)}
+        {n>=2&&!limit&&box(x,69,84,26,known?[2.01,4.03,16.2409][i]:'?',mint)}
+        {n>=2&&known&&<>
+          {rect(x-9,169-h,18,h,i===1&&n===5?blue:gold,1)}
+          {label(x,163-h,(limit?'×':'+')+amounts[i],gold)}
+        </>}
+      </g>;
+    })}
+    {n>=4&&[0,1].map(i=><g key={i}>
+      {arrow(62+123*i,132,155+123*i,132,mint)}
+      {label(108+123*i,122,i===0?'× 3':limit?'× 8':'× 8.03',mint)}
     </g>)}
-    {segment(16,80,325,80)}
-    {label(108,59,'→',blue)}{label(231,59,'→',blue)}
-    {n>=4&&<>{label(108,181,'× 3',mint)}{label(231,181,n===6?'× 8':'× 8.03',mint)}</>}
+    {n===5&&<>{segment(47,174,47,182,mint)}{arrow(47,182,293,182,mint)}{segment(293,174,293,182,mint)}</>}
+    {limit&&label(170,189,'Local rates at x = 2',white)}
   </>);
 }
 
@@ -139,7 +154,7 @@ function Ruler({n}:{n:number}){
         {[-1,1].map(j=><g key={j}>
           {dot(170+24*j*s,y,c,5)}{label(170+24*j*s,y+23,n<2||n>=7?(10+j*s)*(n===10?100:1):(j===1?'+':'')+(j*s),c)}
         </g>)}
-        {label(170,y+23,n<2||n>=7?n===10?'1000':'10':'0')}
+        {label(170,y+(n===10?40:23),n<2||n>=7?n===10?'1000':'10':'0')}
         {n===3?label(169,y-18,'Signed average = 0',c):<>
           {segment(170,y-13,218,y-13,gold,2)}{dot(218,y-13,gold)}
           {label(218,y-24,n===10?'1200':n>=2&&n<4?'+2':12,gold)}
@@ -439,9 +454,11 @@ function Holdout({n}:{n:number}){
         <rect x={7} y={y-16} width={324} height={28} rx={6} fill={fresh?'#473e34':'#16394c'}/>
         {label(41,y+4,i+1)}{label(126,y+4,!n||i===3&&n<3||i===4?'?':p,mint)}
         {label(211,y+4,hidden?'Hidden':v!,fresh?gold:white)}
-        {label(296,y+4,!n||hidden?'–':(p-v!)**2,rose)}
+        {!!n&&!hidden&&rect(268,y-13,56,22,p===v?'#174f48':'#653949',5,p===v?mint:rose)}
+        {label(296,y+4,!n||hidden?'–':(p-v!)**2,p===v?mint:rose)}
       </g>;
     })}
+    {segment(7,n<6?119:150,331,n<6?119:150,gold,1,true)}
     {n<6&&label(170,184,n>=4?'Test answer revealed':'Test answer hidden',gold)}
   </>);
 }
@@ -458,7 +475,7 @@ function Neighbour({n}:{n:number}){
       {n===2&&<>{segment(x(2),y(5),x(2.2),y(5),mint,3)}{segment(x(2),134,x(2.2),134,mint,3)}
         {segment(x(2.2),134,x(3),134,rose,3)}{label(x(2),125,'0.2',mint)}{label(x(2.7),125,'0.8',rose)}</>}
       {n>=2&&dot(x(2.2),y(n===3?5.4:5),mint,5)}
-      {label(x(2.2)+22,y(n===3?5.4:5)-9,n===1?'?':n===2?5:'5.4',mint,16)}
+      {label(x(2.2)+22,y(n===3?5.4:5)-(n===3?20:9),n===1?'?':n===2?5:'5.4',mint,16)}
     </>}
   </>);
 }
@@ -531,7 +548,7 @@ function Functions({kind,n}:{kind:string;n:number}){
         <g key={j}>{dot(34+136*j,52+96*i,'#1c3a50',25)}
           {label(34+136*j,59+96*i,n<=i&&j>0?'?':v,white,20)}</g>)}
       {[0,1].map(j=><g key={j}>
-        {label(102+j*136,40+i*96,i===j?'× 2 + 1':'square',i===j?gold:mint)}
+        {label(102+j*136,31+i*96,i===j?'× 2 + 1':'square',i===j?gold:mint)}
         {label(102+j*136,58+i*96,'→',white,20)}
       </g>)}
     </g>)}
