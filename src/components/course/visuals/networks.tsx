@@ -1,3 +1,4 @@
+import { decodePrefix, solver } from './details';
 import { plan, bars, shares, tiles, flow, dense, vectors, plot, graph, gridOf, cue, study, type Plan } from './instruments';
 import { rect, label, mint, blue, rose, gold, grid, segment, range, arrow, white } from '../Stage';
 const cell=bars('Gate the old value and the new proposal',['Old',4],['Keep',3.6],['Write',.2],['New',3.6,.2]);
@@ -117,7 +118,9 @@ export const networks:Record<number,Plan>={
   80:plan(vectors('Rotate both arrows by the same angle',[1,0,'First'],[0,1,'Second'],[-1,0,'Next turn'],[0,1,'Aligned']),{
     1:tiles('A bag loses the order',['First','A','follows','B'],['Second','B','follows','A']),
     2:[0,1,2,3,4],6:[5,6,7]}),
-  81:plan(vectors('Project the query onto two keys',[1,2,'Query'],[2,0,'First key'],[0,2,'Second key']),{1:roles,6:[0,1,2,3,4]},[0,1,2,3,4]),
+  81:plan(vectors('Project the query onto two keys',[1,2,'Query'],[2,0,'First key'],[0,2,'Second key']),{1:roles,
+    6:tiles('An input selects a row of each matrix',['Input','[1, 0]','[0, 1]'],['Key','[2, 1]','[0, 5]'],['Value',2,10]),
+    9:[2,3]},[0,3,3]),
   82:plan(tiles('Share times value gives a contribution',['Score',0,'ln 3'],['Mass',1,3],['Share',.25,.75],['Sent',1,6])),
   83:plan(tiles('Compare the two treatments of key 2',['Scores',0,0],['Masked',1,0],['Both legal',.5,.5],['Output',4,6]),{1:[0,1,2,3,4],
     4:shares('Remove a future key before softmax',['Unmasked',.8044,.1956],['Masked',1],['Late mask',.8044]),7:[3,4]}),
@@ -127,7 +130,7 @@ export const networks:Record<number,Plan>={
     1:flow('Two updates with a shortcut each',['Input','X'],['First','Attend','X'],['Sum','H'],['Next','FFN','H'],['Sum','Y']),
     6:tiles('Normalise each row separately',['Row 1',1,3],['Row 2',4,2],['Value 1',-1,1],['Value 2',1,-1]),
     7:block},block),
-  86:plan(matches,{1:[0,1,2,3],4:mask},mask),
+  86:plan(matches,{1:[0,1,2,3],4:cue(mask,0,0,1,2),6:decodePrefix},mask),
   87:plan(bars('Double the length, count the entries',['100²',10000],['200²',10000,10000,10000,10000],['100 × 8',800],['200 × 8',800,800]),
     {1:[0,1,2,3,4],4:dense('Weights are shared over positions',['Tokens','t₁','t₂','t₃'],['Same W','Layer'],['Outputs','h₁','h₂','h₃']),
     5:bars('Memory for one full head in MiB',['1,024',2],['2,048',2,2,2,2])}),
@@ -153,7 +156,7 @@ export const networks:Record<number,Plan>={
     5:flow('Recombine at a lower noise level',['Estimate',2.625,-.5],['Weight','× 0.9','× √0.19'],['Sum','Next x']),
     8:graph('Random step size vs elapsed time',Math.sqrt,0,1,1,.5,.25,.0625)},
     bars('An error grows when we divide by 0.8',['Before',.3],['After',.375],['Recovered',2.625,.375])),
-  94:plan(graph('Position along a straight path',t=>2+6*t,0,1,0,1,.25),{1:[0,1,2,3],4:[3,4,5]},[0,1,2,3]),
+  94:plan(graph('Position along a straight path',t=>2+6*t,0,1,0,1,.25),{1:[0,1,2,3],4:solver},[0,1,2,3]),
   95:plan(flow('From similarity scores to a cost',['Mass',4,1],['Shares',.8,.2],['Target','−ln 0.8'],['Loss',.223]),{
     1:[0,1,2,3,4],4:shares('Halving temperature squares the odds',['Equal',.5,.5],['Odds 3',.75,.25],['Odds 9',.9,.1]),
     7:dense('Each candidate competes for mass',['Query','q'],['Scores','A','B','C'],['Sum','Total'])},

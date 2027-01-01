@@ -1,39 +1,10 @@
+import { keys } from '../../data/symbolKeys';
 import { useState } from 'react';
 import { explanations } from '../../data/explanations';
 import { Drawing, planId, plans, state } from './visuals/Companion';
 import { Latex } from '../engine/Latex';
 import { workings, type Working } from '../../data/workings';
 import { MathText } from './MathText';
-
-const keys: Record<string, [string,string][]> = {
-  'intro-3': [['x','input'],['2x','twice the input'],['y','output']],
-  'intro-4': [['w','weight'],['b','bias'],['\\hat y','prediction']],
-  'lesson-1': [['x','input'],['f','first rule'],['g','second rule']],
-  'lesson-2': [['w','slope'],['b','intercept']],
-  'lesson-5': [['i','position'],['x_i','value there'],['\\sum','add the terms']],
-  'lesson-20': [['x','start'],['h','small step'],["f'","slope"]],
-  'lesson-22': [['x','input'],['u','intermediate value'],['y','output']],
-  'lesson-25': [['w','weight'],['b','bias'],['y','target'],['L','loss']],
-  'lesson-29': [['\\bar x','mean'],['n','sample size'],['s^2','sample variance']],
-  'lesson-30': [['r','radius'],['h','ring width'],['\\pi','about 3.14159']],
-  'lesson-32': [['P','probability'],['P(A\\mid B)','chance of A given B']],
-  'lesson-40': [['s','logit'],['S','sum of exponentials'],['p','probability']],
-  'lesson-41': [['\\mu','training mean'],['\\sigma','training spread'],['z','scaled value']],
-  'lesson-42': [['z','scaled input'],['e','signed error'],['L','loss']],
-  'lesson-45': [['w','weight'],['\\lambda','penalty strength']],
-  'lesson-46': [['g_w','weight slope'],['g_b','bias slope']],
-  'lesson-53': [['X','batch'],['W','weight matrix']],
-  'lesson-54': [['X','input rows'],['G','returning slopes'],['T','transpose']],
-  'lesson-60': [['\\epsilon','small positive constant']],
-  'lesson-81': [['q','what to look for'],['k','what to match against']],
-  'lesson-90': [['x','observation'],['z','hidden code'],['q','encoder distribution'],['\\mathbb E_q','average under q']],
-  'lesson-92': [['\\beta','power replaced'],['a','power retained overall']],
-  'lesson-96': [['\\gamma','discount per step']],
-  'lesson-99': [['A','advantage'],['p','action probability']],
-  'lesson-100': [['r','probability ratio'],['A','advantage']],
-  'lesson-119': [['N','weights'],['D','training tokens']],
-  'lesson-131': [['h','hidden feature'],['p','predicted shares'],['y','target indicator'],["W'","updated weights"]],
-};
 
 type Variation = {label:string; min:number; max:number; start:number; step:number; solve:(v:number)=>string};
 const variations:Record<string, Variation> = {

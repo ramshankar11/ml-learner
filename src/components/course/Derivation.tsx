@@ -32,6 +32,14 @@ function Fit({n,kind}:{n:number;kind:string}){
   return board('Gold points are measurements. The green line is the current prediction.',<>
     {segment(30,10,30,167)}{segment(30,167,regression?236:324,167)}
     {range(regression?4:5).map(i=><g key={i}>{label(x(i),186,i)}{segment(x(i),165,x(i),169,blue)}</g>)}
+    {kind==='fit'&&n===0&&<>
+      {label(85,25,'Measured answer',gold)}
+      {label(270,156,'Input',blue)}
+      {rows.map(i=><g key={i}>
+        {segment(x(i),165,x(i),y(targets[i-1])+6,blue,1.5,true)}
+        {segment(31,y(targets[i-1]),x(i)-6,y(targets[i-1]),grid,1,true)}
+      </g>)}
+    </>}
     {kind==='fit'&&n===1&&[1,2].map(i=><g key={i}>{segment(x(i),y(i*2+1),x(i+1),y(i*2+1),blue,2)}
       {segment(x(i+1),y(i*2+1),x(i+1),y(i*2+3),blue,2)}{label(x(i+1)+17,y(i*2+2)+5,'+2',blue)}</g>)}
     {visible&&segment(x(0),y(lift),x(regression?3.3:knob?3.75:4),y(w*(regression?3.3:knob?3.75:4)+lift),mint,2.5)}

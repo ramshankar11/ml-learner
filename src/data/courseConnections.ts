@@ -181,3 +181,16 @@ export function matchesReading(s: CourseStep, query: string) {
   const guide=explanations[s.key];
   return [guide?.question,guide?.application,...(guide?.steps??[]),...(films[s.key]?.frames.flat() ?? []), work?.title, work?.conclusion, ...(work?.rows.flat() ?? []), figure?.question, figure?.insight, ...(figure?.headings.map(([,title])=>title) ?? []), headingFor(s), s.title, s.key, ...readingText(s)].join(' ').replaceAll('\\%', '%').replaceAll('$', '').toLowerCase().includes(q);
 }
+
+// Old workshop and lab links belong to the lesson that introduced them.
+// Keep their saved records intact even though the player has no side routes.
+export function playerDestination(key?:string|null) {
+  const step=COURSE.find(s=>s.key===key);
+  return step && (isReading(step)||step.kind==='finish' ? step : adjacentReadings(step).previous);
+}
+
+export function linkedLesson(params:URLSearchParams) {
+  return playerDestination(params.get('step'))
+    ?? playerDestination('lab-'+params.get('algo'))
+    ?? playerDestination('lesson-'+params.get('lesson'));
+}

@@ -2,7 +2,7 @@ import type {LessonScene} from './sceneTypes';
 
 export const modelScenes:Record<number,LessonScene> = {
   40: { title: "How do two scores compete?", frames: [
-    ["s=[0,\\ln 3]","Two classes have scores zero and the natural log of three. Only the order matters if all we want is a winner. But how much of the probability should each receive?"],
+    ["s=[0,\\ln 3]","Softmax turns a list of scores into probabilities that add up to one. Here one score is zero and one is the natural log of three. The second wins, but what share should each get?"],
     ["e^0=1\\qquad e^{\\ln 3}=3","Exponentiation turns the scores into positive amounts. Look at the four tiles. A score of zero earns one tile. It has a real chance."],
     ["p_B=\\frac3{1+3}=\\frac34","Give each tile an equal slice of one whole. The second class gets three slices. Turning scores into shares this way is called softmax."],
     ["e^{s/0.5}=(e^s)^2","Now halve a setting called temperature. We divide each score by it before exponentiating. This doubles the scores. What will it do to the three tiles?"],
@@ -10,7 +10,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["\\frac{ce^{s_i}}{\\sum_j ce^{s_j}}=\\frac{e^{s_i}}{\\sum_j e^{s_j}}","Instead, return to the original scores and add the same number to both. This multiplies every amount by the same positive factor. The tiles double here, yet their shares stay put. Only score differences matter."],
   ] },
   41: { title: "How can a test answer leak back?", frames: [
-    ["\\text{training}\\quad\\text{validation}\\quad\\text{test}","Seal the last two answers. We can already use the first six rows to fit two candidate rules. What job remains for the middle two rows?"],
+    ["\\text{training}\\quad\\text{validation}\\quad\\text{test}","Training fits the rules, validation chooses between them, and testing checks the final choice. Use the first six rows to fit two candidates. Why keep the last two answers sealed even while we choose?"],
     ["\\text{validation targets}=[3,5]","Each candidate must commit to guesses on the middle rows before we uncover their answers. The candidates learned their parameters on the first six rows."],
     ["E_A=|2-3|+|4-5|=2","Rule A misses both answers by one. We add the absolute misses so opposite errors cannot cancel. Compare its cost with rule B."],
     ["E_B=|3-3|+|5-5|=0","Rule B wins. We never updated its weights with these two answers. Yet they helped decide which model to keep. That is the job of validation."],
@@ -18,7 +18,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["E_{\\rm test}=(1+1)/2=1","Follow the feedback arrow. Once a test helps us choose a rule it is doing validation work. To judge a revised choice fairly we need another untouched group."],
   ] },
   43: { title: "A straight line for an S-shaped probability", frames: [
-    ["s=wx+b","A line can cross zero and keep climbing without limit. A probability cannot. What quantity could grow along a line while the probability stays between zero and one?"],
+    ["s=wx+b","Logistic regression turns a straight-line score into the probability of a yes or no outcome. The score can fall below zero or climb above one. How can we turn it into a valid probability?"],
     ["\\text{odds}=\\frac{p}{1-p}\\qquad s=\\ln(\\text{odds})","Start with one positive for every negative. The odds are one. Take their logarithm and we get zero. Let the line predict this log ratio."],
     ["s=0\\quad\\Rightarrow\\quad p=\\frac1{1+1}","Exponentiate zero to recover one positive unit. Put it next to one negative unit. Half the total is positive. That gives the middle of our curve."],
     ["s=\\ln3\\quad\\Rightarrow\\quad p=\\frac3{3+1}","Move the line up by the natural log of three. The odds triple. Now three of four units are positive. What would the same step do again?"],
@@ -26,7 +26,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["p=\\frac{e^s}{e^s+1}=\\frac1{1+e^{-s}}","Whatever the score, the odds supply the positive amount opposite one negative unit. Divide both parts of the fraction by the positive amount to get the sigmoid. Negative scores give odds below one."],
   ] },
   44: { title: "Why can a perfect fit change its mind?", frames: [
-    ["x=2\\quad y_{\\rm true}=5","Focus on one input, two. Suppose we know the underlying answer is five. The gold line marks that answer. Two samples from the same process can still give different measurements."],
+    ["x=2\\quad y_{\\rm true}=5","Overfitting means learning accidental details that don’t carry over to new examples. At input two the gold line marks the true value, five. Would two samples from the same process both put their middle dot there?"],
     ["\\hat y_A=2","Fit a very flexible curve through the blue sample. It follows the low middle observation exactly. On this sample alone, can you tell whether the dip will recur?"],
     ["\\hat y_B=6","Collect a second sample. Now the middle point is high. The same fitting method turns a dip into a peak. The procedure stayed fixed. The sample changed."],
     ["\\bar{\\hat y}=4\\quad\\text{bias}=4-5=-1","At two, average our predictions. Their midpoint misses the truth by one. That persistent displacement is our estimate of bias."],
@@ -34,7 +34,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["\\frac{(2-5)^2+(6-5)^2}{2}=1+4","From the gold line the average squared miss is five. It separates into squared bias and variance because deviations from the midpoint cancel. Noise in future measured answers could add another cost."],
   ] },
   45: { title: "Many weights, one prediction", frames: [
-    ["x_1=x_2=1,\\quad y=1","Imagine two identical features. A unit of weight on either has the same effect. Each point on this graph represents a pair of weights. Where can a perfect fit live?"],
+    ["x_1=x_2=1,\\quad y=1","Regularisation adds a cost for certain choices of weights, such as making them very large. Here both inputs equal one. Each point represents two weights. How many pairs could predict one perfectly?"],
     ["w_1+w_2=1","Choose one weight and the other must fill the gap to one. The entire descending line gives zero prediction error on this example. Which pair should we keep?"],
     ["3(1)-2(1)=0.5(1)+0.5(1)","The two marked pairs agree. The far pair relies on a large positive contribution cancelling a negative one. Raise just the first feature by a tenth."],
     ["\\Delta\\hat y=0.1w_1","One prediction moves by three tenths. The other moves by only five hundredths. The training row alone could never reveal this difference."],
@@ -42,7 +42,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["J=L+\\lambda(w_1^2+w_2^2)","The closest perfect fit splits the weights evenly. Ridge regularisation prices squared distance alongside prediction loss. It can move even closer to zero by accepting some prediction error. Lambda sets the price."],
   ] },
   47: { title: "Why can a sensible update go uphill?", frames: [
-    ["g=[2,4,-2,8]","Four examples disagree about a weight. Each arrow is the slope of one loss. A positive slope asks us to reduce the weight. A negative slope asks us to increase it."],
+    ["g=[2,4,-2,8]","A mini-batch estimates the slope from just a few training examples. Each arrow here comes from one example. A positive slope calls for a smaller weight. What if our sample picks the only negative slope?"],
     ["\\bar g=(2+4-2+8)/4=3","Give all four examples equal say. The opposing arrows partly cancel, leaving a positive mean slope. A small step to the left should help the average."],
     ["g_3=-2\\quad\\Rightarrow\\quad\\Delta w>0","Suppose we see just the third example. Its downhill direction is right. That update may help the row we saw while increasing the full loss."],
     ["g_{\\{1,3\\}}=(2-2)/2=0","Group the first and third examples into a mini-batch. These arrows cancel perfectly. Does the full loss have to be flat?"],
@@ -50,7 +50,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["(0+6)/2=3","Average both equally sized batches at the same weight and the full slope returns. If we moved the weight between them, the second batch would be measuring a different point."],
   ] },
   48: { title: "Count the cases a metric can see", frames: [
-    ["90/100=90\\%","Ten of a hundred cases are positive. Guess negative every time. The score looks excellent, yet the entire positive row is missed. Which cases should we inspect instead?"],
+    ["90/100=90\\%","A classifier assigns a category to each case. Here ten cases are positive. Guessing negative every time gets ninety out of a hundred right. Which entire row of cases did that score hide?"],
     ["8+2=10\\qquad12+78=90","Now try a detector. In each row, move the flags to the left. Eight of the positives and twelve of the negatives are flagged. The rows still record reality."],
     ["\\text{recall}=\\frac{8}{8+2}=0.8","Stay in the actual positive row. How many did we find? The two misses belong in the denominator. This is recall."],
     ["\\text{precision}=\\frac{8}{8+12}=0.4","Turn to face the flagged column. How many flags were deserved? Twelve false alarms now count against us. This is precision. The numerator has stayed put."],
@@ -58,7 +58,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["\\frac9{10}=0.9\\qquad\\frac9{30}=0.3","Relax the threshold. Ten more flags find one more positive and nine more negatives. Recall improves while precision falls. Whether to make that trade depends on what each error costs."],
   ] },
   49: { title: "Which shadow keeps the most detail?", frames: [
-    ["(1,1),\\ (2,2),\\ (3,3)","Three dots need two coordinates each. Imagine storing only one number per dot. Where could we lay a ruler so that a single mark tells us enough to reconstruct each point?"],
+    ["(1,1),\\ (2,2),\\ (3,3)","Principal component analysis finds directions along which the data vary most. These dots have two coordinates each. Could we place a single ruler along the dots and keep all the differences between them?"],
     ["x'=x-2,\\qquad y'=y-2","Place zero at the mean by subtracting two from each coordinate. The cloud now straddles the origin. Its shape is unchanged. We can store the old centre once and add it back later."],
     ["u=(1,0)\\quad t=x'","Drop each point straight onto the horizontal ruler. Keep just that coordinate and reconstruct on the ruler. The dashed gaps show what we lost."],
     ["u=\\frac{(1,-1)}{\\sqrt2}\\quad t=0","Turn the ruler across the cloud. All three shadows collapse at zero. Compressing along this direction erases every difference."],
@@ -66,7 +66,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["\\|v\\|^2=t^2+\\|v-tu\\|^2","For each centred point, squared length splits into squared shadow and squared miss. The total is fixed. Maximising shadow variance minimises reconstruction error. That is the first direction sought by principal component analysis."],
   ] },
   50: { title: "Are neighbours and clusters the same thing?", frames: [
-    ["A:1,3\\qquad B:9,11\\qquad x=6.5","The question mark is a new observation. We know labels for four older observations. Grow an interval around the question mark. Which labelled point enters first?"],
+    ["A:1,3\\qquad B:9,11\\qquad x=6.5","Nearest neighbours predict a label by looking at nearby labelled examples. Clustering finds groups without those labels. Start with the question mark at six and a half. Which labelled point is closest?"],
     ["|9-6.5|=2.5","Nine votes for B. Reach a little farther and three votes for A. With two votes we have a tie. Does the next point to enter come from the left or the right?"],
     ["|11-6.5|=4.5<|1-6.5|","Eleven arrives before one. Two of the three nearest neighbours vote B. The number of neighbours is our choice. The labels came from the data."],
     ["c_1=1,\\qquad c_2=11","Now erase every label. Can we still ask which class wins? Instead place two centres and give each old observation to the closer one."],
@@ -74,7 +74,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["|6.5-10|<|6.5-2|","The new point falls nearer the right centre. That group could contain labels of either kind. Grouping by proximity alone never told us what the group means."],
   ] },
   51: { title: "How does a neuron draw a corner?", frames: [
-    ["s=x-5","A weighted sum with weight one and bias minus five crosses zero at five. A second linear rule can change its tilt. Can it make only half of the line disappear?"],
+    ["s=x-5","A neuron computes a weighted sum plus a bias, then applies a rule called an activation. Here we subtract five from the input. How could the activation silence only the part below zero?"],
     ["h=\\max(0,s)","Compare the score with zero and keep whichever is higher. The negative section rises to a constant output. Rectification is the name for this one-sided cutoff."],
     ["x=3:\\quad \\max(0,3-5)=0","Slide the input from three to four. The score changes by one. Follow the green graph. How much does the output change?"],
     ["x=6:\\quad \\max(0,6-5)=1","Below the cutoff nothing came through. Above it the output follows the score. The two sides have different slopes. This is a rectified linear unit, or ReLU."],
@@ -82,7 +82,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["h_1+h_2=|x-5|","The left neuron supplies one arm and the right neuron the other. Without a bend between linear operations, the combined rule would still be straight."],
   ] },
   52: { title: "What should a category number mean?", frames: [
-    ["A=1,\\quad B=2,\\quad C=3","Imagine we want scores three, five and one for three categories. Their identifying numbers follow one another. What constraint would a line put on the middle score?"],
+    ["A=1,\\quad B=2,\\quad C=3","A category names a group. Giving A, B and C the numbers one, two and three also gives them equal spacing. Can a straight line on those inputs assign the scores three, five and one?"],
     ["f(2)=\\tfrac12(f(1)+f(3))=2","A straight line through the outside points forces the middle score to be two. Nothing about these categories requires that ordering. We accidentally built it into the input."],
     ["B\\longrightarrow[0,1,0]","Give each category its own switch. Only the middle switch is on for B. This is called one-hot encoding. Each switch controls a separate row of learned numbers."],
     ["[0,1,0]E=[2,-1]","Zero silences the top and bottom rows. The middle row passes straight through. This vector of learned features is an embedding. The ID tells us where to look."],
@@ -90,7 +90,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["\\frac{\\partial s}{\\partial E_B}=[3,1]","Trace back the two multipliers. The middle row receives them. Each unselected row gets a zero from its switch. A later example of B will reuse what this row learned."],
   ] },
   53: { title: "How does one layer process several rows?", frames: [
-    ["X=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}","We have two examples. Read across each row to get two measurements. Two neurons will each inspect both measurements. How many separate answers should we expect?"],
+    ["X=\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}","A layer is a group of neurons reading the same inputs. Each row here gives two measurements for one example. How can we apply both neurons to both rows with one multiplication?"],
     ["W=\\begin{bmatrix}2&0\\\\1&3\\end{bmatrix}","Read down one weight column to find the settings for one neuron. The first neuron doubles the first feature and adds the second. The next ignores the first and triples the second."],
     ["X_{21}W_{11}+X_{22}W_{21}=3(2)+4(1)=10","Follow the lower input row and the left weight column. Matching their features gives ten. It belongs in the lower left because that is example two and neuron one."],
     ["XW=\\begin{bmatrix}4&6\\\\10&12\\end{bmatrix}","The same weights serve the upper example. Both columns also read the same two rows. The feature count disappears into each dot product. Examples and neurons remain."],
@@ -98,7 +98,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["H=\\max(0,Z)=\\begin{bmatrix}0&7\\\\5&13\\end{bmatrix}","Apply the rectifier separately to all four scores. Only the negative one changes. Save this pattern. In the backward calculation that position will block a returning slope."],
   ] },
   55: { title: "Why does the gradient lose a direction?", frames: [
-    ["g=[1,1]","Imagine the loss is equally sensitive to two outputs. Give each a returning slope of one. What if every layer doubles changes along the first direction and halves them along the second?"],
+    ["g=[1,1]","A gradient can shrink towards zero or grow enormous as it travels backwards through layers. Both components of this arrow start at one. What if each layer doubles one component and halves the other?"],
     ["g'=[2,0.5]","Cross one layer backwards. The horizontal signal doubles while the vertical signal halves. Our arrow is already pointing more to the right."],
     ["g''=[4,0.25]","Cross the same kind of layer again. The horizontal component is now sixteen times the vertical. Why so much larger after only two layers?"],
     ["\\frac{2^k}{(1/2)^k}=4^k","Every layer doubles the top of the ratio and halves its bottom. Each contributes a factor of four. After ten layers the ratio exceeds a million."],
@@ -106,7 +106,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["\\frac{\\partial L}{\\partial x}=0\\cdot g=0","If just one local slope is exactly zero, even a large signal on its way back cannot pass that link. Check gradients at different depths and along different routes."],
   ] },
   56: { title: "Why can a worse training score be useful?", frames: [
-    ["L_{\\rm val}=[9,6,8]","We save three versions of one network. The training curve keeps falling. The validation curve turns upward. Which set of weights would you take to a new example?"],
+    ["L_{\\rm val}=[9,6,8]","Early stopping uses performance on held-out examples to decide which version of a network to keep. Training loss keeps falling. Validation loss goes from nine to six to eight. Which version travels best to new data?"],
     ["\\min(9,6,8)=6","Keep the middle version. Early stopping lets validation choose when to stop fitting. Now consider a different intervention that changes what happens during each training pass."],
     ["a=4,\\qquad P(\\text{keep})=\\tfrac12","A hidden unit normally sends four along one path. During training, dropout sometimes cuts that path. If it survives half the time, what happens to its average contribution?"],
     ["\\tfrac12(4)+\\tfrac12(0)=2","The unadjusted average is two. To compare with an ordinary forward pass we want an average of four. What should we send on the surviving passes?"],
@@ -114,7 +114,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["\\tfrac12(8-4)^2+\\tfrac12(0-4)^2=16","If the target is four, both random outcomes miss by four. The ordinary pass is exact. Compare training and validation in the same evaluation mode before interpreting the gap."],
   ] },
   57: { title: "A map of every small change", frames: [
-    ["(x,y)=(2,3)\\qquad(u,v)=(x+y,xy)","Two inputs feed a sum and a product. We get five and six. A single slope cannot describe both outputs and both inputs. Which changes should go together?"],
+    ["(x,y)=(2,3)\\qquad(u,v)=(x+y,xy)","A Jacobian is a table of slopes, one for each input and output pair. Here two and three feed both a sum and a product. If we nudge just the two, which answer changes more?"],
     ["x\\to x+h\\quad\\Rightarrow\\quad(\\Delta u,\\Delta v)=(h,3h)","Nudge only the first input. The sum gets the full nudge. The product receives three copies because the second input is three. Stack those two slopes in one column."],
     ["J=\\begin{bmatrix}1&1\\\\3&2\\end{bmatrix}","Now hold the first input still and nudge the second. The product receives two copies. The columns together are the Jacobian. Each row describes one output."],
     ["L=2u-v","Suppose the loss doubles the sum but subtracts the product. Watch the two routes back to the second input. Do their effects reinforce each other?"],
@@ -122,7 +122,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["L_x=2-y,\\qquad L_{xy}=-1","Change the second input from three to four. The first input’s slope drops from minus one to minus two. That change in a slope is a second derivative. A Hessian collects these for every input pair."],
   ] },
   58: { title: "Why use two sets of directions?", frames: [
-    ["\\|v\\|=1","Put a mark on a unit circle. Each spoke is one possible input direction of equal length. After a matrix acts, which direction ends up longest?"],
+    ["\\|v\\|=1","Singular value decomposition breaks a matrix into changes of direction and stretches. Every spoke on this circle starts with length one. Which input direction will the matrix stretch most?"],
     ["v\\to V^\\top v","Turn the ruler so two special perpendicular input directions become our coordinate axes. This step changes the coordinates without stretching the circle. Follow the gold mark."],
     ["\\Sigma=\\begin{bmatrix}3&0\\\\0&1\\end{bmatrix}","Stretch the horizontal direction threefold and leave the vertical alone. The circle becomes an ellipse. These nonnegative stretch factors are called singular values."],
     ["A=U\\Sigma V^\\top","Turn the ellipse into its final output directions. The long axis need not point where its original spoke pointed. Singular value decomposition keeps separate rulers for input and output."],
@@ -130,7 +130,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["\\|Av\\|^2=9v_1'^2+v_2'^2","In the turned input coordinates the squared components add to one. A unit of squared length contributes nine along the long axis but only one along the short axis. The gold direction maximises the output length."],
   ] },
   59: { title: "Where does the factor of two come from?", frames: [
-    ["z=\\sum_{i=1}^n w_i x_i","A neuron adds many weighted inputs. Imagine independent, zero-mean weights with the same variance and inputs independent of those weights. Let each input have mean square one. What happens to the output scale as we add connections?"],
+    ["z=\\sum_{i=1}^n w_i x_i","Initialisation sets the weights before training starts. Take independent weights with mean zero and equal variance, separate from inputs whose squares average one. As we add more inputs, what happens to the output scale?"],
     ["E[z^2]=n\\,s^2","Square the sum. Diagonal tiles are individual squares. The other tiles contain products of different weights. Their averages vanish by independence and zero means. Each diagonal tile contributes the weight variance."],
     ["n=4,\\quad s^2=1/4\\Rightarrow E[z^2]=1","With four inputs, give each a quarter of the original mean square budget. This controls the size before the activation. Now pass a symmetric spread of scores through a rectifier."],
     ["E[\\max(0,z)^2]=\\tfrac12 E[z^2]","For every positive score there is an equally likely negative counterpart with the same square. The rectifier removes the negative contribution. Only half the mean square remains."],
@@ -138,7 +138,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["s=\\sqrt{2/n}","With more inputs the weight variance falls in inverse proportion to their count. A typical weight size follows the square root. These conditions describe initialisation. Training can change the scale."],
   ] },
   60: { title: "Which numbers belong in the average?", frames: [
-    ["\\sigma(x)=\\frac1{1+e^{-x}}","A sigmoid barely changes between a large score of five and a larger score of seven. Compare these with two scores closer to zero. Why can that help learning?"],
+    ["\\sigma(x)=\\frac1{1+e^{-x}}","An activation converts a score into a neuron’s output. This S-shaped sigmoid curve barely moves between five and seven. Could normalising the scores put them where the curve responds more strongly?"],
     ["\\sigma'(x)=\\sigma(x)(1-\\sigma(x))","Near zero both factors are sizeable, so a small input change reaches the output. Far to the right the second factor almost vanishes. Normalisation can move values back toward a responsive region."],
     ["X=\\begin{bmatrix}1&3\\\\5&7\\end{bmatrix}","Choose a group of entries. Subtract their mean and divide by their spread. But should one group be an example or a feature? For this picture ignore the tiny safety term because all spreads are positive."],
     ["\\mu=2,\\quad \\sigma=1\\quad\\Rightarrow[-1,1]","Work across the first row. Its centre is two. The first value lies one unit below and the second one above. Layer normalisation treats this example independently."],
@@ -146,7 +146,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["[1,3]\\to[-1,1]\\ \\text{or}\\ [-1,-1]","The three was high relative to one and low relative to seven. Both signs are correct. Every time you see a normalisation formula, first find its group of comparison."],
   ] },
   61: { title: "Is the average gradient hiding movement?", frames: [
-    ["g_1=[4,1]","A gradient points up the loss surface. We will subtract our chosen direction to go downhill. First, watch the uphill arrows themselves. The first goes mostly right and a little up."],
+    ["g_1=[4,1]","Momentum combines recent gradients so that repeated pushes accumulate and opposing pushes cancel. This first uphill arrow goes four across and one up. What if only the horizontal push reverses?"],
     ["g_2=[-4,1]","Now the horizontal component reverses. Place the second arrow at the tip of the first. Which part of the movement survived both measurements?"],
     ["\\tfrac12(g_1+g_2)=[0,1]","The horizontal steps cancel while the upward steps agree. A moving average called momentum can emphasise this consistent direction. Its weights usually favour recent gradients."],
     ["m_2=0.9[0.4,0.1]+0.1[-4,1]","Start at zero and keep nine tenths of the old average each time. The first update was a tenth of the first gradient. Now its rightward part almost cancels the new leftward part."],
@@ -154,7 +154,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["g_1^2+g_2^2=[32,2]","Square each coordinate before adding. Now the horizontal contribution dominates. Adaptive optimisers use such estimates of size to reduce steps along heavily travelled directions."],
   ] },
   62: { title: "Why does Adam divide twice?", frames: [
-    ["g_1=5,\\quad m_0=0","Imagine all we have measured is one gradient of five. We keep nine tenths of the old average. Where does that leave the observation in a ten-slot strip?"],
+    ["g_1=5,\\quad m_0=0","Adam estimates both the direction and the typical size of recent gradients. Its averages start at zero. If the first gradient is five and we keep nine tenths of the old average, how much of five gets through?"],
     ["m_1=0.9(0)+0.1(5)=0.5","Nine slots stand for an artificial zero. One carries the actual observation. The small average has as much to do with starting at zero as it does with the gradient."],
     ["\\hat m_1=\\frac{0.5}{1-0.9}=5","Now measure the average over the part we actually filled. Dividing by the observed share recovers five. That first kind of division corrects a starting bias."],
     ["\\hat v_1=\\frac{0.001(5^2)}{1-0.999}=25","Adam keeps another strip for squared gradients with its own retention. Zoom in on its one observed slot in a thousand. After correction the mean square is twenty-five."],
@@ -162,7 +162,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["w'=w-\\eta-\\eta\\lambda w","In this example the scaled direction is one. Adam subtracts the learning rate times that direction. AdamW can also shrink the old weight separately, so the size estimate for gradients does not scale the shrinkage."],
   ] },
   63: { title: "How far should a large gradient move us?", frames: [
-    ["g=[3,4],\\quad\\|g\\|=5","Our two slopes form an arrow with length five. Limit the length to two. Where on this plane could any acceptable arrow end?"],
+    ["g=[3,4],\\quad\\|g\\|=5","Gradient clipping limits how large the gradient can get before an update. The arrow goes three across and four up, so its length is five. If the limit is two, where can its tip land?"],
     ["\\|g_{\\rm limited}\\|\\le 2","All acceptable tips lie on or inside a circle of radius two. Keep the direction fixed and slide the tip back along the original ray until it touches the circle."],
     ["g'=\\frac25[3,4]=[1.2,1.6]","The radius is two fifths of the old length. Multiply both components by that same fraction. This operation is called gradient norm clipping."],
     ["\\|[2,2]\\|=\\sqrt8>2","Try capping each coordinate separately. The acceptable region becomes a square. Its corner lies outside the circle, and our arrow has turned."],
@@ -170,7 +170,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["\\Delta w=-\\eta_t g'","The learning rate still decides how far to move against the clipped gradient in plain gradient descent. A schedule changes that multiplier over time. Clipping responds to the particular gradient we just saw."],
   ] },
   64: { title: "What did filling in a blank erase?", frames: [
-    ["[40,\\ ?,\\ 60]","We have two measured values and one missing value. A model that accepts only numbers needs something in that empty slot. Would zero mean the same thing as missing?"],
+    ["[40,\\ ?,\\ 60]","Preparing data means turning raw measurements into inputs a model can use. Between forty and sixty one measurement is missing. If we fill that blank with a number, what information disappears?"],
     ["\\mu=(40+60)/2=50","Use the mean of the observed training values as a temporary replacement. A real fifty arriving later will look exactly the same. How can we keep those cases apart?"],
     ["\\text{filled}=[50,1],\\quad\\text{real}=[50,0]","Keep a second column. One tells us a value was missing, zero tells us it was observed. This gives the model the option of learning whether the difference matters."],
     ["\\sigma=\\sqrt{(100+100)/2}=10","We decide to fit our scale using only the two measured training values. Both sit ten units from their mean. Freeze this centre and spread before any new measurement arrives."],
@@ -178,7 +178,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["\\mu_{\\rm changed}=(40+60+70)/3","If we refit on all three measurements, the centre slides toward seventy. Even the representation of forty changes. Saving the fitted transformation is part of saving what our model learned."],
   ] },
   65: { title: "What did the examples leave undecided?", frames: [
-    ["(0,0),\\quad(1,1)","Here are two inputs paired with targets. In supervised learning these answers let us check a candidate rule. What would you predict when the input is two?"],
+    ["(0,0),\\quad(1,1)","An inductive bias is an assumption a learner uses to predict beyond its examples. In supervised learning we see inputs paired with targets. These two pairs fit a line. Do they force the next point onto it?"],
     ["f(x)=x","Draw the straight line. It fits both examples. Extending the same rate of change predicts two. Which observation established that the rate must stay constant?"],
     ["g(x)=x^2","Neither observation did. Squaring fits them both just as well. At two, the new curve is already twice as high as the line."],
     ["h(2)=1","Try copying the answer of the nearest example instead. That gives one. This rule assumes nearby observations tend to agree. It also reproduces both known answers."],
@@ -186,7 +186,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["x=2\\to y=4","Suppose the next measured answer is four. It rules out two candidates for these exact observations, yet could many other curves still fit all three? How we choose among them remains a learning decision."],
   ] },
   66: { title: "Why square the proportions in a tree?", frames: [
-    ["p=4/8","A tree can split these eight rows with a yes or no question. To judge a split we need a measure of how mixed a group is. Imagine drawing a row, replacing it and drawing again."],
+    ["p=4/8","A decision tree splits examples with yes or no questions. Here four of eight rows belong to each class. To measure how mixed the group is, draw twice with replacement. How often would the classes disagree?"],
     ["P(+,+)=p^2,\\quad P(-,-)=(1-p)^2","Each cell in the grid is an ordered pair of draws. The two solid blocks are agreements. Both draws have to pick the same class, so we multiply its fraction by itself."],
     ["G=1-p^2-(1-p)^2=0.5","Everything outside those blocks is disagreement. Half the grid remains. That probability is called Gini impurity. Now follow a question that sends three positive rows to the left."],
     ["G_L=0,\\qquad G_R=1-(1/5)^2-(4/5)^2","The left group can never disagree. The right group contains one positive and four negatives. Its grid contains eight disagreeing pairs among twenty-five. Should these two groups count equally?"],
@@ -194,7 +194,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["\\text{gain}=0.50-0.20=0.30","The split removes three tenths of disagreement. A tree compares gains across candidate questions. A random forest varies the rows and available features so that different trees need not all make the same mistakes."],
   ] },
   67: { title: "What should a second tree learn?", frames: [
-    ["y=[3,5,10],\\quad\\hat y=[4,4,4]","Our first rule predicts four for every row. Look at the three gaps. If the next tree is going to be added to the first, should we ask it to predict the original targets again?"],
+    ["y=[3,5,10],\\quad\\hat y=[4,4,4]","Gradient boosting improves a model by adding a correction to its predictions. Our first tree predicts four everywhere. On the last row the target is ten. Should the next tree add ten?"],
     ["4+10=14","Try that on the last row. Even a perfect second prediction of ten would overshoot by four. We need a correction that accounts for what the first model already supplied."],
     ["r=y-\\hat y=[-1,1,6]","Read each arrow from guess to target. Its signed length is the missing correction, called the residual. Train the next tree on these new targets."],
     ["\\hat y_{\\rm new}=\\hat y+0.25r","Suppose the tree matches those corrections exactly. Follow a quarter of each arrow. The first guess moves down, the other two up. The largest gap gets the largest move."],
@@ -202,7 +202,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["-\\frac{d}{d\\hat y}\\tfrac12(\\hat y-y)^2=y-\\hat y","For half the squared loss, those arrows are precisely the negative slopes with respect to predictions. This gives gradient boosting a recipe for other losses. Fit a tree to their downhill signals."],
   ] },
   68: { title: "Which dots hold the boundary in place?", frames: [
-    ["A=[1,3],\\qquad B=[5,7]","All our blue examples lie to the left of the green ones. A vertical boundary between three and five can separate the groups. Would every such boundary be equally safe?"],
+    ["A=[1,3],\\qquad B=[5,7]","A support vector machine looks for a separating boundary with room to spare on both sides. Any cut between three and five separates these groups. Which cut leaves the largest safety margin?"],
     ["b=3.25,\\quad b-3=0.25","Move the boundary close to the blue side. The nearest blue dot now needs to shift only a quarter unit to reach it. The nearest green one has much more room."],
     ["m=\\min(b-3,5-b)","Slide the boundary toward the right. The blue clearance grows exactly as quickly as the green clearance shrinks. The smaller distance determines the margin."],
     ["b-3=5-b\\Rightarrow b=4","The two clearances meet at one. Moving either way would reduce one of them. A support vector machine looks for the separator with the largest margin."],
@@ -210,7 +210,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["\\frac{3+4.5}{2}=3.75","Move one support point inward. The best boundary follows it halfway. If a new point makes perfect separation too expensive, a soft margin can tolerate a violation at a cost."],
   ] },
   69: { title: "Can two distant points belong together?", frames: [
-    ["x=[0,1,2,3,4,9]","Let a point count neighbours at most one unit away, including itself. Require three points to make a dense neighbourhood. Does every observation qualify?"],
+    ["x=[0,1,2,3,4,9]","Clustering finds groups of nearby observations. Count every point within one unit, including the centre. Three or more make a dense neighbourhood. Can the isolated nine belong to one?"],
     ["N(1)=\\{0,1,2\\}","Centre the window on one. Three points fit, so one is a core point. Two and three can be cores too. Slide the window along to see the overlaps."],
     ["N(2)=\\{1,2,3\\},\\quad N(3)=\\{2,3,4\\}","Join core points within reach of each other. The chain now runs from one through two to three, although one and three cannot see each other directly."],
     ["N(0)=\\{0,1\\},\\qquad N(4)=\\{3,4\\}","The end points have too few neighbours to be cores. Each still lies inside a core neighbourhood. They join as border points but cannot extend the chain by themselves."],
@@ -218,7 +218,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["r=0.9\\Rightarrow |N(i)|=1","Shrink the radius by just a tenth. Every window now contains only its centre. The whole cluster disappears. The scale for measuring distance is part of the clustering decision."],
   ] },
   70: { title: "Can a model rank well and still mislead?", frames: [
-    ["5\\ \\text{folds of }2\\ \\text{rows}","Suppose we need probabilities we can check on new cases. Split ten development rows into five groups called folds. Train on four groups. Who is allowed to receive a prediction for this check?"],
+    ["5\\ \\text{folds of }2\\ \\text{rows}","Cross-validation tests a model on different held-out portions of the data. Split these ten rows into five pairs. Fit on four pairs and predict the remaining pair. How can every row get a prediction like that?"],
     ["8\\ \\text{fit},\\quad 2\\ \\text{held out}","Predict the two rows left out. Record the predictions. Then start again, including the preprocessing, with another group left out. The test set stays sealed."],
     ["5(2)=10","Now every row has a prediction from a fit that excluded it. We can compare procedures without depending on a single split. Examine the actual probabilities from one candidate."],
     ["p=0.8,\\qquad \\text{observed}=3/5","It gave five rows probability point eight. If this forecast were reliable we would expect about four positives on average in groups of five. Here we see only three."],
