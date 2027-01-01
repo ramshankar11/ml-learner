@@ -116,15 +116,15 @@ export function CourseView() {
       {PHASE_GROUPS.map(group=>{
         const steps=group.steps.filter(matches);
         if(!steps.length)return null;
-        return <details key={group.id} open={!!query || group.id===step.phase} className="border-b border-[#233649] pb-3">
-          <summary className="cursor-pointer text-[#b7d9ff] font-medium">{group.title}</summary>
+        return <section key={group.id} className="border-b border-[#233649] pb-3">
+          <h3 className="text-[#b7d9ff] font-medium">{group.title}</h3>
           {steps.map(s=><button key={s.key} aria-current={s===step?'step':undefined} onClick={()=>go(s)}
             className="w-full p-3 rounded-lg text-left flex gap-3 items-center text-sm hover:bg-[#17273b] aria-current:bg-[#192e44]">
             <span className="text-[#97b3cc] tabular-nums shrink-0">{s.kind==='intro'?'Intro '+(s.index+1):s.after}</span>
             {headingFor(s)}
             {course.studied.includes(s.key)&&<Check aria-label="Completed" size={16} className="shrink-0 ml-auto text-[#8ddac5]"/>}
           </button>)}
-        </details>;
+        </section>;
       })}
       {!READINGS.some(matches)&&<p>No matching lessons.</p>}
     </Overlay>}

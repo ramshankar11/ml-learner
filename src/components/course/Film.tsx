@@ -1,6 +1,6 @@
 import { useMemo, useEffect, useRef, useState } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
-import { chapters, lessonTrack, recapTrack, visualLessons } from '../../data/lessonTrack';
+import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { chapters, lessonTrack, restorePosition, recapTrack, visualLessons } from '../../data/lessonTrack';
 import { GuidedBoard, companionScene } from './GuidedBoard';
 import { spoken } from './Speech';
 function speechAvailable(){
@@ -68,11 +68,16 @@ type PlayerProps={
 export function FilmPlayer({code,recall=false,practice=false,previous,onNext,finish}:PlayerProps) {
   const frames=useMemo(()=>recall?recapTrack(code,practice):lessonTrack(code),[code,recall,practice]);
   const parts=useMemo(()=>chapters(frames),[frames]);
-  const bookmark='atlas-lesson-playback-v2-'+code;
+  const bookmark='atlas-lesson-playback-v3-'+code;
   const [index,setIndex]=useState(0);
   const [running,setRunning]=useState(false);
   const [ended,setEnded]=useState(false);
-  const [speed,setSpeed]=useState(1);
+  const [speed,setSpeed]=useState(()=>{
+    try{
+      const value=Number(localStorage.getItem('atlas-speed'));
+      return [.75,1,1.25,1.5].includes(value)?value:1;
+    }catch{return 1;}
+  });
   const [sound,setSound]=useState(()=>{
     try { return speechAvailable() && localStorage.getItem('atlas-muted')!=='true'; }
     catch { return speechAvailable(); }
@@ -84,14 +89,18 @@ export function FilmPlayer({code,recall=false,practice=false,previous,onNext,fin
   useEffect(()=>{
     if(recall)return;
     try{
-      // Keep old bookmarks at the same worked step when the new opening is added.
-      const id=Number(code.split('-')[1]);
       const saved=localStorage.getItem(bookmark);
-      const old=saved===null?Number(localStorage.getItem('atlas-lesson-playback-'+code)):0;
-      const value=old>0?old+(code.startsWith('lesson-')?visualLessons[id]?.frames.length??0:0):Number(saved);
+      let value=Number(saved);
+      if(saved===null){
+        const previous=localStorage.getItem('atlas-lesson-playback-v2-'+code);
+        const old=Number(previous??localStorage.getItem('atlas-lesson-playback-'+code));
+        const opening=code.startsWith('lesson-')?visualLessons[Number(code.split('-')[1])]:undefined;
+        const position=old+(previous===null&&old>0?(opening?.frames.length??0):0);
+        value=restorePosition(frames,position);
+      }
       if(Number.isInteger(value)&&value>0&&value<frames.length)setIndex(value);
     }catch{/* private mode */}
-  },[bookmark,code,recall,frames.length]);
+  },[bookmark,code,recall,frames]);
   useEffect(()=>{
     if(!recall && index>0){
       try{localStorage.setItem(bookmark,String(index));}catch{/* private mode */}
@@ -143,14 +152,10 @@ export function FilmPlayer({code,recall=false,practice=false,previous,onNext,fin
   }
 
   const muted=!sound||failed;
-  const playLabel=running?'Pause':ended?'Replay':index?'Play from here':recall?'Play answer':'Play';
+  const playLabel=running?'Pause':ended?'Replay':index?'Resume':recall?'Play answer':'Play';
   return <section className="film guided-film" ref={region} aria-label="Visual explanation">
     <div className="film-top">
-      <span>{recall||parts.length<2 ? part.title :
-        <span className="part-name"><span>{part.title}</span><ChevronDown size={15} aria-hidden/>
-        <select title={part.title} className="guided-chapters" aria-label="Jump to part" value={part.start} onChange={e=>seek(Number(e.target.value))}>
-          {parts.map(p=><option key={p.start} value={p.start}>{p.title}</option>)}
-        </select></span>}</span>
+      <span className="part-name">{part.title}</span>
       <span className="flex gap-3 items-center">{index+1} / {frames.length}
         {canExpand&&<button onClick={toggleFull} className="p-1 cursor-pointer" aria-label={full?'Exit full screen':'Full screen'}>
           {full?<Minimize2 size={17}/>:<Maximize2 size={17}/>}
@@ -166,12 +171,15 @@ export function FilmPlayer({code,recall=false,practice=false,previous,onNext,fin
       {parts.slice(1).map(p=><i key={p.start} style={{left:(p.start/(frames.length-1)*100)+'%'}}/>)}
     </div>}
     <div className="film-controls">
-      <button className="toggle-play" onClick={play} aria-label={playLabel}>
-        {running?<Pause/>:ended?<RotateCcw/>:<Play/>}<span>{running?'Pause':ended?'Replay':'Play'}</span>
+      <button className="toggle-play" data-resume={!running&&index>0&&!ended} onClick={play} aria-label={playLabel}>
+        {running?<Pause/>:ended?<RotateCcw/>:<Play/>}<span>{playLabel}</span>
       </button>
-      <select value={speed} onChange={e=>setSpeed(Number(e.target.value))} aria-label="Playback speed">
-        {[.75,1,1.25,1.5].map(s=><option key={s} value={s}>{s}×</option>)}
-      </select>
+      <button className="speed" aria-label={'Playback speed '+speed+'×'} title="Change playback speed" onClick={()=>{
+        const rates=[.75,1,1.25,1.5];
+        const rate=rates[(rates.indexOf(speed)+1)%rates.length];
+        setSpeed(rate);
+        try{localStorage.setItem('atlas-speed',String(rate));}catch{/* private mode */}
+      }}>{speed}×</button>
       {speechAvailable()&&<button aria-label={muted?'Enable narration':'Mute narration'} onClick={()=>{
         retry();setSound(muted);
         try{localStorage.setItem('atlas-muted',String(!muted));}catch{/* preferences are optional */}

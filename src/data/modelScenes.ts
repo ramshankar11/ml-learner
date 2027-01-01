@@ -85,7 +85,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["A=1,\\quad B=2,\\quad C=3","A category names a group. Giving A, B and C the numbers one, two and three also gives them equal spacing. Can a straight line on those inputs assign the scores three, five and one?"],
     ["f(2)=\\tfrac12(f(1)+f(3))=2","A straight line through the outside points forces the middle score to be two. Nothing about these categories requires that ordering. We accidentally built it into the input."],
     ["B\\longrightarrow[0,1,0]","Give each category its own switch. Only the middle switch is on for B. This is called one-hot encoding. Each switch controls a separate row of learned numbers."],
-    ["[0,1,0]E=[2,-1]","Zero silences the top and bottom rows. The middle row passes straight through. This vector of learned features is an embedding. The ID tells us where to look."],
+    ["[0,1,0]E=[2,-1]","Zero silences the top and bottom rows. The middle row passes straight through. This vector of learned features is an embedding. The category number, or ID, selects the row."],
     ["[2,-1]\\cdot[3,1]=5","The next rule multiplies the two features by three and one. The score is five. Which table entries will this one example teach us about?"],
     ["\\frac{\\partial s}{\\partial E_B}=[3,1]","Trace back the two multipliers. The middle row receives them. Each unselected row gets a zero from its switch. A later example of B will reuse what this row learned."],
   ] },
@@ -130,7 +130,7 @@ export const modelScenes:Record<number,LessonScene> = {
     ["\\|Av\\|^2=9v_1'^2+v_2'^2","In the turned input coordinates the squared components add to one. A unit of squared length contributes nine along the long axis but only one along the short axis. The gold direction maximises the output length."],
   ] },
   59: { title: "Where does the factor of two come from?", frames: [
-    ["z=\\sum_{i=1}^n w_i x_i","Initialisation sets the weights before training starts. Take independent weights with mean zero and equal variance, separate from inputs whose squares average one. As we add more inputs, what happens to the output scale?"],
+    ["z=\\sum_{i=1}^n w_i x_i","Initialisation sets the starting weights. Pick independent weights with mean zero and equal variance. The inputs are independent of them and their squares average one. What happens as we add inputs?"],
     ["E[z^2]=n\\,s^2","Square the sum. Diagonal tiles are individual squares. The other tiles contain products of different weights. Their averages vanish by independence and zero means. Each diagonal tile contributes the weight variance."],
     ["n=4,\\quad s^2=1/4\\Rightarrow E[z^2]=1","With four inputs, give each a quarter of the original mean square budget. This controls the size before the activation. Now pass a symmetric spread of scores through a rectifier."],
     ["E[\\max(0,z)^2]=\\tfrac12 E[z^2]","For every positive score there is an equally likely negative counterpart with the same square. The rectifier removes the negative contribution. Only half the mean square remains."],

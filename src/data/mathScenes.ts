@@ -73,7 +73,7 @@ export const mathScenes:Record<number,LessonScene> = {
     ["\\frac{u\\cdot v}{\\|u\\|\\|v\\|}=\\frac1{\\sqrt2}<1","This component is the cosine of the angle. A perfect directional match would score one. Normalising first makes stretching either arrow irrelevant."],
   ] },
   12: { title: "What happened to the grid?", frames: [
-    ["x=4[1,0]+2[0,1]","A matrix can tell us where each unit step lands after a transformation. The point here is four steps across and two up. If we move the unit arrows, what happens to those six steps?"],
+    ["x=4[1,0]+2[0,1]","A matrix is a grid of numbers. Here it tells us where each unit step lands after a transformation. The point here is four steps across and two up. If we move the unit arrows, what happens to those six steps?"],
     ["[1,0]\\longmapsto[2,1]","Every old horizontal unit now means two across and one up. Four copies take us to eight across and four up."],
     ["[0,1]\\longmapsto[0,3]","Each vertical unit becomes three units up. Our two vertical steps now supply another six. Where should we end up?"],
     ["4[2,1]+2[0,3]=[8,10]","Follow the slanted grid. We still took four steps in the first direction and two in the second. Their new meanings determine the final point."],
@@ -185,7 +185,7 @@ export const mathScenes:Record<number,LessonScene> = {
     ["Z=(\\bar X-1)/(1/\\sqrt n)","Zoom in by measuring distances in units of the new spread. For large samples the central pattern approaches a normal bell, although each original reading still has only two possible values."],
   ] },
   31: { title: "What decides the sign of correlation?", frames: [
-    ["(1,6),\\ (2,4),\\ (3,2)","Covariance tracks whether two values tend to rise together. Correlation puts that relationship on a common scale. As we move right across these pairs, the height falls. Can the relationship be negative when all the numbers are positive?"],
+    ["(1,6),\\ (2,4),\\ (3,2)","Covariance tracks whether two values tend to rise together. Correlation puts this on a common scale. Here the height falls as we move right. Can positive numbers have a negative correlation?"],
     ["\\bar x=2,\\quad\\bar y=4","Draw axes through the two means. From this new centre the first observation is one left and two above. Its deviations have opposite signs."],
     ["(-1)(2)=-2\\quad(1)(-2)=-2","The last observation lies in the opposite corner. Again the signs disagree. Each rectangle contributes its area with a negative sign."],
     ["\\operatorname{cov}(X,Y)=(-2+0-2)/3=-4/3","Average these products over the entire list. That gives covariance. If the vertical scale were stretched, these rectangles would grow without changing the relationship."],
@@ -231,7 +231,7 @@ export const mathScenes:Record<number,LessonScene> = {
     ["q=(1/2,1/2)\\quad-\\log_2(1/2)=1","A model that expects a tie pays one bit of surprise for either outcome. Each of the four slots pays one. The average is one bit."],
     ["-\\log_2(3/4)\\approx0.415","Change the forecast to match the source. Each A now costs less than half a bit. Does this gain survive when we charge for the rarer outcome?"],
     ["H(p)\\approx\\frac{3(0.415)+2}{4}\\approx0.811","The rare B now costs two bits. Three small savings outweigh that extra cost. The heights came from the forecast. The number of each kind of slot came from reality."],
-    ["D_{\\rm KL}(p\\Vert q)\\approx 1-0.811=0.189","Compare the average using the original forecast, called cross-entropy, with the average using truth itself. The extra cost is the KL divergence, measured here in bits per outcome."],
+    ["D_{\\rm KL}(p\\Vert q)\\approx 1-0.811=0.189","Compare the average using the original forecast, called cross-entropy, with the average using truth itself. The extra bits per outcome are called Kullback–Leibler divergence, or KL for short."],
   ] },
   39: { title: "Can two fair bits share information?", frames: [
     ["P(Y=1)=1/2","Mutual information measures how much knowing one thing reduces uncertainty about another, on average. Four tickets say one and four say zero. Could knowing a ticket’s group help predict its number?"],

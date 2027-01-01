@@ -6,6 +6,7 @@ A no-code learning path for understanding the mathematics, mechanisms, and pract
 
 Open [Intuition Atlas](https://ramshankar11.github.io/ml-learner/). The player takes you through seven introductions and 132 lessons. The first slide explains the idea in the title using the picture. Follow the changing diagram, calculation and caption together.
 
+- Return to the same browser to pick up at your saved slide. Tap **Resume** in the middle of a lesson. Tap the speed number to change the pace.
 - Use **Next** to move one step at a time or **Play** for timed playback. Narration uses the browser’s English voice when available.
 - The final frame leads to **Next lesson**. Use **Finish** on the last lesson. There is no separate reading, assessment or practice route.
 - **Course outline** finds a topic by number or wording. Only advancing from the final frame marks a lesson as completed. If you skip ahead, the finish screen can take you to the first unfinished lesson.
@@ -23,7 +24,7 @@ The [diagram plans](src/components/course/visuals/Companion.tsx) cover later par
 
 [Visual lessons](src/data/visualLessons.ts) pairs each reading with a question, a diagram or worked comparison and an interpretation. The first argument to `show` is the one-based paragraph number after which the example appears. Heading pairs specify the paragraph where a new section begins. When editing a lesson, check those positions and verify that the numbers in the [figure](src/components/course/Figure.tsx) agree with the surrounding calculation. Search includes questions and headings.
 
-The old workshops, reference views and quizzes remain in the source tree for historical context. The [curriculum audit](docs/curriculum-audit.md) documents earlier revisions.
+The [worked examples](src/data/inlineLessons.ts) bring the workshop topics, proof sketches, model comparison, projects and modern AI connections into the normal slide sequence. Each frame needs a matching [drawing](src/components/course/visuals/inline.tsx). Keep the source key for the coverage tests. The older standalone views, coding exercises and quizzes remain in the source tree for historical context. The [curriculum audit](docs/curriculum-audit.md) documents earlier revisions.
 
 ## Curriculum (132 lessons; 18 phases)
 
@@ -60,4 +61,4 @@ npm test
 npm run build
 ```
 
-The repository's existing GitHub Pages workflow deploys from main. Lesson IDs 1–56 and the existing local-storage progress key are preserved. New lessons have their own guide, numerical experiment and practice activity. Guide/graph coverage, formula rendering, UI static rendering and numerical experiment tests run with the original math test suite.
+The repository's existing GitHub Pages workflow deploys from main. Lesson IDs 1–56 and the existing local-storage progress key are preserved. New teaching belongs in the visual player. Guide/graph coverage, formula rendering, UI static rendering and numerical experiment tests run with the original math test suite.

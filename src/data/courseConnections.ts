@@ -1,3 +1,4 @@
+import { examples } from './inlineLessons';
 import { explanations } from './explanations';
 import { films } from './films';
 import { introductions, visualLessons } from './visualLessons';
@@ -179,7 +180,8 @@ export function matchesReading(s: CourseStep, query: string) {
   const figure=figureFor(s);
   const work=workings[s.key];
   const guide=explanations[s.key];
-  return [guide?.question,guide?.application,...(guide?.steps??[]),...(films[s.key]?.frames.flat() ?? []), work?.title, work?.conclusion, ...(work?.rows.flat() ?? []), figure?.question, figure?.insight, ...(figure?.headings.map(([,title])=>title) ?? []), headingFor(s), s.title, s.key, ...readingText(s)].join(' ').replaceAll('\\%', '%').replaceAll('$', '').toLowerCase().includes(q);
+  const inside=examples.filter(item=>item.lesson===s.after).flatMap(e=>[e.title,...e.frames.flat()]);
+  return [...inside,guide?.question,guide?.application,...(guide?.steps??[]),...(films[s.key]?.frames.flat() ?? []), work?.title, work?.conclusion, ...(work?.rows.flat() ?? []), figure?.question, figure?.insight, ...(figure?.headings.map(([,title])=>title) ?? []), headingFor(s), s.title, s.key, ...readingText(s)].join(' ').replaceAll('\\%', '%').replaceAll('$', '').toLowerCase().includes(q);
 }
 
 // Old workshop and lab links belong to the lesson that introduced them.

@@ -174,7 +174,7 @@ export const derivations:Record<string,Derivation> = {
       ["batch0","Z=XW+b\\quad G_{rj}=\\frac{\\partial L}{\\partial Z_{rj}}","A batch reuses the same weight on many examples. Each row supplies another path to the same loss. G records the slope returning to each score after accounting for the activation."],
       ["batch1","\\frac{\\partial L}{\\partial W_{ij}}=\\sum_r X_{ri}G_{rj}","Focus on one weight. Its input is the highlighted feature in each row. Multiply each input by its returning slope, then add the rows. Here we get one times zero plus three times one."],
       ["batch2","\\nabla_W L=X^\\top G","This is a dot product between two columns. Our ordinary multiplication rule wants a row followed by a column. Turn the input column into a row by transposing X. Every weight now gets its own dot product."],
-      ["batch3","\\nabla_b L=\\sum_r G_{r,:}\\qquad\\nabla_X L=GW^\\top","The bias has multiplier one, so its messages just add. To continue to an input, combine the returning messages using the weights connected to that input. That is why the transpose moves to W. Any averaging already in G stays there."],
+      ["batch3","\\nabla_b L=\\sum_r G_{r,:}\\qquad\\nabla_X L=GW^\\top","The bias adds its slopes across rows. For an input, multiply each returning slope by its connecting weight and add. Transposing W lines up those pairs. Keep any averaging already in G."],
     ] },
   ] },
   'lesson-82': { covered: 11, scenes: [

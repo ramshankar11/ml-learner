@@ -51,7 +51,7 @@ export const CHAPTERS: Record<number, string[]> = {
     "This lets us replace long products of positive numbers with sums. Later we will multiply probabilities that can be extremely small. Adding their logs is usually safer.",
     "The notation ln means log with base e. The notation exp(x) is another way to write the power of e with exponent x. Since $e^0=1$, we have $\\ln 1=0$. For $0<p<1$ the natural log is negative. Read this as “p is greater than zero and less than one”. Zero itself has no finite logarithm.",
     "To compute a base-two logarithm using natural logs, set $2^x=y$. Taking the natural log gives $x\\ln2=\\ln y$, hence $x=\\ln y/\\ln2$. A change of base simply changes the unit in which we count growth.",
-    "If a model assigns probability $1/8$ to the correct answer, $-\\log_2(1/8)=3$. At probability $1/2$ the cost falls to 1. The minus sign turns a negative logarithm into a positive cost. As the probability approaches zero the cost keeps increasing. That sensitivity to confidently wrong predictions will be important when we choose a loss.",
+    "Probability measures chance from zero to one. For a one-in-eight chance of the correct answer, $-\\log_2(1/8)=3$. At probability $1/2$ the cost falls to 1. The minus sign turns a negative logarithm into a positive cost. As the probability approaches zero the cost keeps increasing. That sensitivity to confidently wrong predictions will be important when we choose a loss.",
   ],
   5: [
     "When the same operation applies to many observations, writing every term hides the pattern. Let $x_1=2$, $x_2=5$ and $x_3=3$. The subscript i in $x_i$ is an address in this list. The superscript in $x_i^2$ says to square the selected value.",
@@ -95,7 +95,7 @@ export const CHAPTERS: Record<number, string[]> = {
     "The standard coordinate directions are convenient, but any independent pair in the plane works. Try $u=[1,1]$ and $v=[1,-1]$. To express $[3, 1]$ as $au+bv$, match one coordinate at a time.",
     "$a+b=3,\\qquad a-b=1$",
     "Adding cancels b and leaves $2a=4$. Thus $a = 2$ and substituting into the first equation gives $b = 1$. Checking, $2[1,1]+[1,-1]=[3,1]$.",
-    "What guarantees that these coefficients are unique? If another pair gave the same vector, subtracting the two representations would give zero.",
+    "Could different multipliers, called coefficients, reach the same point? If another pair gave the same vector, subtracting the two representations would give zero.",
     "For independent directions the only way to make zero is for both coefficient differences to be zero. With dependent directions, many settings can produce the same output. That is a real ambiguity when trying to learn weights from data.",
   ],
   9: [
@@ -139,7 +139,7 @@ export const CHAPTERS: Record<number, string[]> = {
     "Read across each row. The first gives $2(4)+0(2)=8$ and the second gives $1(4)+3(2)=10$. Read down the first column instead and you see what happens to the basis vector $[1, 0]$. The second column shows where $[0, 1]$ goes.",
     "This column interpretation lets us reconstruct the entire calculation without memorising the row rule. The input $[4, 2]$ is four copies of $[1, 0]$ plus two copies of $[0, 1]$.",
     "Their outputs are $[2, 1]$ and $[0, 3]$. Combining the outputs gives $4[2,1]+2[0,3]=[8,10]$. Each column says how a one-unit change in one feature affects every output.",
-    "A matrix preserves addition and scaling. For example, doubling the input doubles every output because every term in a dot product doubles. This is what makes its action linear. Adding a fixed bias afterwards gives an affine transformation, often called a linear layer in ML.",
+    "A matrix preserves addition and scaling. For example, doubling the input doubles every output because every term in a dot product doubles. This is what makes its action linear. Adding a fixed bias afterwards gives an affine transformation, often called a linear layer in machine learning.",
     "A quick way to detect a nonzero bias is to try the zero vector. A matrix alone must send it to zero. For $f(x)=Ax+b$ it goes to b. In fact $f(2x)=2Ax+b$, but $2f(x)=2Ax+2b$. We added the bias only once when evaluating the doubled input. That explains the difference between linear and affine.",
   ],
   13: [
@@ -164,7 +164,7 @@ export const CHAPTERS: Record<number, string[]> = {
     "Transposing a product reverses the order, $(AB)^T=B^TA^T$. Entry i, j on the left is entry j, i of AB. Its sum uses row j of A and column i of B. Those become column j of the transposed A and row i of the transposed B, which is exactly the product on the right.",
   ],
   15: [
-    "A scalar needs no index. A vector needs one, a matrix two. A tensor in ML extends this idea to any number of axes. The shape tells us how many choices each index has.",
+    "One number, a scalar, needs no index. A vector needs one and a matrix two. A tensor can have any number of axes. The shape tells us how many choices each index has.",
     "Suppose five examples each contain four positions and each position has three features. A tensor of shape $[5, 4, 3]$ stores $5\\times4\\times3=60$ numbers. One choice on the first axis selects a whole 4 by 3 matrix. Selecting a position as well gives a vector of length three.",
     "A batch of colour images often has four axes for example, height, width and colour channel. Flattening preserves the values but can hide which entries are neighbours. Here rank means number of axes. Matrix rank has a different meaning.",
     "Consider the same 60 values in a new shape, $[20, 3]$. If each group of three stays together, the first axis now counts all positions across all examples.",
@@ -205,7 +205,7 @@ export const CHAPTERS: Record<number, string[]> = {
     "To find such directions without guessing, move both sides of $Av=\\lambda v$ together. Since $Iv=v$, this gives $(A-\\lambda I)v=0$. If this matrix had an inverse, the only answer would be zero. We require a nonzero direction, so its determinant must vanish.",
     "$\\det(A-\\lambda I)=(2-\\lambda)^2-1=0$",
     "This gives $2-\\lambda=1$ or $-1$, so the only possible eigenvalues here are 1 and 3. At 3 the first equation is $-x+y=0$, which gives $y = x$. At 1 we obtain $x+y=0$. That derives both diagonal directions we used above.",
-    "A real matrix need not have a full basis of real eigenvectors. For example, a quarter turn in the plane sends every nonzero vector off its original line. Real symmetric matrices have a particularly useful guarantee of perpendicular eigenvectors. We’ll use that fact when we study covariance.",
+    "A real matrix need not have a full basis of real eigenvectors. For example, a quarter turn in the plane sends every nonzero vector off its original line. A real symmetric matrix mirrors across its diagonal. We can always choose its eigenvectors to form a basis of perpendicular arrows.",
   ],
   20: [
     "On a straight line, any two distinct points give the same slope. On $f(x)=x^2$, moving from 2 to 3 gives a slope of 5, while moving from 2 to 2.1 gives 4.1. What does the slope mean at 2 itself?",
@@ -238,7 +238,7 @@ export const CHAPTERS: Record<number, string[]> = {
     "The intermediate rates multiply because one change feeds the next. This is the chain rule. For a product of two changing quantities the changes occur side by side. Let Δ (delta) mean a change. Expanding $(a+\\Delta a)(b+\\Delta b)$ gives two first-order changes, $b\\Delta a$ and $a\\Delta b$, plus a much smaller product of changes.",
     "That gives the product rule $(ab)'=a'b+ab'$. For $a=b=x$ we recover $x+x=2x$. The same derivative can be reached by following different descriptions of the calculation.",
     "For example, let $a=x^2$ and $b=x+1$. Both factors change when x moves. At $x = 2$ their values are 4 and 3, with slopes 4 and 1. Holding the second factor fixed contributes $4(3)=12$. Holding the first fixed contributes $4(1)=4$. Together the slope is 16. Expanding to $x^3+x^2$ gives the same result, $3(2^2)+2(2)$.",
-    "For the earlier composition we multiplied 8 by 3 because the same change passed through two successive functions. For the product we added two contributions because the input affected the result through two routes. A network can contain both arrangements. This distinction is the basis of backpropagation.",
+    "For the earlier composition we multiplied 8 by 3 because the same change passed through two successive functions. For the product we added two contributions because the input affected the result through two routes. A network can contain both arrangements. Tracing these effects backwards from a loss to each weight is called backpropagation.",
   ],
   23: [
     "A derivative extracts a rate from a total. Integration goes the other way. If a quantity grows by 3 units per second for 2 seconds, its increase is 6. With a varying rate, divide time into intervals, multiply the rate in each by its duration and add.",
@@ -323,7 +323,7 @@ export const CHAPTERS: Record<number, string[]> = {
     "The sample mean sits as close as possible to the observed values in squared distance. That makes the average squared gap too small on average as an estimate of the population variance. Dividing the sum over all n gaps by $n-1$ corrects this bias for n greater than one.",
     "For those same three numbers, the sample estimate of variance is $8/(3-1)=4$. Its square root is 2. The sample-based score for 14 is now 1. Both answers are consistent. One describes these three reference values exactly and one estimates spread in the population that produced them.",
     "You can see what is lost by estimating the centre. If the first two deviations of three values are $-2$ and 0, the last must be 2. Once we have $n-1$ deviations, the final one is determined. After deriving the variance of a sample mean we’ll calculate the exact bias this creates.",
-    "For ML, fit the scaling values on training data and reuse them on new inputs. A constant column has zero spread and needs separate handling. Standardising changes centre and scale without making a skewed distribution bell-shaped. For a constant column the spread is zero. Drop the column or centre it and use a safe divisor of one. A constant training feature cannot explain differences between training rows.",
+    "In machine learning, fit the scaling values on training data and reuse them on new inputs. A constant column has zero spread and needs separate handling. Standardising changes centre and scale without making a skewed distribution bell-shaped. For a constant column the spread is zero. Drop the column or centre it and use a safe divisor of one. A constant training feature cannot explain differences between training rows.",
     "Consider two input features with typical spreads 100 and 0.1. A change of 100 in the first and 0.1 in the second represent equally typical shifts, yet the first contributes a million times as much to squared distance.",
     "After dividing each by its own spread, both contribute one. This is why scaling changes nearest-neighbour results and the shape of a loss surface. It is a modelling decision about which differences should matter.",
   ],
@@ -395,7 +395,7 @@ export const CHAPTERS: Record<number, string[]> = {
     "This is maximum likelihood estimation. In more complicated models we often minimise negative log-likelihood by gradient descent. Negating the expression turns the maximum we want into a minimum.",
     "For k successes in n independent trials, the log-likelihood is $k\\ln p+(n-k)\\ln(1-p)$. Differentiating the second log contributes a minus sign from the inner function $1-p$. At an interior maximum the two effects balance.",
     "$\\frac{k}{p}=\\frac{n-k}{1-p}$",
-    "Multiplying both sides by $p(1-p)$ gives $k-kp=np-kp$. Cancel the shared term to get $p=k/n$. The second derivative is $-k/p^2-(n-k)/(1-p)^2$, strictly negative in the interior for n positive. This verifies that the stationary point is a maximum. If every trial succeeds or every trial fails, the maximum lies at the boundary instead.",
+    "Multiplying both sides by $p(1-p)$ gives $k-kp=np-kp$. Cancel the shared term to get $p=k/n$. The second derivative is $-k/p^2-(n-k)/(1-p)^2$, negative between zero and one for positive n. So the point with zero slope is a maximum. If every trial succeeds or every trial fails, the maximum lies at the boundary instead.",
     "The probability of a particular sequence differs from the probability of the total count. Several sequences can have the same count. Their number multiplies the likelihood by a constant independent of p, so it does not change the maximising value.",
   ],
   36: [
@@ -797,7 +797,7 @@ export const CHAPTERS: Record<number, string[]> = {
   71: [
     "A dense layer gives every input position a separate weight. In an image, the same edge can appear almost anywhere. A convolutional layer reuses a small set of weights, a filter, at each position. A filter’s response is a dot product with a local patch.",
     "Slide $[-1, 1]$ along $[2, 2, 7, 7]$. The adjacent differences are $[0, 5, 0]$. Moving the change in brightness moves the response. The same two weights detected it wherever it occurred.",
-    "For an image the patch spans height, width and input channels. Each filter produces a map of responses. Training learns the filter values and adds gradient contributions from every place they were used. Most ML implementations apply filters without flipping them, technically cross-correlation.",
+    "For an image the patch spans height, width and input channels. Each filter produces a map of responses. Training learns the filter values and adds gradient contributions from every place they were used. Most machine learning systems slide filters without flipping them. This operation is called cross-correlation.",
     "For a two-dimensional version, use the filter $[-1, 1]$ in each of two rows. Place it over a patch with rows $[2, 7]$ and $[3, 6]$. Multiply matching entries and add.",
     "$-2+7-3+6=8$",
     "Both rows increase towards the right. Reversing their left and right columns gives $-8$. Adding 10 to every pixel leaves the answer unchanged because the filter weights sum to zero. This explains what the filter detects and which changes it ignores.",
@@ -985,7 +985,7 @@ export const CHAPTERS: Record<number, string[]> = {
     "$D_{\\rm KL}(q\\Vert p)=\\tfrac12(\\mu^2+\\sigma^2-1-\\ln\\sigma^2).$",
     "With the values above it is about 2.32 in natural log units. At mean zero and standard deviation one it vanishes.",
     "Why combine these particular terms? Bayes’ rule writes the joint density as either $p(x\\mid z)p(z)$ or $p(z\\mid x)p(x)$. Divide by $q(z\\mid x)$, take logs and average under q.",
-    "The expected log reconstruction probability minus the prior penalty equals $\\ln p(x)$ minus the nonnegative divergence from q to the true posterior. This lower bound on log evidence is called the ELBO. Maximising it gives the two training terms.",
+    "The expected log reconstruction probability minus the prior penalty equals $\\ln p(x)$ minus the nonnegative divergence from q to the true posterior. The evidence lower bound, or ELBO, is a score we can calculate. It cannot exceed the true log evidence.",
   ],
   91: [
     "A generative adversarial network (GAN) trains two models with competing objectives. A generator maps noise to proposed examples. A discriminator estimates whether an example came from real data or the generator.",

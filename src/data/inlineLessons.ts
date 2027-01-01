@@ -1,0 +1,257 @@
+// Fully narrated examples in the normal lesson sequence. Source keys identify
+// earlier activities for coverage checks, never a separate player destination.
+export const examples = [
+  {id:"math-1",source:"math-1",lesson:1,title:"Which inputs can two rules share?",frames:[
+    ["x\\in\\{1,2,3\\}","Imagine two functions that accept only certain inputs. To use the same input for both functions, read down its column."],
+    ["A=\\{1,2\\}","The first function accepts one and two. A set lists the distinct choices. Writing two twice would still give it just one place."],
+    ["B=\\{2,3\\},\\quad A\\cup B=\\{1,2,3\\}","The second accepts two and three. Every column now has at least one yes. This is the union, which means either rule can accept the input."],
+    ["A\\cap B=\\{2\\}","Only the middle column has two yeses. The intersection keeps exactly the inputs we can send to both functions."],
+  ]},
+  {id:"math-2",source:"math-2",lesson:3,title:"Can infinitely many additions fit inside two units?",frames:[
+    ["1,\\ \\tfrac12,\\ \\tfrac14,\\ldots","Starting at one, halve each amount to get the next. The list is a sequence. Adding its terms makes a series."],
+    ["1+\\tfrac12=1.5","The next piece covers half the distance left to two. How much room is there now?"],
+    ["1+\\tfrac12+\\tfrac14=1.75","Another half of the gap is filled. The remaining quarter is exactly the size of the piece we just added."],
+    ["S_n=2-2^{1-n}\\ \\longrightarrow\\ 2","Here n counts the pieces and S is their sum. The gap starts at one and halves with each extra piece. It can get as small as we like. That makes two the limit."],
+  ]},
+  {id:"math-4",source:"math-4",lesson:5,title:"When one example settles a claim",frames:[
+    ["x^2\\le 2x\\ ?","Suppose someone claims that squaring any positive whole number never gives more than doubling it. What would count as proof?"],
+    ["1^2=1,\\quad 2^2=4,\\quad 3^2=9","One squared is below two, and two squared equals four. A few successes can suggest a pattern. A claim about every input needs a reason covering them all."],
+    ["3^2=9>6=2(3)","The third column breaks the claim. One counterexample is enough to disprove it. Induction, by contrast, establishes a starting case and a reason every next case follows."],
+  ]},
+  {id:"math-3",source:"math-3",lesson:9,title:"What does a quarter turn preserve?",frames:[
+    ["\\sqrt{2^2+3^2}=\\sqrt{13}","The arrow goes two right and three up. Its length is the straight distance from the origin."],
+    ["(2,3)\\longmapsto(-3,2)","Turn it a quarter turn anticlockwise. Right becomes up and up becomes left. The two squared lengths still add to thirteen."],
+    ["(\\cos t,\\sin t)=\\frac{(-3,2)}{\\sqrt{13}}","Divide each coordinate by the length. The new tip lies on the unit circle. Its horizontal and vertical coordinates are called cosine and sine of the angle t from the positive horizontal axis."],
+  ]},
+  {id:"math-12",source:"math-12",lesson:17,title:"Why can a tiny measurement error matter?",frames:[
+    ["x+y=2","Compare two measurements side by side. Both tell us that the inputs add to two. Many pairs still fit."],
+    ["x+1.01y=2.01\\ \\text{or}\\ 2.02","A second instrument weights y just a little more. Its two readings differ by only one hundredth."],
+    ["0.01y=0.01\\ \\text{or}\\ 0.02","Subtract the first equation. Almost everything cancels. The small part that remains has to tell us all of y."],
+    ["y=1\\ \\text{or}\\ 2","Dividing by one hundredth magnifies the difference a hundredfold. The inverse exists, yet recovering the inputs is sensitive to small measurement errors. This is poor conditioning."],
+  ]},
+  {id:"math-5",source:"math-5",lesson:21,title:"How far can a tangent predict?",frames:[
+    ["f(2)=4,\\quad f'(2)=4","At two the height and the slope both happen to be four. A straight line uses that slope to estimate nearby heights."],
+    ["4+4(0.1)=4.4,\\quad 2.1^2=4.41","Move a tenth to the right. The tangent misses by one hundredth. Where did the missing piece come from?"],
+    ["(2+h)^2=4+4h+h^2","The missing term is the step squared. A full step misses by one. A Taylor approximation keeps successive powers of the step to describe more of the bend."],
+  ]},
+  {id:"proof-3",source:"proof-3",lesson:21,title:"Why compounding produces the exponential series",frames:[
+    ["(1+1/n)^n","Expand the product by picking either one or the fraction from each of the n factors. Picking no fractions gives one. Picking exactly one fraction gives n copies of one over n, also one."],
+    ["\\frac{n(n-1)}{2}","To pick two fractions, choose a first position and then a different one. Divide by two because picking the same pair in reverse order counts it twice."],
+    ["\\frac{n(n-1)}{2n^2}=\\frac{1-1/n}{2}","Each pair contributes one over n squared. See the pair contribution move towards a half as the number of factors grows."],
+    ["e=1+1+\\frac1{2!}+\\frac1{3!}+\\cdots","For k picks we divide by all their possible orders, called k factorial. Three picks have six orders. The terms approach one over each factorial, giving the familiar series for e."],
+  ]},
+  {id:"math-13",source:"math-13",lesson:23,title:"Can a rate tell us the next value?",frames:[
+    ["y(0)=2,\\quad \\frac{dy}{dt}=y","A differential equation can describe a changing quantity by giving its rate. Here the rate equals the current height. At time zero the height is two, so the rate is two per unit of time."],
+    ["2+0.5(2)=3","For half a unit of time, pretend that rate stays fixed. The estimated gain is one. This gives the next point on the line."],
+    ["3+0.5(3)=4.5","At the new height the rate is three. Recomputing it makes the next segment steeper. This is Euler’s approximation. Shorter steps let it respond sooner as the rate changes."],
+  ]},
+  {id:"math-6",source:"math-6",lesson:25,title:"Why keep one setting fixed?",frames:[
+    ["f(x,y)=xy=2(3)=6","At the starting point either input can change the product. To measure one effect, hold the other input fixed."],
+    ["\\frac{6.3-6}{0.1}=3","Increase only x by a tenth. The output gains three tenths because each extra unit of x is multiplied by three."],
+    ["\\frac{6.2-6}{0.1}=2","Reset x before moving y. The same step adds only two tenths. Together the two partial derivatives tell us which setting has more local influence."],
+  ]},
+  {id:"math-10",source:"math-10",lesson:27,title:"What if the best point is forbidden?",frames:[
+    ["L(w)=(w-3)^2","This bowl reaches zero at three. Now suppose a physical limit permits only settings between zero and two."],
+    ["0\\le w\\le 2,\\quad L(1)=4","Every point between two allowed settings is allowed too. That makes the interval convex. From one we can still reduce loss by moving right."],
+    ["L(2)=1,\\quad L'(2)=-2","At two the slope still points towards improvement, but the limit forbids moving farther. A constrained optimum can sit on a boundary even with a nonzero slope."],
+  ]},
+  {id:"math-9",source:"math-9",lesson:28,title:"How do we get a probability from a table?",frames:[
+    ["n=10","Each of ten observations has a group and a yes or no outcome. We’ll use P for probability. A chance of three in ten means three of these ten cases qualify."],
+    ["P(A\\cap\\mathrm{yes})=3/10","Three cases satisfy both conditions. A joint probability counts a single combination out of everyone."],
+    ["P(B\\cap\\mathrm{yes})=2/10","Two more yeses belong to B. No case belongs to both groups, so we can add the two counts without double counting."],
+    ["P(\\mathrm{yes})=(3+2)/10=0.5","The bottom margin gives the total for each outcome. That is why the probability after summing over groups is called a marginal probability."],
+  ]},
+  {id:"math-8",source:"math-8",lesson:29,title:"When should an average change?",frames:[
+    ["E[X\\mid A]=(1+3)/2=2","X is the error on a randomly chosen record. Each record is equally likely. Read the bar as “given”. Given group A, average its two errors, one and three."],
+    ["E[X\\mid B]=(5+7)/2=6","Given group B, we average five and seven instead. This group average is a conditional expectation. The letter E stands for the average we expect over many draws."],
+    ["E[X]=\\tfrac12(2)+\\tfrac12(6)=4","Both groups have two records, so each mean gets half the weight. For unequal groups, weight each mean by its group’s share."],
+  ]},
+  {id:"math-17",source:"math-17",lesson:30,title:"What does probability measure on a continuous line?",frames:[
+    ["P(0\\le X\\le 1)=1","A probability measure assigns each event a number from zero to one. The whole interval gets one. Here the draw is uniform, so the probability of an interval is its length."],
+    ["P(X<0.5)=0.5","The first half takes half the length. The two halves partition all possible draws, so their probabilities add to one."],
+    ["P(X<0.25)=0.25,\\quad P(X=0.25)=0","Halve the interval again. We can keep shrinking a band around a point until its probability is arbitrarily small. A single point has zero length even though the draw must land somewhere."],
+  ]},
+  {id:"proof-30",source:"proof-30",lesson:39,title:"Why do averages pile up near the middle?",frames:[
+    ["P(0\\text{ heads})=1/16","Independent events tell us nothing about one another. There is still a pattern in their total. Four fair tosses have sixteen equally likely orders. Only all tails gives zero heads."],
+    ["P(1)=4/16","One head can occupy any of four positions. A total closer to the middle already has more ways to happen."],
+    ["P(2)=\\frac{4\\cdot3}{2\\cdot16}=\\frac6{16}","Pick two positions for heads. Four choices then three gives twelve, but exchanging their order counts each pair twice. That leaves six pairs."],
+    ["P(3)=4/16","Three heads means just one tail. Moving that tail through the four positions explains why the two sides mirror each other."],
+    ["P(4)=1/16","Only all heads reaches the other extreme. Divide each count by four to get the fraction of heads. The heights stay the same. How can we check the shape as the number of tosses grows?"],
+  ]},
+  {id:"proof-30-continued",source:"proof-30",lesson:39,title:"What survives averaging many independent draws?",frames:[
+    ["P(Y=1)=P(Y=-1)=\\tfrac12","Give a head the value one and a tail minus one. The two arrows show equally likely turns in opposite directions. Their average height is zero. How could we track the whole distribution?"],
+    ["\\phi(t)=(E[\\cos(tY)],E[\\sin(tY)])","Turn by the draw Y times a chosen amount t. Average the horizontal and vertical coordinates separately. This pair, tracked for every t, is called the characteristic function."],
+    ["\\frac{2\\cos(2t)+2}{4}=\\cos^2t","The gold arrow adds two upward turns. Two opposite turns would cancel. Averaging the horizontal positions for all four possible pairs gives the square of the original mean cosine."],
+    ["\\cos(1/\\sqrt n)^n\\approx(1-1/(2n))^n","Each independent turn adds a factor of cosine. To keep the sum’s variance at one, divide each turn by the square root of n. Near zero, cosine is close to one minus half the angle squared."],
+    ["(1-1/(2n))^n\\to e^{-1/2}\\approx0.607","The bars approach the average arrow of a standard normal draw at this angle. Checking all angles identifies the distribution. That is the idea behind the bell curve limit for these tosses."],
+  ]},
+  {id:"math-16",source:"math-16",lesson:41,title:"Why more independent tests help",frames:[
+    ["2e^{-2n(0.1)^2}","Fix the model before testing. At fifty independent test cases, the graph puts a loose upper limit on the chance of missing the true error by ten percentage points or more."],
+    ["n=100:\\quad 2e^{-2}\\approx0.271","At one hundred cases, the formula gives an upper limit of about twenty-seven percent. The actual chance can be smaller. The vertical coordinate is that limit."],
+    ["n=200:\\quad 2e^{-4}\\approx0.037","Twice the cases make that ceiling much lower. Choosing a model after seeing the test results breaks the fixed-model assumption and can make the reported error too optimistic."],
+  ]},
+  {id:"proof-36",source:"proof-36",lesson:41,title:"Where does the exponential bound come from?",frames:[
+    ["0\\le X\\le1\\ \\Rightarrow\\ X^2\\le X","Let X be a loss between zero and one. Its mean is m. Squaring each loss can only keep or reduce it. So its average square is at most m. At a mean of one tenth the variance is at most nine hundredths."],
+    ["\\operatorname{Var}(X)\\le m-m^2\\le1/4","Variance subtracts the squared mean from the average square. The curve reaches its highest point at one half. Even if we change the weights assigned to outcomes, this ceiling still holds."],
+    ["m=0.9,\\quad m(1-m)=0.09","If the average is nine tenths the ceiling is again nine hundredths. The important point is that no choice of probabilities can push this curve above one quarter."],
+  ]},
+  {id:"proof-36-weights",source:"proof-36",lesson:41,title:"Why turn the losses into exponentials?",frames:[
+    ["X\\in\\{0,1\\},\\quad m=0.5","Take equally likely losses of zero and one. Give the larger loss extra weight. That makes unusually high test averages easier to detect."],
+    ["F(t)=\\ln E[e^{tX}]","The number t controls this extra weight. An outcome with loss one gets a multiplier of e to the power t. A zero loss keeps a multiplier of one. F tracks the log of the average multiplier."],
+    ["F'(t)=\\frac{E[Xe^{tX}]}{E[e^{tX}]}","The derivative of a log divides by the original quantity. The result is a weighted mean. When t is the log of three, the loss of one has three times the weight and the mean is three quarters."],
+    ["F''(t)=E_t[X^2]-E_t[X]^2\\le1/4","Differentiate the fraction again. The result is the weighted average square minus the squared weighted average. That is the variance we just bounded. The little t marks the new weights."],
+  ]},
+  {id:"proof-36-continued",source:"proof-36",lesson:41,title:"How likely is a large test error?",frames:[
+    ["F(t)-tm\\le t^2/8","At zero the weights are equal and F starts with slope m. The slope can rise at most one quarter per unit. The area of that extra triangle is at most half of t times t over four."],
+    ["E[e^{t\\sum_i(X_i-m)}]\\le e^{nt^2/8}","Measure each loss relative to the mean. An exponential turns the sum of differences into a product. Independence lets us multiply their average bounds, giving n copies of the same factor."],
+    ["P(\\bar X-m\\ge d)\\le e^{nt^2/8-tnd}","If the average exceeds the mean by at least d, the sum is at least n times d. Divide the upper limit for the average exponential by the smallest exponential on that event. This bounds its probability."],
+    ["t=4d,\\quad 2e^{-2nd^2}","The curve shows the exponent for a hundred cases and a gap of one tenth. Its lowest point is at four tenths. Include equally large misses below the mean by applying the same bound to one minus the loss."],
+  ]},
+  {id:"math-11",source:"math-11",lesson:48,title:"What does a constraint change?",frames:[
+    ["x+y=5,\\quad C=x^2+y^2","A constraint limits the choices we can make. Think of splitting five units of checking time between two queues. Call the amounts x and y. For this example the cost is their sum of squares."],
+    ["C(2,3)=4+9=13","At two and three the cost is thirteen. Moving a little from the larger quantity to the smaller one saves more than it costs."],
+    ["2x=2y,\\quad x=y=2.5","At the bottom both rates match. The shared rate is the Lagrange multiplier here. It accounts for the requirement that every gain on one side costs the same amount on the other."],
+  ]},
+  {id:"proof-19",source:"proof-19",lesson:49,title:"Why do the principal directions meet at right angles?",frames:[
+    ["C=\\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}","A covariance matrix is symmetric because comparing features in either order gives the same result. This one triples the rising diagonal. Which other direction can we use?"],
+    ["(1,1)\\cdot(-1,1)=0","The falling diagonal is perpendicular because the two products cancel. Call the first arrow u and the second w."],
+    ["u^TCw=(Cu)^Tw=3u^Tw=0","Symmetry lets us move the matrix across the dot product. Since u only stretches, multiplying w by C cannot give it a component along u."],
+    ["C(-1,1)^T=(-1,1)^T","Here the second arrow stays fixed. In more dimensions we can repeat the search inside the perpendicular space. This gives principal component analysis separate axes for recording variation."],
+  ]},
+  {id:"math-7",source:"math-7",lesson:53,title:"How do two examples share a weight?",frames:[
+    ["z_r=wx_r+b","A batch is a group processed together. Example one sends one through this weight. Example two sends three through the same weight. The small r identifies the example."],
+    ["G_1=0,\\quad G_2=1","For each score, G tells us how fast the loss would change if that score rose a little. Here only the second score affects the loss locally."],
+    ["\\frac{\\partial L}{\\partial w}=1(0)+3(1)=3","Changing the weight changes each score in proportion to its input. Multiply the input by the slope coming back for that example and add the results."],
+    ["\\frac{\\partial L}{\\partial b}=0+1=1","The bias is added once to every score. Its slope simply adds the returning slopes. Repeating the first calculation for all weights gives a table of slopes with the same shape as the weights."],
+  ]},
+  {id:"math-15",source:"math-15",lesson:79,title:"How can a dot product recognise a repeating pattern?",frames:[
+    ["x=[2,1,-2,-1]","Read these four measurements in order. Imagine the sequence repeats. Frequency counts repeats per unit. Here we want one repeat every four positions."],
+    ["x\\cdot c=4,\\quad c\\cdot c=2","The cosine row records the horizontal position of an arrow making four quarter turns, starting at the right. Divide the dot product by its squared length. The signal contains two copies of this row."],
+    ["x\\cdot s=2,\\quad s\\cdot s=2","The sine row records vertical position. Its dot product divided by its squared length gives one copy. It captures the part the cosine row missed."],
+    ["x=2c+s","Add twice the cosine row to the sine row, column by column. We recover the signal. Fourier analysis repeats this idea across different frequencies to find patterns inside a sequence."],
+  ]},
+  {id:"math-14",source:"math-14",lesson:92,title:"How does random motion accumulate?",frames:[
+    ["X_0=0,\\quad X_1=\\pm1","A stochastic process is a sequence of quantities that depend on chance. Start at zero and step left or right with equal probability. Each column will be a possible path."],
+    ["X_2=X_1+\\varepsilon_2","The second step is independent of the first. Each column now represents one of four equally likely pairs of steps. Add the rows to find the final positions."],
+    ["P(X_2=0)=2/4","Two paths return to zero. The next position depends on where we are now and a fresh random step. When earlier positions add no extra information given the present, we call this the Markov property."],
+  ]},
+  {id:"math-18",source:"math-18",lesson:93,title:"Why does noise scale with the square root of time?",frames:[
+    ["\\Delta X=v h+\\sqrt h\\,Z","A stochastic differential equation describes tiny changes with a predictable part and a random part. Here v is the steady rate, h is elapsed time and Z is fresh noise of mean zero and variance one."],
+    ["h=\\tfrac14,\\quad4(\\sqrt h)^2=1","For four equal steps, each random push has half the amplitude. That gives one quarter of the variance each. Independent variances add back to one."],
+    ["4h^2=\\tfrac14","If we multiplied noise by the time step itself, the spread would disappear as we took finer steps. The square root keeps the same overall variance while the steady movement still adds up to v."],
+  ]},
+  {id:"project-1",source:"project-1",lesson:46,title:"How one sale changes a price prediction",frames:[
+    ["z=(120-100)/20=1","A house of size 120 sold for eight price units. Training houses had average size 100 and standard deviation twenty. This house is one such step above average."],
+    ["\\hat y=2(1)+4=6","Start with a weight of two and a bias of four. We predicted six, two below the sale price. The squared error is four."],
+    ["2(6-8)=-4,\\quad 0.1(-4)=-0.4","The slope for the bias is twice the error. The weight gets that slope times the scaled input, which is one. Subtracting a negative step adds four tenths to each setting."],
+    ["2.4(1)+4.4=6.8","Use both new settings together. The prediction moves closer to eight. The input stays the same because training examples alone determine the scale."],
+    ["(6.8-8)^2=1.44","The loss has fallen on this house. To see whether the rule helps on new houses, compare it with always predicting the training mean price on the same unseen homes."],
+  ]},
+  {id:"project-2",source:"project-2",lesson:48,title:"When does a message go to spam?",frames:[
+    ["p=\\frac1{1+e^0}=0.5","A message is spam, so its target is one. With weight and bias both zero the score is zero. The sigmoid converts that score to a probability of one half."],
+    ["w=0.2,\\ b=0.1,\\quad p\\approx0.622","For input two, the weight slope is the probability error times two, or minus one. The bias slope is minus a half. A step of one fifth gives the new settings. The new score is half and its probability about 62 percent."],
+    ["0.622>0.5","With the first cutoff we send this message to spam. Look where the end of the probability bar sits relative to the cutoff."],
+    ["0.622<0.8","Raising the cutoff leaves the very same message in the inbox. Count both missed spam and genuine mail lost on validation examples before choosing a cutoff."],
+  ]},
+  {id:"project-3",source:"project-3",lesson:69,title:"How moving the centres changes a group",frames:[
+    ["x=[1,3,8,12]","Four customers have different weekly order counts. We want two groups based on those counts. Start with centres at one and eight."],
+    ["0^2+2^2+0^2+4^2=20","Assign each customer to the closer centre. Each column now gives a pair to subtract. Squaring and adding the gaps measures how spread out the two groups are."],
+    ["(1+3)/2=2,\\quad(8+12)/2=10","Move each centre to its group’s average. Now check every assignment again. All four customers stay in the same group."],
+    ["1+1+4+4=10","The cost halved even though membership stayed fixed. A new customer with six orders is four away from both centres, so we would need a consistent tie rule."],
+  ]},
+  {id:"project-4",source:"project-4",lesson:55,title:"Can a step cross the target and still help?",frames:[
+    ["h=\\max(0,1\\cdot2)=2,\\quad \\hat y=2h=4","Follow input two through the first weight, a positive-only activation and the second weight. The target is three. The prediction is one too high, so squared loss is one."],
+    ["g_b=2h=4,\\quad g_a=2b(2)=8","The slope of squared loss at the output is two. The first weight feels the extra multiplier b on the way back. The activation passes the slope unchanged because its input is positive."],
+    ["a'=1-0.05(8),\\quad b'=2-0.05(4)","Calculate both slopes before changing either weight. Subtract the steps to get a first weight of zero point six and a second weight of one point eight."],
+    ["(1.8(0.6)(2)-3)^2=0.7056","The new prediction is 2.16. It crossed the target, but it is closer. Had the first activation been strictly below zero before the cutoff, both slopes would have vanished on this example."],
+  ]},
+  {id:"project-5",source:"project-5",lesson:72,title:"Follow a patch from pixels to a decision",frames:[
+    ["I=\\begin{bmatrix}1&2&4\\\\2&1&0\\\\0&1&3\\end{bmatrix}","Each square is a pixel. Move a two by two window one position at a time. At each stop subtract the bottom right pixel from the top left."],
+    ["1-1=0,\\quad 2-0=2","The top two windows give zero and two. The second window responds more strongly because its top left corner is brighter than its bottom right."],
+    ["2-1=1,\\quad 1-3=-2","Move down one row. The final window gives a negative response because the brightness difference points the other way."],
+    ["\\max(0,2,1,0)=2","Replace negative responses by zero and keep only the maximum. The image meets a cutoff of two. The single surviving number no longer tells us where the strongest response occurred."],
+  ]},
+  {id:"project-10",source:"project-10",lesson:93,title:"What happens when the noise estimate is wrong?",frames:[
+    ["\\sqrt{0.64}=0.8,\\quad\\sqrt{0.36}=0.6","Start from three. Keeping 64 percent of signal variance means multiplying the signal by eight tenths. The other 36 percent supplies a noise multiplier of six tenths."],
+    ["0.8(3)+0.6(-1)=1.8","This draw of noise is minus one. The negative contribution pulls the total down from 2.4 to 1.8."],
+    ["1.8-0.6(-0.5)=2.1","Suppose the model predicts noise of minus a half. Removing that estimate adds only three tenths. The restored signal is still too low."],
+    ["2.1/0.8=2.625","Undo the original shrinkage by dividing. The recovered value misses three by 0.375. Dividing by a smaller signal multiplier would magnify the same remaining error even more."],
+  ]},
+  {id:"project-7",source:"project-7",lesson:102,title:"Should the agent wait for a reward?",frames:[
+    ["G_{\\rm stop}=3","Stopping ends the episode with three points. Waiting pays one now and four on the next step. To compare them, decide how much later points count today."],
+    ["G_{\\rm wait}=1+0.75(4)=4","Three quarters of four is three. Adding today’s point gives four, which beats stopping. At a discount of one half the choices tie."],
+    ["4-2=2","The old estimate for waiting was two. The observed return was four. The difference of two tells us how far off the estimate was on this run."],
+    ["2+0.5(4-2)=3","A learning rate of one half moves the estimate only halfway towards the new return. This limits how much one unusually good run can change the decision."],
+  ]},
+  {id:"project-9",source:"project-9",lesson:106,title:"Can a small update change every connection?",frames:[
+    ["A=\\begin{bmatrix}1\\\\2\\end{bmatrix},\\quad B=[1,-1]","Keep the original two by two identity matrix fixed. Make a correction from one column and one row. The two entries on screen are the multipliers in the column."],
+    ["1B=[1,-1]","Multiply each entry of the row by one. The first multiplier copies the whole row. One direction of change has reached both output coordinates."],
+    ["2B=[2,-2]","The second row doubles the first. Four entries change, but there is only one independent row direction. That is why this update has rank one."],
+    ["[2,1](I+AB)=[2,1]+[4,-4]=[6,-3]","The frozen path copies the input. The narrow path first produces four, then spreads it across the two outputs with opposite signs. Add both paths to get the adapted answer."],
+  ]},
+  {id:"project-8",source:"project-8",lesson:118,title:"What failed when evidence was missed?",frames:[
+    ["\\cos(q,A)=1","A question needs two facts, one in A and one in C. Passage A points in exactly the same direction as the question. It gets the highest possible cosine similarity."],
+    ["\\cos(q,B)=1/\\sqrt 2\\approx0.707","B points diagonally. It shares some meaning with the question but contains neither required fact. We have room for only two passages."],
+    ["\\cos(q,C)=0,\\quad \\mathrm{recall}=1/2","C ranks last. The search returned only one of the two facts. That is a retrieval miss. If the reply claims the second fact anyway, that is a separate failure to stay within the evidence."],
+  ]},
+  {id:"project-6",source:"project-6",lesson:131,title:"From two words to one training signal",frames:[
+    ["x=[0,1]","Give the two words one number each. Use those same numbers for queries, keys and values. Let the last word look at both positions."],
+    ["[1(0),1(1)]=[0,1]","The last word’s query is one. Multiply it by each key. With only one coordinate, dividing by the square root of the width changes nothing."],
+    ["o=\\frac{1(0)+e(1)}{1+e}\\approx0.731","Turn the scores into positive amounts and divide by their sum. Since the first value is zero and the second is one, the mixture equals the second share."],
+    ["\\frac{e^{0.731}}{e^{0.731}+1}\\approx0.675","Output weights one and zero give two new scores, 0.731 and zero. The first candidate is correct. Its probability is about 68 percent. How can a training signal change the earlier attention scores?"],
+  ]},
+  {id:"proof-82",source:"proof-82",lesson:131,title:"How does attention send a slope backwards?",frames:[
+    ["o=a_1v_1+a_2v_2","To isolate the effect, use two values, two and four. Suppose each extra unit of output adds one unit to the loss locally. Which score should increase to lower that loss?"],
+    ["o=0.5(2)+0.5(4)=3","Equal scores give equal shares. The output sits midway. Shifting weight towards the smaller value will bring that average down."],
+    ["\\frac{\\partial L}{\\partial v_j}=a_j","With the shares fixed, each value supplies half the output change. That explains the two equal slopes. Changing a score works differently because its gain takes share from the other value."],
+    ["\\frac{\\partial L}{\\partial s_j}=a_j(v_j-o)","Subtract the average from each value, then multiply by its share. The two slopes are minus a half and plus a half. Raising both scores equally leaves the mixture unchanged."],
+  ]},
+  {id:"compare-1",source:"compare-1",lesson:85,title:"Which model fits the question?",frames:[
+    ["\\hat y=wx+b","Before choosing a Transformer or another complex model, check the task. For a known numerical target, a line gives us a simple error to beat. Can a constant rate of change describe the observations?"],
+    ["P(\\mathrm{yes}\\mid x)","If the known answers are categories, a tree can split examples by questions and estimate the fraction of yeses at each leaf. Choose a cutoff using the costs of false alarms and misses."],
+    ["\\sum_i\\lVert x_i-c_i\\rVert^2","If we have no labels and want compact groups, k-means can minimise distance to assigned centres. Check whether the groups stay useful when the scale or starting centres change."],
+  ]},
+  {id:"bridge-diffusion",source:"bridge-diffusion",lesson:94,title:"Two ways to move from noise to data",frames:[
+    ["x=(1,1)","Begin at the same noisy point. Before interpreting a model’s output, ask what it was trained to predict."],
+    ["(1,1)-(0,1)=(1,0)","If the model estimates added noise of zero across and one up, subtracting that contribution moves us down. A diffusion update also accounts for how strongly the signal was scaled."],
+    ["(1,1)+0.5(2,0)=(2,1)","If the model predicts a velocity of two to the right, multiply by the time step and move right. Both methods can generate samples, but their outputs require different update rules."],
+  ]},
+  {id:"bridge-rag-search",source:"bridge-rag-search",lesson:115,title:"When a name matters more than a near match",frames:[
+    ["q=\\text{fee for plan 17}","Two passages discuss fees. A is about another plan. B explicitly names plan seventeen. How can we keep the exact number from being overlooked?"],
+    ["0.95>0.80","A search based on similar meaning alone ranks A first. The top match would give the model a fee for the wrong plan."],
+    ["\\mathrm{match}(17)=[0,1]","An exact search can check whether the plan number appears. Only B passes. This is a second source of evidence for ranking passages."],
+    ["(0.8+1)/2=0.9","Here we average two scores on the same scale. B now ranks first. Combining text matching and vector similarity is called hybrid search. We still have to verify the fee against B."],
+  ]},
+  {id:"bridge-rope-multimodal",source:"bridge-rope-multimodal",lesson:117,title:"Why position matters for image patches",frames:[
+    ["q=(1,0)","Three image patches may look identical but occupy different positions. To isolate position, give them the same starting arrow. For illustration, turn it one quarter turn for each step along a row."],
+    ["(1,0)\\cdot(0,1)=0","Adjacent patches now have a right angle between their arrows. The dot product records that difference even though the starting content was identical."],
+    ["(0,1)\\cdot(-1,0)=0","Shift both patches one place. The angle stays the same. Rotary position encoding uses this property at several rotation rates. For a grid we can encode row and column separately."],
+  ]},
+  {id:"bridge-scaling-reasoning",source:"bridge-scaling-reasoning",lesson:119,title:"What changes if we spend more time on one answer?",frames:[
+    ["P(\\text{correct})=0.5","Training changes the weights. At answer time we can instead spend more work generating several candidates. Suppose one attempt has an even chance of success."],
+    ["1-(0.5)^2=0.75","If the attempts are independent, both fail only a quarter of the time. So three quarters of pairs contain at least one correct answer."],
+    ["1-(0.5)^3=0.875","A third try adds a smaller gain. These chances describe whether a correct candidate exists. To return it, we still need a reliable check, and repeated mistakes may be correlated."],
+  ]},
+  {id:"bridge-lora-quant",source:"bridge-lora-quant",lesson:123,title:"What is stored and what can still learn?",frames:[
+    ["100(100)(2)=20000","A hundred by a hundred weights stored at two bytes each need twenty thousand bytes. Imagine keeping these original weights fixed."],
+    ["10000(4/8)=5000","Four bits per weight give two weights per byte. Rounding the fixed weights saves space but may introduce error. Real formats also store numbers that define their scales."],
+    ["2(100\\cdot2+2\\cdot100)=800","A trainable path of width two needs four hundred weights. At two bytes each it adds eight hundred bytes. This combines a compressed base with an adjustable low-rank correction."],
+  ]},
+  {id:"bridge-moe",source:"bridge-moe",lesson:124,title:"Why can one busy expert slow down a whole batch?",frames:[
+    ["4\\ \\text{tokens}\\times 2=8","Four tokens each visit two different experts. With four equally fast experts working at the same time, two assignments each would finish in two rounds."],
+    ["\\max(4,2,1,1)=4","Suppose every token now chooses the first expert. That expert has four jobs. The busiest expert sets the finishing time when each can handle one assignment per round."],
+    ["4(4)-8=8","In four rounds the experts have sixteen available slots but only eight assignments. An uneven choice can waste time even when the total arithmetic stays fixed."],
+  ]},
+  {id:"bridge-attention-flash",source:"bridge-attention-flash",lesson:125,title:"Which memory problem are we solving?",frames:[
+    ["k=[1,2,3]","With each new token the model still needs earlier keys. Saving them avoids recalculating them from the old tokens."],
+    ["v=[4,5,6]","Earlier values must also stay available. The saved pairs are the key and value cache. It grows as more positions are generated."],
+    ["q=1,\\quad qk=[1,2,3]","The temporary scores are different. An attention algorithm such as FlashAttention processes blocks and updates running totals. This saves space for intermediate scores while the old keys and values remain usable."],
+  ]},
+  {id:"bridge-rlhf-dpo",source:"bridge-rlhf-dpo",lesson:127,title:"How can the same two replies teach different things?",frames:[
+    ["A,\\ B","Fix the prompt and compare two proposed answers. What can the training method measure about them?"],
+    ["A\\succ B","A reviewer prefers A. Direct preference optimisation can use that pair directly to change the relative odds of the replies compared with a reference model."],
+    ["r_A=3,\\quad r_B=1","In a different approach, use many comparisons to train a scoring model. Its scores can reward the language model for producing replies people tend to prefer."],
+    ["\\bar r=2,\\quad r-\\bar r=[1,-1]","Group relative optimisation compares each reward with the group’s average and usually scales the differences by their spread. Here A is above the average and B below it."],
+  ]},
+] as const;
+export type ExampleID=typeof examples[number]['id'];

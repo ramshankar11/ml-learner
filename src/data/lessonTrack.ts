@@ -1,3 +1,4 @@
+import { examples, type ExampleID } from './inlineLessons';
 import { explanations } from './explanations';
 import { stepAt } from './course';
 import { figureFor, headingFor, readingText } from './courseConnections';
@@ -23,6 +24,7 @@ export type Beat = {
   shot?:string;
   visual?:{id:number;n:number};
   paragraph?:number;
+  example?:{id:ExampleID;n:number};
   picture?:'ask'|'explain';
   work?:number;
   experiment?:Experiment;
@@ -100,6 +102,17 @@ export function lessonTrack(key:string):Beat[]{
     }
     if(paragraph===workAt)addWork();
   }
+  // Extend the explanation once the prerequisite paragraphs have played.
+  // Keep the original worked calculation, its variation and conclusion together.
+  const insertAt=workAt===chapter.length?beats.findIndex(b=>b.work===0):beats.length;
+  const extra:Beat[]=[];
+  for(const {lesson,id,title,frames} of examples){
+    if(lesson!==step.after)continue;
+    for(const [n,[equation,text]] of frames.entries()){
+      extra.push({title,text,equation,example:{id,n}});
+    }
+  }
+  beats.splice(insertAt,0,...extra);
   const experiment=experiments[step.after];
   if(experiment){
     for(const reveal of [false,true]){
@@ -107,7 +120,6 @@ export function lessonTrack(key:string):Beat[]{
       beats.push({title:experiment.title,experiment,reveal,equation,text});
     }
   }
-  // Append without shifting any previously saved position.
   beats.push({title:explanation.question,text:explanation.application,application:true});
   return beats;
 }
@@ -115,4 +127,12 @@ export function lessonTrack(key:string):Beat[]{
 export function chapters(track:Beat[]) {
   return track.flatMap((item,i)=>i===0||track[i-1].title!==item.title?
     [{start:i,title:item.title}]:[]);
+}
+
+// Translate pre-integration slide numbers by counting only the original frames.
+export function restorePosition(track:Beat[],old:number) {
+  if(!Number.isInteger(old)||old<=0)return 0;
+  let position=0;
+  const index=track.findIndex(b=>!b.example && position++===old);
+  return index<0?0:index;
 }
