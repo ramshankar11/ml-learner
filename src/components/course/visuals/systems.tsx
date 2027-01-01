@@ -114,6 +114,82 @@ const learnReply=study('Carry the signal from attention to loss',8,n=>{
     </>}
   </>;
 });
+const outcomes=study('How unusual are nine or more wins?',4,n=><>
+  {range(12).map(i=><g key={i}>
+    {rect(15+i*26,42,23,26,[1,5,8].includes(i)?rose:blue,3)}
+    {label(26+i*26,60,[1,5,8].includes(i)?'L':'W','#102438',13)}
+  </g>)}
+  {label(170,92,n===0?'Example with three losses':n===1?'12 × 11 × 10 ordered picks':'220 distinct sets of three losses',white)}
+  {n===1&&[1,5,8].map((i,k)=><g key={i}>{label(26+i*26,35,k+1,rose,12)}</g>)}
+  {n===2&&<>
+    {segment(65,100,275,100,gold,1)}
+    {label(170,124,'These pick the same three positions',gold,13)}
+    {label(170,152,'2, 6, 9     6, 9, 2     9, 2, 6',mint)}
+    {label(170,177,'2, 9, 6     6, 2, 9     9, 6, 2',mint)}
+  </>}
+  {n===3&&<>
+    {rect(24,113,292,21,'#294158',2)}
+    {rect(24,113,292*220/4096,21,blue,1)}
+    {rect(24+292*220/4096,113,292*79/4096,21,gold,1)}
+    {label(170,157,'Exactly 9 wins  220   •   More  79',white)}
+    {label(170,181,'299 of 4,096 sequences',mint)}
+  </>}
+</>);
+const workers=study('Who gets an equal vote?',4,n=><>
+  {range(8).map(i=>{
+    const c=i<2?blue:gold,x=27+41*i;
+    return <g key={i} opacity={n>0||i<2?1:.15}>
+      {rect(x-13,i<2?91:39,26,i<2?13:65,c,2)}
+      {label(x,123,i<2?1:5,c)}
+    </g>;
+  })}
+  {n>=2&&<>
+    {segment(8,n===2?52:65,329,n===2?52:65,white,2,true)}
+    {range(8).map(i=><g key={i}>
+      {rect(11+i*41,132,31,14,i<2?blue:gold,2)}
+    </g>)}
+    {n===3&&<>{rect(11,132,159,14,blue,2)}{rect(170,132,159,14,gold,2)}</>}
+  </>}
+  {label(170,176,['Blue total = 2','Gold total = 30','Each row counts once → 4','Each group counts once → 3'][n],mint)}
+</>);
+const ratios=study('How the two replies change',5,n=><>
+  {[0,1].map(i=>{
+    const x=28+i*159;
+    return <g key={i} opacity={n>=i?1:.22}>
+      {label(x+62,47,i?'Rejected':'Chosen',white)}
+      {rect(x,59,i?120:60,23,blue,3)}
+      {rect(x,86,i?60:120,23,gold,3)}
+      {label(x+27,75,i?'0.4':'0.2','#122035',13)}
+      {label(x+27,102,i?'0.2':'0.4','#122035',13)}
+      {n>=i&&label(x+62,130,i?'× ½':'× 2',mint,16)}
+    </g>;
+  })}
+  {n===2&&segment(85,135,254,135,mint,2,true)}
+  {n>=3&&<>{rect(95,163,150,5,grid,1)}{rect(95,163,120,5,mint,1)}</>}
+  {n===4&&rect(95,189,150*.223,5,gold,1)}
+  {label(170,155,'Blue reference  •  Gold new model',white,13)}
+  {n>1&&label(170,182,['','','Relative advantage × 4','Preference probability 0.8','Loss ≈ 0.223'][n],mint)}
+</>);
+const byte=study('Store two four-bit codes per byte',3,n=><>
+  {range(8).map(i=><g key={i}>{rect(23+i*37,53,34,30,n===0||i<4?blue:gold,2)}</g>)}
+  {n>0&&<>{label(95,104,'Code one',blue)}{label(243,104,'Code two',gold)}</>}
+  {n===2&&range(50).map(i=><g key={i}>
+    {rect(60+22*(i%10),113+10*Math.floor(i/10),10,8,blue,1)}
+    {rect(70+22*(i%10),113+10*Math.floor(i/10),10,8,gold,1)}
+  </g>)}
+  {label(170,184,['Eight bits','Four bits per code','50 bytes hold 100 codes'][n],white)}
+</>);
+const shared=study('Share storage and keep all queries',3,n=><>
+  {range(4).map(i=><g key={i}>
+    {range(4).map(j=><g key={j}>
+      {rect(24+i*75+j*17,41,14,23,blue,2)}
+      {n>0&&segment(31+i*75+j*17,64,31+i*75,99,gold,1.5)}
+      {rect(24+i*75+j*17,99,14,23,n===0||!j?mint:grid,2)}
+    </g>)}
+    {n===2&&rect(24+i*75,139,65,10,i?grid:mint,2)}
+  </g>)}
+  {label(170,180,['16 queries and 16 KV heads','One KV head per group','One quarter of the KV storage'][n],white)}
+</>);
 export const systems:Record<number,Plan>={
   103:plan(tiles('One step ahead in the same text',['Text','A','B','A'],['Input','A','B'],['Target','B','A'],['Chance',.25,.5],['Loss',1.386,.693]),{
     1:flow('A hidden state becomes a distribution',['Prefix','h'],['Project','0','ln 3'],['Shares',.25,.75]),2:slopes,
@@ -133,7 +209,7 @@ export const systems:Record<number,Plan>={
     tiles('Only the difference matters',['A',1,101,100],['B',0,100,101],['Gap',1,1,-1],['Chance',.731,.731,.269])),
   108:plan(bars('Subtract twice the divergence',['First',1,-.2],['Second',1.3,-.8]),{1:[0,1,2,3,4],4:kl,
     5:bars('Weight both log ratios',['A',.75*Math.log(1.5)],['B',.25*Math.log(.5)],['Total',.75*Math.log(1.5),.25*Math.log(.5)])},kl),
-  109:plan(tiles('Changes relative to the reference',['Reference',.2,.4],['Now',.4,.2],['Ratio',2,.5],['Shares',.8,.2]),{
+  109:plan(ratios,{
     1:[0,1,2,3],4:[3,4],5:flow('Subtract the same prompt offset',['Reply','Chosen','Rejected'],['Remove','log Z','log Z'],['Left','Gap'])},
     tiles('Same policy, different starting point',['Current',4,4,4],['Reference',2,4,8],['Relative',2,1,.5])),
   110:plan(shares('Keep two, then fill the whole interval',['Before',.5,.3,.2],['Top two',.5,.3],['Rescale',.625,.375]),
@@ -141,7 +217,7 @@ export const systems:Record<number,Plan>={
   111:plan(cue(flow('Count both keys and values',['Pairs','4 K','4 V'],['Entries',8],['× 3 × 2',48],['Bytes',96]),1,2,3),{1:[0,1,2,3,4,5],
     4:flow('Stored vectors grow with the prefix',['Store','K','V'],['Width','H × d'],['Layers','× L'],['Tokens','× n']),
     6:bars('With 12 layers and 8 heads, in MiB',['512 tokens',12],['1,024',12,12],['2,048',24,24])},[0,1,2,3,4]),
-  112:plan(gridOf('Two four-bit codes fit in one byte',1,8,8,4,8),{1:[0,1,2,3],3:flow('Weights and scales both need storage',['Data','Codes','Scales'],['Size','Bits','Bytes'],['Count','Total']),4:quant},quant),
+  112:plan(byte,{1:[0,1,2,3],3:flow('Weights and scales both need storage',['Data','Codes','Scales'],['Size','Bits','Bytes'],['Count','Total']),4:quant},quant),
   113:plan(graph('One rule, two different inputs',x=>3*x+2,0,5,0,1,4),{1:[0,1,2,3,4,5],4:pipeline,
     7:shares('Sampling and choosing the largest',['Sample',.25,.75],['Largest',0,1])},pipeline),
   114:plan(tiles('Compare IDs before counting matches',['Relevant',1,3,8,9],['Returned',1,2,3],['In both',1,'×',3],['Found',1,3,'·','·']),{
@@ -151,11 +227,11 @@ export const systems:Record<number,Plan>={
     1:[0,1,2],2:bars('The question and reply also need space',['Window',4000],['Available',500,3000,500]),
     3:flow('Two independent checks',['Question','Ask'],['Search','Found?'],['Use','Cited?']),
     4:bars('What do five passages actually cover?',['Read',600,600,600,600,600],['Distinct',600,500,500,500,500],['Overlap',100,100,100,100])}),
-  116:plan(shares('Both steps have to succeed',['Tool works',.9,.1],['Also used',.72,.18,.1]),{1:[0,1,2,3,4],4:tool},tool),
+  116:plan(shares('Both steps have to succeed',['Tool right',.9],['Given tool',.8],['Both',.72]),{1:[0,1,2,3,4],4:tool},tool),
   117:plan(joinImage,{1:[0,1,2,3],3:flow('Ground a word in its image patch',['Image','Patch'],['Encode','Vector'],['Question','Match?']),
     4:flow('One vector for each colour patch',['Pixels','8 × 8'],['RGB','× 3'],['Flatten',192],['Project',64]),5:imageText(10)},
     flow('Join positions at matching widths',['Position','16 image','10 text'],['Width',64,64],['Join','26 × 64'])),
-  118:plan(flow('How many choices of three losses?',['Positions','12'],['Ordered','12×11×10'],['Unordered','÷ 6'],['Events','220']),{
+  118:plan(outcomes,{
     1:flow('Compare like with like',['Cases','Same set'],['Judge','Old','New'],['Compare','Paired']),
     4:paired(),5:bars('Ways to win at least 9 of 12',['9 wins',220],['10 wins',66],['11 wins',12],['12 wins',1])},paired()),
   119:plan(bars('One forward and two returning products',['Pairs',8000],['Forward',16000],['Full pass',16000,16000,16000]),{
@@ -170,12 +246,12 @@ export const systems:Record<number,Plan>={
   122:plan(bars('Separate model differences from noise',['Centre',6],['Between',4],['Within',2],['Combined',4,2]),{
     1:flow('Two sources of uncertainty',['Predict','Y'],['Source','Noise','Model'],['Spread','Within','Between']),
     4:bars('The two centres lie one unit from four',['Within',4],['Between',1],['Before',4,1],['Known',4])}),
-  123:plan(shares('Same winner, very different confidence',['First',.6,.4],['Second',.99,.01]),{
+  123:plan(shares('Same winner, very different confidence',['First',.6,.4],['Second',.99,.01],['Hard label',1]),{
     1:[0,1],3:[4,5],4:[0,1,2,3],6:[4,5]},[0,1]),
   124:plan(tiles('Divide by the surviving mass',['Mass',.5,.25],['Shares',.667,.333],['Contribute',2,4]),{1:[0,1,2,3,4],3:[5],4:[2,3,4],
     5:gridOf('Two active experts out of eight',2,4,8,2,8),
     6:bars('200 assignments across eight experts',['Balanced',25],['All to two',100])},[2,3,4]),
-  125:plan(gridOf('Four groups replace sixteen KV heads',4,4,16,4,4),{
+  125:plan(shared,{
     1:flow('Two kinds of attention memory',['Attention','Memory'],['Training','Scores','K and V'],['Lifetime','Temporary','Cached']),
     2:dense('Several queries share the same KV pair',['Queries','q₁','q₂','q₃','q₄'],['Same pair','K, V']),
     3:[0,1],4:[1,2,3,4,5]},[1,3,4,5]),
@@ -185,7 +261,7 @@ export const systems:Record<number,Plan>={
     1:tiles('Compare only answers to one prompt',['Rewards',0,0,1,1],['Centred',-.5,-.5,.5,.5],['Relative',-1,-1,1,1]),
     3:[5],4:tiles('One shared scale for this group',['Gaps',-.5,-.5,.5,.5],['Squared',.25,.25,.25,.25],['Scaled',-1,-1,1,1]),
     6:flow('Pass the answer score to each token',['Reply','Winner'],['Tokens','t₁','t₂','t₃'],['Signal','+1','+1','+1'])}),
-  128:plan(cue(bars('Two small gradients and six large ones',['A total',2],['B total',30],['Combined',2,30],['Per item',4],['Per group',3]),0,1,3,4),{
+  128:plan(workers,{
     1:[0,1,2,3,4],4:cue(flow('One update after both pieces',['Start','w = 1'],['Weighted','0.8','1.8'],['Sum',2.6],['New w',.74]),3,1,0),5:flow('Do both parts see the same weights?',['Weights','w'],['Compute','Part A','Part B'],['Add','Gradient'],['Update','New w'])},[0,1,2,3]),
   129:plan(timeline,{
     1:[0,1,2,3,4,5],4:tiles('Forecast before each reveal',['Forecast',7,10],['Actual',9,9],['Abs. error',2,1]),

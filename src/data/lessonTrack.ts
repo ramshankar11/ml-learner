@@ -1,3 +1,4 @@
+import { explanations } from './explanations';
 import { stepAt } from './course';
 import { figureFor, headingFor, readingText } from './courseConnections';
 import { derivations } from './derivations';
@@ -26,7 +27,7 @@ export type Beat = {
   work?:number;
   experiment?:Experiment;
   reveal?:boolean;
-  lead?:boolean;
+  application?:boolean;
   recap?:number;
 };
 // Keep review on the same example through its conclusion. The separate
@@ -58,6 +59,7 @@ export function lessonTrack(key:string):Beat[]{
   const chapter=readingText(step);
   const example=figureFor(step)!;
   const work=workings[key];
+  const explanation=explanations[key];
   const guide=derivations[key];
   const covered=guide?.covered??0;
   const opening=visualLessons[step.after];
@@ -68,21 +70,8 @@ export function lessonTrack(key:string):Beat[]{
   let title=headingFor(step);
   const headings=new Map(example.headings);
   function addWork(){
-    const bridge:Record<number,string>={
-      20:'Now move the point from two to three. How does the slope change?',
-      22:'Keep the inner function, but now take its reciprocal. The inner slope will matter again.',
-      29:'Now treat two and six as a complete population, then as a sample. The centre stays the same. The question about spread changes.',
-      32:'Return to ten positives in a hundred. A second detector catches the same eight positives but raises nine false alarms instead of twelve.',
-      42:'Set the three points aside. Carry the two inputs scaled in the last lesson into a fresh fit. We will reuse these rows in lesson forty-six.',
-      46:'Return to the two scaled training rows from lesson forty-two. We had two errors, minus three and minus seven. Now we can actually update that model.',
-      54:'Where did the returning slopes come from? Run the layer from lesson fifty-three again. This time, watch what happens at the negative score.',
-      82:'Try a new pair of values, four and eight. Choose the scores so that one key receives exactly three times the share of the other.',
-    };
-    if(bridge[step.after])beats.push({title:work.title,work:0,text:bridge[step.after],equation:work.rows[0][1],lead:true});
-    for(const [row,[label,equation]] of work.rows.entries()){
-      if(row===0&&bridge[step.after])continue;
-      const text=row===0?work.title.replace(/[.?]?$/,(p)=>p||'.')+' '+label:label;
-      beats.push({title:work.title,work:row,equation,text});
+    for(const [row,[,equation]] of work.rows.entries()){
+      beats.push({title:work.title,work:row,equation,text:explanation.steps[row]});
     }
     for(const text of breaths(work.conclusion))
       beats.push({title:work.title,work:work.rows.length,text});
@@ -118,6 +107,8 @@ export function lessonTrack(key:string):Beat[]{
       beats.push({title:experiment.title,experiment,reveal,equation,text});
     }
   }
+  // Append without shifting any previously saved position.
+  beats.push({title:explanation.question,text:explanation.application,application:true});
   return beats;
 }
 

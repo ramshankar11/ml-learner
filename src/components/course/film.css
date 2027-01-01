@@ -192,3 +192,11 @@
   .teaching-diagram .atlas-slider input {height:29px}
   .guided-film .film-caption {line-height:1.44}
 }
+
+.working-cue {font-size:clamp(.78rem,3.2cqw,.93rem); color:#c2d7eb; line-height:1.35; padding-top:.25rem}
+.working-cue span {font-variant-numeric:tabular-nums; color:#ffce88; padding-right:.65em}
+.guided-film .working-cue + .film-expression {padding-block:.18rem}
+@container (max-width:350px) {
+  .teaching-stage:has(.working-cue) .film-art {max-height:48cqw}
+  .teaching-stage:has(.working-cue) .film-caption {padding:.65rem .85rem}
+}

@@ -453,9 +453,9 @@ export const REASONING: Record<number, LessonReasoning> = {
   },
   75: {
     why: "The reset gate decides how much old state goes into the candidate. With old state .8 and reset .25, only .2 enters that part of the calculation. The update gate then mixes candidate and old state. In this convention z=1 selects the candidate. There is no separate cell as in the LSTM.",
-    question: "Old state 2, candidate −1. If the candidate gets a share of 0.6 and the old state gets the rest, what is the new state?",
+    question: "Old state 0.8, candidate −0.2. If the candidate gets a share of 0.6 and the old state gets the rest, what is the new state?",
     answer: 0.2,
-    solution: "The old contribution is .4 × 2 = .8. The new contribution is .6 × (−1) = −.6.",
+    solution: "The old contribution is 0.4 × 0.8 = 0.32. The new contribution is 0.6 × (−0.2) = −0.12. Adding gives 0.20.",
   },
   76: {
     why: "Use L57’s Jacobian to follow two routes, a direct copy and a learned change. If the change doubles the first coordinate and triples the second, its diagonal slopes are 2 and 3. Add the identity slopes 1 and 1 to obtain 3 and 4. A negative learned slope can still cancel the direct route.",

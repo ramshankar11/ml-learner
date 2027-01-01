@@ -153,7 +153,7 @@ test('Each reading has reachable scenes and the worked example changes shape',()
     }
     for(const start in plan.sections)assert.ok(seen.has('p'+start),key+' paragraph '+start);
     if(plan.figure)assert.ok(seen.has('figure'),key);
-    assert.ok(states.size>=2,key+' only changes text');
+    assert.equal(states.size,workings[key].rows.length,key+' repeats a diagram across calculation steps');
   }
 });
 
@@ -210,7 +210,7 @@ test('Follow-up experiments keep the prediction separate from the reveal',()=>{
       assert.ok(track.filter(b=>b.shot).length>=5,key);
       assert.ok(!track.some(b=>b.experiment),key);
     } else {
-      const [ask,answer]=track.slice(-2);
+      const [ask,answer]=track.slice(-3,-1);
       assert.ok(ask.experiment,key);
       assert.equal(ask.experiment,answer.experiment);
       assert.equal(ask.reveal,false);
@@ -252,5 +252,44 @@ test('The diagrams preserve the quantities used to explain each transformation',
   for(const [i,gamma] of [0.5,0.25,1/3].entries()){
     const value=2+6*gamma;
     assert.ok(illustration(96,i+2).includes('B counts for '+value));
+  }
+});
+
+import {explanations} from '../explanations';
+import {spoken} from '../../components/course/Speech';
+import {matchesReading} from '../courseConnections';
+
+test('The reading and player share one explanation per calculation and a practical closing question',()=>{
+  assert.deepEqual(Object.keys(explanations).sort(),READINGS.map(r=>r.key).sort());
+  for(const step of READINGS){
+    const {key}=step;
+    const guide=explanations[key];
+    const track=lessonTrack(key);
+    const rows=track.filter(b=>b.work!==undefined&&b.equation);
+    assert.deepEqual(rows.map(b=>b.text),guide.steps,key);
+    for(const [i,b] of rows.entries()){
+      assert.notEqual(b.text,workings[key].rows[i][0]);
+      assert.ok(b.text.length>42,key+' row '+i);
+      assert.doesNotMatch(b.text,/[\\$]/);
+      assert.ok(spoken(b).length>42,key);
+    }
+    assert.match(guide.question,/\?$/);
+    assert.ok(matchesReading(step,guide.question),key);
+    const end=track.at(-1)!;
+    assert.ok(end.application);
+    assert.equal(end.title,guide.question);
+    assert.equal(end.text,guide.application);
+    assert.ok(spoken(end).includes('?'));
+    assert.equal(companionScene(key,track,track.length-1)?.n,
+      companionScene(key,track,track.indexOf(rows.at(-1)!))?.n,key);
+  }
+});
+test('The GRU worked example and gate experiment use the same bounded states',()=>{
+  const blend=(z:number)=>(1-z)*.4+z*.8;
+  const key='lesson-75';
+  assert.ok(workings[key].rows.at(-1)![1].endsWith('='+blend(.25)));
+  const experiment=lessonTrack(key).find(b=>b.experiment)!.experiment!;
+  for(const [j,z] of [.25,.75].entries()){
+    assert.ok(Math.abs(experiment.pairs[j][1]-blend(z))<1e-12);
   }
 });

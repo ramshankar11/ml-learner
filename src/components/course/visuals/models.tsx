@@ -50,10 +50,12 @@ const fitLine=study('Move the line and measure the gaps',8,n=>{
     {[-1,1].map(z=>{
       const t=2*z+5,p=w*z+b;
       return <g key={z}>
+        {n===4&&<g opacity=".28">{rect(x(z)-Math.abs(y(t)-y(p)),y(t),Math.abs(y(t)-y(p)),Math.abs(y(t)-y(p)),rose,0)}</g>}
         {segment(x(z),y(t),x(z),y(p),rose,3,true)}
+        {(n===0||n===1||n===5)&&arrow(x(z)-9,y(p),x(z)-9,y(t),n===1||z===1?gold:blue,2)}
         {dot(x(z),y(t),mint,5)}{dot(x(z),y(p),blue,5)}
         {label(x(z)+22,y(t)-7,t,mint)}
-        {n>1&&box(x(z)+28,y(p)+8,44,19,p,blue,true,13)}
+        {n>2&&box(x(z)+28,y(p)+8,44,19,p,blue,true,13)}
       </g>;
     })}
     {label(284,120,['w slope','b slope','New line','Outputs','Loss','Slopes','New line','Test'][n],gold,13)}
@@ -75,6 +77,7 @@ const reluReturn=study('Only active cells pass a slope back',6,n=>{
         </g>;
       })}
     </g>)}
+    {n===1&&rect(91,61,71,74,'none',4,mint)}
     {n===5&&[0,1].map(i=><g key={i}>{arrow(191+i*33,132,191+i*33,147,mint,2)}</g>)}
     {label(170,167,['−1 blocked at zero','Sum of the three active cells = 25','Return one along each open path','First column reads 1 × 0 + 3 × 1','Each input meets each slope column','Biases add down the columns → 1, 2'][n],white,13)}
   </>;
@@ -116,8 +119,67 @@ const mixture=study('How much does each group explain?',6,n=>{
     </>}
   </>;
 });
+const competing=study('One numerator, a growing total',4,n=>{
+  const masses=n<2?[2,2]:[2,6],total=masses[0]+masses[1];
+  return <>
+    {label(83,48,'Class i',blue)}{label(257,48,'Rival j',gold)}
+    {range(8).map(j=><g key={j}>
+      {rect(34+j*34,61,31,26,j<2?blue:j<total?gold:'#263b53',3)}
+    </g>)}
+    {label(170,112,'Total mass = '+total,white)}
+    {n>0&&rect(34,125,272,27,gold,3)}
+    {n>0&&rect(34,125,272*2/total,27,blue,3)}
+    {n===3&&arrow(170,156,102,156,rose,2)}
+    {n>0&&label(34+272/total,144,200/total+'%','#10253b')}
+    {label(170,182,['Two units each','Class i takes half','Rival grows, i stays at two','Class i now takes a quarter'][n],mint,14)}
+  </>;
+});
+const splits=study('Move the cut. Which leaves still mix?',5,n=>{
+  const cut=n<2?0:n===4?2:1;
+  return <>
+    {range(4).map(i=>{
+      const x=68+i*68, c=i<2?blue:gold;
+      return <g key={i}>
+        {label(x,50,i+1,white)}{box(x,77,46,33,i<2?'A':'B',c)}
+        {cut>0&&arrow(x,98,i<cut?65:245,131,c,1.7)}
+      </g>;
+    })}
+    {n===3&&<>{rect(20,160,75,6,blue,1)}{rect(95,160,225,6,gold,1)}</>}
+    {cut>0&&segment(34+68*cut,34,34+68*cut,108,rose,3,true)}
+    {n===1&&<>{rect(53,120,117,18,blue,2)}{rect(170,120,117,18,gold,2)}</>}
+    {cut>0&&<>{box(65,146,94,26,cut===2?'A, A':'A',blue)}
+      {box(245,146,111,26,cut===2?'B, B':'A, B, B',cut===2?gold:white)}</>}
+    {label(170,185,['Four labelled inputs','One group, equal shares','Right leaf still mixes two labels','Weighted impurity = ⅓','Both leaves pure'][n],mint)}
+  </>;
+});
+const twoUpdates=study('When is the second slope measured?',4,n=><>
+  {[0,1].map(i=><g key={i}>
+    {label(61,55+i*76,i?'Separate':'Together',i?gold:blue)}
+    {segment(27,83+i*76,311,83+i*76,dim,2)}
+    {dot(27,83+i*76,white,4)}
+    {n>=2+i&&<>
+      {arrow(27,83+i*76,i?119:165,83+i*76,i?gold:blue,3)}
+      {dot(i?119:165,83+i*76,i?gold:blue,5)}
+      {label(i?119:165,105+i*76,i?'0.4':'0.6',white)}
+    </>}
+  </g>)}
+  {n===1&&<>{arrow(27,83,119,83,blue,2)}{arrow(27,159,211,159,gold,2)}</>}
+  {n===3&&<>{arrow(119,159,285,159,gold,3)}{dot(285,159,gold,5)}{label(285,181,'1.12',gold)}</>}
+  {label(225,54,n===0?'Both start at 0':n===1?'Slopes −4 and −8':'Use the mean slope',blue,13)}
+  {n===3&&label(228,130,'New slope −7.2',gold)}
+</>);
+
+const limit=study('Limit length without turning',3,n=><>
+  {segment(20,179,190,179,dim)}{segment(44,193,44,32,dim)}
+  {n>=1&&<path d="M44 99 A80 80 0 0 1 124 179" fill="none" stroke={gold} strokeDasharray="4 3" strokeWidth="2"/>}
+  {arrow(44,179,140,51,n===2?dim:blue,3)}
+  {n===2&&arrow(44,179,92,115,mint,4)}
+  {label(242,69,'[6, 8] length 10',blue)}
+  {n>=1&&label(245,108,'Radius 5',gold)}
+  {n===2&&label(245,147,'[3, 4] length 5',mint)}
+</>);
 export const models:Record<number,Plan>={
-  40:plan(flow('Changing j also moves the share of i',['Mass','i','j'],['Total','S'],['Divide','1 / S'],['Effect','−pᵢ pⱼ']),{
+  40:plan(competing,{
     1:[0,1,2,3,4],4:tiles('Subtract a common maximum',['Scores',1000,1001],['Shift',-1,0],['Mass',.368,1],['Shares',.269,.731]),
     6:shares('One whole to divide',['Equal',.5,.5],['Boost B',.25,.75])}),
   41:plan(bars('Which values set the mean?',['Train mean',12],['Held out',16],['Leaked',40/3]),{
@@ -138,7 +200,7 @@ export const models:Record<number,Plan>={
     6:graph('Lasso with λ = 1 flattens near zero',x=>Math.sign(x)*Math.max(0,Math.abs(x)-1),-3,3,-2,-1,0,1,2)},
     bars('After a small input change',['Before A',1],['Before B',1],['Large pair',11.1],['Small pair',1.05])),
   46:plan(fitLine),
-  47:plan(flow('Start both routes at zero',['Targets',2,4],['Slopes',-4,-8],['Batch',.6],['Separate','0.4 → 1.12']),{1:[0,1,2,3,4,5],
+  47:plan(twoUpdates,{1:[0,1,2,3,4,5],
     4:graph('Independent batch noise falls with size',b=>1/b,1,8,1,2,4,8),
     6:tiles('Agreement changes the averaging benefit',['Identical',1,1,1,1],['Opposed',1,-1,1,-1])}),
   48:plan(flow('No row is predicted positive',['Actual','10 yes','90 no'],['Predict','All no'],['Counts','0 found','0 flags']),{
@@ -174,12 +236,12 @@ export const models:Record<number,Plan>={
     1:[0,1],2:graph('A smooth gate weights each input',sigmoid,-5,5,-4,-1,0,1,4),5:[2,3,4],7:[3,4,5]}),
   61:plan(bars('Fading influence of one gradient',['Incoming',5],['Added',1],['After one',.8],['After two',.64]),{1:[0,1,2],3:[5],4:vectors('Weigh the old and incoming directions',[.36,.09,'Old × 0.9'],[-.04,.19,'Add 0.1g',.36,.09],[-.04,.19,'New average']),7:[5]},[0,1,2,5]),
   62:plan(bars('Undo the missing history',['Gradient',5],['First mean',.5],['Corrected',5]),{1:[0,1,2,3],4:[4,5],6:[0,1,2,3,4,5]},[1,2,3]),
-  63:plan(vectors('Clip along the original direction',[6,8,'Length ten'],[3,4,'Length five']),{1:[5],2:[0,1,2,3],4:[0,1,2,4]},[0,2,3]),
+  63:plan(limit,{1:[5],2:[0,1,2,3],4:[0,1,2,4]},[0,2,3]),
   64:plan(cue(graph('Map 4 to zero and 12 to one',x=>(x-4)/8,0,14,4,12,8,2),1,2,3),{1:[0,1,2],3:[3,4,5],6:[0,1,2]},[3,4]),
   65:plan(tiles('One input exposes the disagreement',['Input',0,1,2],['Linear',0,1,2],['Square',0,1,4]),{
     1:[0,1,2,3,4,5],5:tiles('Extra terms vanish at the observations',['Input',1,2,3],['2x',2,4,6],['Extra',0,0,2],['Together',2,4,8])},
     tiles('The first two rows cannot decide',['Input',1,2,3],['First rule',2,4,6],['Second',2,4,8])),
-  66:plan(shares('Compare two splits of A A B B',['Parent',.5,.5],['Isolate A',1],['Remaining',1/3,2/3],['Separate A',1],['Separate B',0,1]),{
+  66:plan(splits,{
     1:[0,1,2,3],4:flow('Combine different trees',['Samples','A','B','C'],['Vote','Yes','No','Yes'],['Forest','Yes']),5:[1,2,3,4,5]},[2,3,4]),
   67:plan(tiles('The first two residuals cancel',['Predict',3,3,3],['Errors',-1,1,6],['Leaf mean',0,0,6],['New',3,3,4.5]),{
     1:[0,1,2,3,4,5],4:flow('One correction per leaf',['Residuals','−1, +1','+6'],['Mean',0,6],['Add × ¼','4, 4','5.5']),

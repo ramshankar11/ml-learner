@@ -33,7 +33,7 @@ const paths:Record<string, [string,string,string,string,string]>={
   'lesson-64':['1, 4, 7','median','4','fill gap','4, 100'],
   'lesson-67':['−2 and 6','average','2','× 0.25','+0.5'],
   'lesson-72':['1, 2, 3','overlap','2, 3, 4','overlap','3, 4, 5'],
-  'lesson-75':['State 5','keep 80%','4','write 0','State 4'],
+  'lesson-75':['State 0.5','keep 80%','0.4','write 0','State 0.4'],
   'lesson-77':['Source','encoder','Memory','decoder','Output'],
   'lesson-78':['Node A','layer 1','Node B','layer 2','Node C'],
   'lesson-81':['Query','match keys','Scores','mix values','Output'],

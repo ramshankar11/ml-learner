@@ -766,9 +766,9 @@ export const workings: Record<string, Working> = {
   'lesson-75': {
     title: "Which side does the update gate favour?",
     rows: [
-      ["Old state and candidate", "h=4,\\quad c=10"],
+      ["Old state and candidate", "h=0.4,\\quad c=0.8"],
       ["Use z as the new share", "z=0.25"],
-      ["Blend the two", "(1-z)h+zc=5.5"],
+      ["Blend the two", "(1-z)h+zc=0.3+0.2=0.5"],
     ],
     conclusion: "With this convention a zero gate leaves the old state unchanged. Some descriptions assign the gate to the old state instead. Check the endpoints before interpreting the number.",
   },

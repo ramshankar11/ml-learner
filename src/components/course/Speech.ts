@@ -75,8 +75,7 @@ function formula(tex:string){
 }
 export function spoken(beat:Beat){
   const terms=beat.text.split('$').map((s,i)=>i%2?formula(s):s).join(' ');
-  const numeric=beat.work!==undefined&&beat.equation&&!beat.lead?', '+formula(beat.equation):'';
-  return (terms+numeric)
+  return (beat.application?beat.title+' '+terms:terms)
     .replace(/∥/g,' ')
     .replace(/[Α-ωϵ−∂≈′↦∝⋅⁵]/gu,c=>names[c]??c)
     .replace(/\b(ln|exp)\b/g,op=>names[op])
