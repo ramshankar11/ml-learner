@@ -10,7 +10,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["\\frac{\\partial L}{\\partial s_B}=0.25-1=-0.75","That cost sends a negative slope to the score for B. Subtracting the slope raises the score. Each visible prefix gets its own lesson from the token just ahead of it."],
   ]},
   104: {title:"Why perplexity uses a product", frames:[
-    ["P(B\\mid A)=1/4\\quad P(A\\mid A,B)=1/2","Perplexity turns next-token probabilities into an effective number of choices per step. During pretraining the right answers here got one quarter and one half. What single probability per step would give this same pair the same chance?"],
+    ["P(B\\mid A)=1/4\\quad P(A\\mid A,B)=1/2","Perplexity asks how many equally likely choices would be as hard to predict. Here the correct tokens got chances of one quarter and one half. What equal chance at both steps gives the same product?"],
     ["P(B,A\\mid A)=\\tfrac14\\cdot\\tfrac12=\\tfrac18","Split a square into four columns. Keep the column for B. Only half of that column goes on to A. The highlighted area gives the probability of getting both in order."],
     ["p^2=1/8","Build a square with that same area. Its equal sides stand for two steps that each give the correct answer the same probability. Would the ordinary average, three eighths, give the same area?"],
     ["p=\\sqrt{1/8}\\approx0.354","Three eighths makes a slightly larger square. We need the square root. This way of averaging factors is the geometric mean. Longer sequences use one root for the number of positions."],
@@ -47,7 +47,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["D=p\\ln(2p)+(1-p)\\ln(2(1-p))","Now compare each new policy with our starting one. The log ratios compare new and old probabilities for each reply. Their average under the new policy is the KL penalty. Follow the bowl. It is zero at the reference."],
     ["J=E[r]-2D","At each position measure the height of the penalty and subtract twice that height from the reward line. The green curve is what the policy is now being trained to increase."],
     ["J(0.75)\\approx1.24\\quad J(1)\\approx0.61","Giving A all the probability earns more points. Giving A three quarters wins this comparison after the penalty. Retaining some B is an actual consequence of the objective."],
-    ["\\max_\\pi\\ \\mathbb E_\\pi[r]-\\beta D_{\\rm KL}(\\pi\\Vert\\pi_0)","Turn the price down and the peak moves right. The training loop samples replies, scores them and adjusts their probabilities. A scorer can reward the wrong behaviour. The penalty limits departures, but only independent evaluation can reveal that mistake."],
+    ["\\max_\\pi\\ \\mathbb E_\\pi[r]-\\beta D_{\\rm KL}(\\pi\\Vert\\pi_0)","A smaller penalty shifts the peak right. The model can now gain more by chasing the score. Check replies independently because the scorer itself may reward the wrong behaviour."],
   ]},
   109: {title:"Rewarding a change in preference", frames:[
     ["\\pi_0(A)=0.4,\\quad\\pi_0(B)=0.2","Direct preference optimisation trains on preferred and rejected replies by comparing their odds with a reference model’s. The reviewer chose A. The reference already favours A two to one. What would count as an increase?"],
@@ -79,7 +79,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["q=\\operatorname{round}(0.68/0.25)=3","Divide the weight by the spacing to measure its position in ticks. Rounding picks code three. It is the code, along with a shared scale, that we can store."],
     ["\\hat w=3(0.25)=0.75","To use the approximation, multiply the code by the spacing. The small interval between the original mark and the tick is the rounding error. Many distinct weights have become indistinguishable."],
     ["x=4\\quad (\\hat w-w)x=0.28","Run just this connection with input four. Seven hundredths of weight error becomes twenty-eight hundredths of output error. A uniform ruler treats all weights alike. Their effects on predictions need not be equal."],
-    ["-8\\le q\\le7\\quad 7s=1.75","Our signed codes end at seven. A weight of two would be clipped to the final tick. Enlarging the spacing buys range by putting the inner ticks farther apart. This trade-off motivates choosing scales separately for different groups."],
+    ["-8\\le q\\le7\\quad 7s=1.75","The largest code is seven. A weight of two stops at the last tick. Wider spacing reaches farther but rounds nearby values together. Different groups of weights can use different scales."],
   ]},
   113: {title:"Why can identical weights give two answers?", frames:[
     ["x=4\\quad\\hat y=3x+2","Deployment puts the trained rule to work on live inputs. Both systems here use the same weights and receive the same measurement, four. What if only one prepares it the way the model saw it during training?"],
@@ -216,12 +216,12 @@ export const modernScenes: Record<number,LessonScene> = {
     ["\\text{horizon}=\\text{target time}-\\text{cutoff}","Compare models at the horizon you actually need. A method that consumes its own earlier guesses can also carry its own mistakes forward. Mark what was known before doing any arithmetic."],
   ]},
   130: {title:"Can an apparent benefit be entirely selection?", frames:[
-    ["P(H\\mid T)=0.75\\qquad P(H\\mid C)=0.25","A causal effect compares what would happen with and without an intervention. Fifteen of twenty treated cases had good prospects beforehand, against five of twenty controls. Can a difference in success tell us what treatment caused?"],
+    ["P(H\\mid T)=0.75\\qquad P(H\\mid C)=0.25","A causal effect is the change due to an action. Fifteen of twenty treated cases had good prospects beforehand, versus five of twenty untreated cases. Can we credit the treatment for the whole gap?"],
     ["P(Y=1\\mid H)=0.8\\quad P(Y=1\\mid L)=0.2","In this constructed population, four in five high-prospect cases succeed and one in five low-prospect cases succeeds. Apply those rules in both columns. We have given treatment no effect."],
     ["T:12+1=13\\qquad C:4+3=7","Count successes by column. Thirteen versus seven looks like a thirty percentage point benefit. Where did it come from?"],
     ["13/20-7/20=0.30","Compare the rows instead. Among high-prospect cases both groups succeed eighty percent of the time. Among low-prospect cases both get twenty percent. Only the mixture changed."],
     ["0.5(0.8)+0.5(0.2)=0.5","Give both groups the same mix of initial prospects. The apparent benefit disappears. This adjustment works in our example because we know how the groups were created."],
-    ["E[Y(1)-Y(0)]","A causal question compares outcomes under alternative interventions in the same population. Each case reveals only one outcome. Random assignment or justified assumptions about selection are what let a comparison stand in for the missing alternative."],
+    ["E[Y(1)-Y(0)]","For each case we see just one outcome. Random assignment helps make groups comparable. Otherwise we need a reason to believe that differences between groups have been accounted for."],
   ]},
   131: {title:"Where does a learning signal become a prediction?", frames:[
     ["h=2,\\quad W=[0,0]","A training step makes a prediction, measures its loss and adjusts the weights. Here the hidden feature is two. Both output weights start at zero. The first token is correct. How can we make it more likely next time?"],
@@ -238,6 +238,6 @@ export const modernScenes: Record<number,LessonScene> = {
     ["B:\\quad2\\ \\text{misses},\\quad12\\ \\text{false alarms}","The new rule catches eight important cases, misses two and raises twelve false alarms. Its accuracy is only eighty-six percent. Should we throw it away?"],
     ["C_A=10(4)=40\\quad C_B=2(4)+12(1)=20","Give one unit to each false alarm and four to each miss. Look at the lengths of the cost strips. The less accurate rule halves the cost on these observations."],
     ["10c=2c+12\\quad\\Rightarrow\\quad c=1.5","Let the cost of a miss slide. The new rule prevents eight misses at the expense of twelve false alarms. Twelve divided by eight is the break-even price. Which side of it are you on?"],
-    ["\\text{validation choice}\\to\\text{frozen rule}\\to\\text{fresh test}","Choose a rule using development evidence. Freeze its threshold, preprocessing and cost assumptions. Measure it on new cases. We are back at the first lesson's question. What do examples we have never used tell us about the rule we learned?"],
+    ["\\text{validation choice}\\to\\text{frozen rule}\\to\\text{fresh test}","Choose a rule on development data. Fix how inputs are prepared, the decision cutoff and the cost of each mistake. As in lesson one, what will the rule do on examples it has never seen?"],
   ]},
 };

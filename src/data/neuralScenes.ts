@@ -225,7 +225,7 @@ export const neuralScenes: Record<number,LessonScene> = {
     ["P(\\text{stay through step 1})=0.9","Suppose ninety of a hundred runs choose the demonstrated first step. The other ten reach states where our examples may give no advice at all."],
     ["P(\\text{stay through step 2})=0.9^2","Of the ninety still on course, nine now leave. Even if accuracy on familiar states stays high, the opportunities for an error accumulate."],
     ["P(\\text{stay through step 3})=0.9^3","About seventy-three of the original hundred have matched every choice. We cannot infer how well the rest recover just from the accuracy on demonstrated states."],
-    ["\\mathbb E[G\\mid s,a]\\ \\text{needs evidence}","Suppose we also have rewards for the recorded actions. An offline learner can compare actions it has seen. A tempting shortcut with no recorded outcome remains uncertain. More training on the same path cannot reveal where it leads."],
+    ["\\mathbb E[G\\mid s,a]\\ \\text{needs evidence}","Learning offline means using recorded experience. Rewards let us compare actions in those records. Replaying the same path cannot show where an untried shortcut would lead."],
   ] },
   102: { title: "Can the first action learn from the last reward?", frames: [
     ["r=[0,0,8],\\quad\\gamma=0.5","Credit assignment asks which earlier actions deserve credit for a later reward. The first two actions earned zero and the third earned eight. Would judging each by its immediate reward teach the first two anything?"],

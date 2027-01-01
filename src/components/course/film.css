@@ -26,8 +26,8 @@
 .film-track [data-past=true] span {background:#468b82}
 .film-track button:hover span,.film-track [aria-current=step] span {background:var(--accent)}
 .film-controls {justify-content:start;padding:0 .8em .8em;gap:.2em}
-.film-controls button,.film-controls select {display:flex;align-items:center;justify-content:center;gap:.4rem;border-radius:9px;min-height:42px;min-width:40px;font-size:.92rem;color:#d9eafa;cursor:pointer}
-.film-controls select {margin-left:auto;background:#172638;padding:.25rem}
+.film-controls button,.film-controls .speed {display:flex;align-items:center;justify-content:center;gap:.4rem;border-radius:9px;min-height:42px;min-width:40px;font-size:.92rem;color:#d9eafa;cursor:pointer}
+.film-controls .speed {margin-left:auto;background:#172638;padding:.25rem}
 .film-controls button:disabled{opacity:.34;cursor:default}
 .film-controls button:hover:enabled {background:#253b50}
 .film-controls svg {width:19px;height:19px}
@@ -35,7 +35,7 @@
 .film-status {padding:0 1rem 1rem;color:#b7c9d9;font-size:.85rem}
 @container(max-width:355px){
   .film-controls {padding:0 .36rem .6rem;gap:0}
-  .film-controls select {max-width:64px}
+  .film-controls .speed {max-width:64px}
   .film-controls .toggle-play{padding-inline:.57em}
 }
 @media(max-width:480px){main .film {margin-inline:-.56rem}}
@@ -99,7 +99,6 @@
 .guided-film .film-top {gap:.6rem; padding:.65rem .9rem .4rem}
 .guided-film .film-top>span:first-child{min-width:0}
 .guided-film .film-top>span:last-child{white-space:nowrap;font-size:.8rem}
-.guided-chapters {max-width:100%;border-radius:.42rem;padding:.35rem .15rem;color:#c6e8fa;cursor:pointer;text-overflow:ellipsis;background:#13263b}
 .teaching-stage {display:grid;grid-template-rows:1fr auto;min-height:clamp(335px,69cqw,444px)}
 .teaching-stage .film-board {min-height:0;align-content:center}
 .teaching-stage .film-art {max-height:clamp(155px,54cqw,265px)}
@@ -142,10 +141,6 @@
   .teaching-stage .atlas-plot polyline{stroke-dasharray:1200;animation:plot-ink 1.8s ease-out both}
   @keyframes plot-ink {from{stroke-dashoffset:1200}to{stroke-dashoffset:0}}
 }
-.part-name {display:flex;align-items:center;position:relative;padding:.4rem .5rem;gap:.3rem;border-radius:.5rem;line-height:1.38;background:#13263b;color:#c6e8fa}
-.part-name svg{flex-shrink:0}
-.part-name .guided-chapters {position:absolute;inset:0;width:100%;height:100%;opacity:0}
-.part-name:focus-within {outline:2px solid #ffc479}
 @container(max-width:315px){.guided-film .film-controls .toggle-play{font-size:.83rem;gap:.22rem;padding-inline:.5rem}}
 @media(prefers-reduced-motion:no-preference){
   .measured-bar{animation:extend-measure .92s cubic-bezier(.25,.55,.2,1) both}
@@ -187,7 +182,7 @@
 .player-page {max-width:800px;margin:auto;padding:0 clamp(12px,3vw,24px) 1rem;overflow-wrap:anywhere}
 .player-page .film {margin:0;box-shadow:0 18px 46px #0002}
 .player-page .film-controls {gap:6px;padding:.15rem .9rem .85rem}
-.player-page .film-controls select {margin:0;background:transparent}
+.player-page .film-controls .speed {margin:0;background:transparent}
 .player-page .film-controls .step-back {margin-left:auto;background:#16293c}
 .player-page .film-controls .toggle-play {background:#192f44;color:#e4f2ff}
 .player-page .film-controls .advance {background:var(--accent);color:#08281f;padding:0 1rem;min-width:104px;font-weight:650;gap:.15rem}
@@ -195,7 +190,7 @@
 .player-page .film-controls .toggle-play:hover {background:#234662}
 .player-page .film-caption strong {font-weight:600;color:#adf1de}
 .player-page .film-caption strong+span {display:block;margin-top:.3rem}
-.player-page .film-controls button,.player-page .film-controls select {min-height:44px}
+.player-page .film-controls button,.player-page .film-controls .speed {min-height:44px}
 .player-page .lesson-seek {margin-block:.2rem}
 .player-page .film-art {max-height:clamp(160px,54cqw,302px)}
 .player-page .film-caption {font-size:clamp(1rem,3.7cqw,1.14rem)}
@@ -204,14 +199,14 @@
   .player-page .film-controls .toggle-play span {display:none}
   .player-page .film-controls .toggle-play {padding-inline:.45rem}
   .player-page .film-controls .advance {min-width:70px;padding:0 .58rem}
-  .player-page .film-controls select {max-width:62px}
+  .player-page .film-controls .speed {max-width:62px}
   .player-page .film-board {padding-inline:.3rem}
 }
 @container (max-width:330px){
   .player-page .film-controls {gap:0;padding-inline:.23rem}
   .player-page .film-controls .advance {padding-inline:.33rem;margin-left:3px;font-size:.85rem}
   .player-page .film-controls button {min-width:36px}
-  .player-page .film-controls select {padding:0;max-width:54px}
+  .player-page .film-controls .speed {padding:0;max-width:54px}
 }
 @media(max-height:780px){
   .player-page header {padding-block:.15rem}
@@ -221,3 +216,14 @@
 }
 .guided-film .worked-terms {justify-content:center;gap:.3rem .8rem;font-size:.86rem;line-height:1.4;margin:0 auto .3rem}
 .guided-film .worked-terms dt {padding:.08rem .3rem}
+.part-name {font-size:.93rem;color:#c6e8fa;line-height:1.4;padding-block:.25rem}
+
+@container (max-width:440px){
+  .player-page .film-controls .toggle-play[data-resume=true] {min-width:0;gap:.2rem;font-size:.87rem;padding-inline:.46rem}
+  .player-page .film-controls .toggle-play[data-resume=true] span {display:inline}
+  .player-page .film-controls .toggle-play[data-resume=true] svg {display:none}
+}
+@container (max-width:320px){
+  .player-page .film-controls .toggle-play[data-resume=true]{font-size:.8rem;padding-inline:.23rem}
+  .player-page .film-controls .speed {max-width:50px}
+}

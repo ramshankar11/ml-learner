@@ -1,3 +1,4 @@
+import { exampleArt } from './inline';
 import type { Beat } from '../../../data/lessonTrack';
 import { workings } from '../../../data/workings';
 import type { Illustration } from '../../../data/visualLessons';
@@ -26,6 +27,10 @@ export function state(seq:Sequence,position:number,length:number){
 export function sceneAt(code:string,track:Beat[],index:number,example:Illustration){
   const beat=track[index];
   const plan=plans[planId(code)];
+  if(beat.example){
+    const {id,n}=beat.example;
+    return {seq:exampleArt[id],n,section:id};
+  }
   if(beat.work!==undefined||beat.application){
     const rows=workings[code].rows.length;
     const n=state(plan.work,Math.min(beat.work??rows,rows-1),rows);

@@ -257,7 +257,7 @@ export const experiments:Record<number,Experiment> = {
   58: {
     title: "Which piece should we discard?", measure: "Squared reconstruction error", pairs: [["Discard 3",9],["Discard 4",16]],
     ask: ["4^2+3^2=25","We can keep one singular direction. Would discarding the larger direction cost only one extra unit of squared error?"],
-    explain: ["4^2-3^2=(4-3)(4+3)=7","Orthogonal components contribute squared lengths. A difference of one in length becomes seven in squared cost. That is why we keep the larger singular value."],
+    explain: ["4^2-3^2=(4-3)(4+3)=7","For perpendicular directions, also called orthogonal, squared lengths add. A difference of one in length becomes seven in squared cost. That is why we keep the larger singular value."],
   },
   59: {
     title: "Double the incoming connections", measure: "Second moment after ReLU", pairs: [["100 inputs",1],["200 inputs",2]],
