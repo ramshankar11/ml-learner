@@ -15,6 +15,7 @@ function windows(pool=false){
       {arrow(89+102*i,i?124:69,89+102*i,i?145:50,i?mint:blue)}
       {label(89+102*i,i?165:46,pool?i?'3, 4, 5':'1, 2, 3':i?'4 − 8':'0 − 4',i?mint:blue)}
     </g>)}
+    {n===2&&segment(17,119,pool?266:317,119,gold,3)}
     {n===2&&label(170,191,pool?'3 + 3 − 1 = 5 distinct inputs':'Both outputs are −4',gold)}
   </>);
 }
@@ -33,6 +34,63 @@ const mask=study('Which pairs can exchange information?',3,n=><>
     {label(61+i*108,173,[9,3,6][i],gold,17)}
   </g>)}
 </>);
+const gateBlend=study('A gate chooses a point in the gap',3,n=><>
+  {segment(44,105,296,105,grid,6)}
+  {[44,107,170,233,296].map((x,i)=><g key={x}>
+    {segment(x,96,x,114,i%4?grid:blue,2)}
+    {label(x,139,(.4+i*.1).toFixed(1),white)}
+  </g>)}
+  {label(44,68,'Old',blue)}{label(287,68,'Proposal',gold)}
+  <circle cx="44" cy="105" r="6" fill={blue}/><circle cx="296" cy="105" r="6" fill={gold}/>
+  {n>=1&&<>{arrow(44,85,107,85,mint,2)}{label(107,67,'¼',mint)}</>}
+  {n===2&&<circle cx="107" cy="105" r="7" fill={mint}/>}
+  {label(170,179,['Distance between states = 0.4','Move one of four intervals','New state = 0.5'][n],mint)}
+</>);
+const heads=study('Where does each head land?',3,n=><>
+  {[.1,.8].map((r,i)=>{
+    const y=71+68*i,x=52+224*r;
+    return <g key={i} opacity={n>=i?1:.16}>
+      {label(52,y-15,'2',blue)}{label(276,y-15,'8',gold)}
+      {segment(52,y,276,y,grid,4)}
+      {segment(52,y,x,y,mint,4)}
+      {n>=i&&<><circle cx={x} cy={y} r="6" fill={mint}/>
+        {label(x,y+24,i?'6.8':'2.6',mint)}
+        {label(165,y-14,i?'80% towards 8':'10% towards 8',white,13)}</>}
+    </g>;
+  })}
+  {n===2&&<>{arrow(231,105,74,105,gold,2)}{label(170,188,'First minus second = −4.2',gold)}</>}
+</>);
+const bound=study('Why the estimate lies below log p(x)',5,n=>{
+  // Both vertical gaps use the same scale. These distances are schematic.
+  return <>
+    {segment(23,57,317,57,blue,3)}
+    {label(170,45,'Log probability of the observation',blue,13)}
+    {n>0&&<>{arrow(43,58,43,133,gold,2)}
+      {label(169,86,'Gap to the true posterior',gold)}
+      {label(169,109,'KL divergence ≥ 0',gold)}</>}
+    {n>1&&<>{segment(23,136,317,136,mint,3)}
+      {label(170,158,n===2?'Lower bound':n===3?'Split the joint distribution':'Reconstruction − prior penalty',mint)}
+      {n===3&&<>{segment(50,164,164,164,blue,2)}{segment(172,164,285,164,gold,2)}</>}
+      {n===4&&arrow(298,129,298,63,mint,2)}
+      {n===3&&label(170,181,'p(x, z) = p(x given z) × p(z)',white,13)}
+      {n===4&&label(170,181,'The gap closes when q is exact',white,13)}</>}
+  </>;
+});
+
+const matches=study('Queries choose from source positions',3,n=><>
+  {range(4).map(i=><g key={i}>
+    {rect(78+62*i,42,52,28,blue,3)}
+    {label(104+62*i,61,'K'+(i+1),'#122535',13)}
+  </g>)}
+  {n>=1&&range(2).map(i=><g key={i}>
+    {rect(16,80+42*i,51,32,gold,3)}
+    {label(42,101+42*i,'Q'+(i+1),'#122535')}
+    {range(4).map(j=><g key={j}>
+      {rect(78+62*j,80+42*i,52,32,n===2?mint:grid,3)}
+    </g>)}
+  </g>)}
+  {label(170,183,['Four keys','Two query rows','Eight possible matches'][n],white)}
+</>);
 export const networks:Record<number,Plan>={
   71:plan(windows(),{1:[0,1,2,3],3:tiles('Two rows detect the same edge',['Top',2,7],['Bottom',3,6],['Top × filter',-2,7],['Bottom ×',-3,6],['Row sums',5,3])},[0,1,2,3]),
   72:plan(windows(true),{1:[0,1,2,3,4,5],4:windows(true),7:[1,2,3]},[0,1,2]),
@@ -44,12 +102,12 @@ export const networks:Record<number,Plan>={
     1:flow('Two paths into the cell',['Source','Old','Candidate'],['Gate','Forget','Input'],['Merge','Add']),
     4:cell,5:flow('Decide how much to expose',['Memory','c'],['Bound','tanh c'],['Gate','× o'],['Visible','h']),
     6:graph('Turn a score into a fraction',x=>1/(1+Math.exp(-x)),-5,5,-2,0,Math.log(9)),8:cell},cell),
-  75:plan(bars('Use a quarter of the candidate',['Old',4],['Candidate',10],['Mixture',3,2.5]),{
+  75:plan(gateBlend,{
     1:flow('Two ways to influence the next state',['Old','h'],['Gates','Reset','Update'],['Paths','Proposal','Carry'],['Blend','Next h']),
     4:[0,1,2,3],6:graph('Proposal vs reset gate',r=>Math.tanh(.2+.8*r),0,1,.5,0,1)}),
   76:plan(bars('The shortcut carries a whole unit',['Shortcut',1],['Branch',.02],['Combined',1,.02]),{1:[0,1,2,3,4],5:bars('Opposite slopes can cancel',['Shortcut',1],['Branch',-1],['Net',1,-1])},
     tiles('Keep or omit the shortcut',['Start',1,1],['One layer',-.1,.9],['Two',.01,.81])),
-  77:plan(shares('Each condition narrows the event',['A',.8],['A and B',.4],['Then end',.1]),{1:[0,1,2],3:pass,4:[1,2,3,4],5:pass},pass),
+  77:plan(shares('Each condition narrows the event',['A',.8],['A and B',.4],['End share',.25],['A, B, end',.1]),{1:[0,1,2],3:pass,4:[1,2,3,4],5:pass},pass),
   78:plan(flow('Each extra copy comes with a divisor',['Neighbours','1, 5','1, 5, 1, 5'],['Sum',6,12],['Mean',3,3]),{
     1:[0,1,2],4:tiles('Read one row for each receiver',['Left',0,1,0],['Middle',.5,0,.5],['Right',0,1,0])},[0,1,2]),
   79:plan(tiles('Disjoint matches become single tokens',['Before','a','b','a','b','c'],['Pair','ab','ab','c'],['Units',3]),{
@@ -61,15 +119,15 @@ export const networks:Record<number,Plan>={
     2:[0,1,2,3,4],6:[5,6,7]}),
   81:plan(vectors('Project the query onto two keys',[1,2,'Query'],[2,0,'First key'],[0,2,'Second key']),{1:roles,6:[0,1,2,3,4]},[0,1,2,3,4]),
   82:plan(tiles('Share times value gives a contribution',['Score',0,'ln 3'],['Mass',1,3],['Share',.25,.75],['Sent',1,6])),
-  83:plan(tiles('Compare the two treatments of key 2',['Scores',0,0],['Masked',1,0],['Zeroed',.5,.5],['Output',4,6]),{1:[0,1,2,3,4],
+  83:plan(tiles('Compare the two treatments of key 2',['Scores',0,0],['Masked',1,0],['Both legal',.5,.5],['Output',4,6]),{1:[0,1,2,3,4],
     4:shares('Remove a future key before softmax',['Unmasked',.8044,.1956],['Masked',1],['Late mask',.8044]),7:[3,4]}),
-  84:plan(flow('Two different views of the same pair',['Values','2, 8','2, 8'],['Heads',2.6,6.8],['Gap',-4.2]),{
+  84:plan(heads,{
     1:dense('Keep all head outputs before projecting',['Input','x'],['Heads','A','B','C','D'],['Join','A B C D'],['Project','Output']),4:twoHeads},twoHeads),
   85:plan(tiles('Keep a copy through each addition',['Input',2,6],['Mean',4,4],['Residual',6,10],['Final',9,15]),{
     1:flow('Two updates with a shortcut each',['Input','X'],['First','Attend','X'],['Sum','H'],['Next','FFN','H'],['Sum','Y']),
     6:tiles('Normalise each row separately',['Row 1',1,3],['Row 2',4,2],['Value 1',-1,1],['Value 2',1,-1]),
     7:block},block),
-  86:plan(gridOf('Each query reaches four source keys',2,4,4,4,8),{1:[0,1,2,3],4:mask},mask),
+  86:plan(matches,{1:[0,1,2,3],4:mask},mask),
   87:plan(bars('Double the length, count the entries',['100²',10000],['200²',10000,10000,10000,10000],['100 × 8',800],['200 × 8',800,800]),
     {1:[0,1,2,3,4],4:dense('Weights are shared over positions',['Tokens','t₁','t₂','t₃'],['Same W','Layer'],['Outputs','h₁','h₂','h₃']),
     5:bars('Memory for one full head in MiB',['1,024',2],['2,048',2,2,2,2])}),
@@ -78,7 +136,7 @@ export const networks:Record<number,Plan>={
     1:flow('Two inputs can share one code',['Pair','2, 8','4, 6'],['Mean',5],['Decode','5, 5']),
     4:graph('Average cost of one shared answer',c=>((4-c)**2+(6-c)**2)/2,3,7,4,6,5)},
     plot('Mean squared reconstruction error',[4,2],[5,1],[6,2])),
-  90:plan(flow('Account for the gap from the posterior',['Data','x'],['Distributions','q(z|x)','p(z|x)'],['Gap','KL ≥ 0'],['Bound','log p − KL']),{
+  90:plan(bound,{
     1:[0,1],3:graph('One fixed scale, different noise',e=>2+.5*e,-2,2,-1,0,1),
     4:[5,6,7],8:flow('Two terms determine the lower bound',['Code','z'],['Evaluate','Fit','KL cost'],['Combine','Fit − KL'])},
     plot('A positive shift in noise lifts the code',[-1,1.5],[0,2],[1,2.5])),

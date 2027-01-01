@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { explanations } from '../../data/explanations';
+import { Drawing, planId, plans, state } from './visuals/Companion';
 import { Latex } from '../engine/Latex';
 import { workings, type Working } from '../../data/workings';
 import { MathText } from './MathText';
@@ -61,14 +63,28 @@ function TryChange({item}:{item:Variation}) {
 }
 
 export function WorkedMath({item,code}:{item:Working;code?:string}) {
+  const [row,setRow]=useState(0);
+  const guide=code?explanations[code]:undefined;
+  const sequence=code?plans[planId(code)]?.work:undefined;
   const terms=code && keys[code];
   const interactive=code && variations[code];
   return <section className="worked" aria-label={item.title}>
     <h3>{item.title}</h3>
     {terms && <dl className="worked-terms">{terms.map(([name,description])=>
       <div key={name}><dt><Latex math={name}/></dt><dd>{description}</dd></div>)}</dl>}
+    {guide&&sequence&&<div className="worked-explanation">
+      <Drawing seq={sequence} n={state(sequence,row,item.rows.length)} caption={item.rows[row][0]}/>
+      <div>
+        <label className="atlas-slider"><span>{item.rows[row][0]}</span><output>{row+1} / {item.rows.length}</output>
+          <input type="range" min={1} max={item.rows.length} value={row+1}
+            aria-label="Worked example step" aria-valuetext={item.rows[row][0]}
+            onChange={e=>setRow(e.currentTarget.valueAsNumber-1)}/>
+        </label>
+        <div aria-live="polite">{guide.steps[row]}</div>
+      </div>
+    </div>}
     <ol>{item.rows.map(([label,math],index)=>
-      <li key={index}><span>{label}</span><Latex className="worked-value" math={'\\displaystyle '+math}/></li>)}</ol>
+      <li key={index} aria-current={guide&&index===row?"step":undefined}><span>{label}</span><Latex className="worked-value" math={'\\displaystyle '+math}/></li>)}</ol>
     <div className="worked-note"><MathText text={item.conclusion}/></div>
     {interactive && <TryChange item={interactive}/>}
   </section>;

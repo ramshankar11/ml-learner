@@ -14,7 +14,7 @@ import { systems } from './systems';
 export const plans:Record<number,Plan>={...foundations,...models,...networks,...systems};
 export const planId=(code:string)=>Number(code.split('-')[1])*(code.startsWith('intro-')?-1:1);
 
-function state(seq:Sequence,position:number,length:number){
+export function state(seq:Sequence,position:number,length:number){
   const frames=Array.isArray(seq)?seq:seq.cues;
   const last=(frames?.length??(seq as Study).count)-1;
   const n=length===1?last:Math.round(position*last/(length-1));
@@ -26,9 +26,9 @@ function state(seq:Sequence,position:number,length:number){
 export function sceneAt(code:string,track:Beat[],index:number,example:Illustration){
   const beat=track[index];
   const plan=plans[planId(code)];
-  if(beat.work!==undefined){
+  if(beat.work!==undefined||beat.application){
     const rows=workings[code].rows.length;
-    const n=state(plan.work,Math.min(beat.work,rows-1),rows);
+    const n=state(plan.work,Math.min(beat.work??rows,rows-1),rows);
     return {seq:plan.work,n,section:'work'};
   }
   if(beat.picture){
@@ -49,7 +49,7 @@ export function sceneAt(code:string,track:Beat[],index:number,example:Illustrati
 }
 
 export type Scene=ReturnType<typeof sceneAt>;
-function Drawing({seq,n,caption}:{seq:Study;n:number;caption:string}){
+export function Drawing({seq,n,caption}:{seq:Study;n:number;caption:string}){
   return <div className="guided-drawing">
     <svg viewBox="0 0 340 198" role="img" aria-label={seq.title+'. '+caption}
       className="film-art derivation lesson-visual">

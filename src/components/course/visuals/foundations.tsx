@@ -1,7 +1,17 @@
 import { plan, bars, shares, tiles, flow, dense, vectors, plot, graph, gridOf, cue, study, type Plan } from './instruments';
 import { range, segment, rect, label, arrow, mint, gold, blue, rose, grid, dim, white } from '../Stage';
 
-const half=graph('How many halvings from one?',x=>2**x,-3,0,-1,-2,-3);
+const half=study('Count backwards from one whole',3,n=><>
+  {range(n===0?1:3).map(i=><g key={i}>
+    {range(2**(i+1)).map(j=><g key={j}>
+      {rect(26+256*j/(2**(i+1)),44+i*41,256/2**(i+1)-2,28,j?grid:mint,2)}
+    </g>)}
+    {label(305,64+i*41,['½','¼','⅛'][i],mint,17)}
+    {n===2&&label(41,64+i*41,-1-i,'#10232b',13)}
+    {n===2&&segment(21,44+i*41,21,72+i*41,gold,2)}
+  </g>)}
+  {label(170,179,['Undo one doubling','Halve three times','⅛ is three steps below one'][n],white)}
+</>);
 const powers=graph('Double once per step',x=>2**x,-2,4,0,1,2,3,4);
 const sums=tiles('One address at a time',['Index',1,2,3],['Value',2,5,3],['Sum',2,7,10],['Product',2,10,30]);
 const norm=vectors('From a displacement to a direction',[3,0,'Across'],[3,4,'Up',3,0],[3,4,'Displacement'],[.6,.8,'Unit step']);
@@ -74,6 +84,52 @@ const alerts=study('Keep the eight hits in sight',4,n=><>
   {n>1&&label(249,163,n===2?'Recall':'Precision',mint)}
 </>);
 
+// Keep both scales fixed. As h falls the chord becomes a tangent.
+const localSlope=study('From two points to a local slope',4,n=>{
+  const x=(v:number)=>45+235*(v-2.8),y=(v:number)=>158-22*(v-8);
+  const h=[0,.7,.3,0][n],end=3+h;
+  return <>
+    {segment(22,158,316,158,dim)}
+    <polyline points={range(101).map(i=>{const t=2.8+i/100;return x(t)+','+y(t*t);}).join(' ')}
+      stroke={blue} fill="none" strokeWidth="3"/>
+    {segment(x(3),158,x(3),y(9),dim,1,true)}
+    {n>0&&segment(x(2.86),y(9-.14*(6+h)),x(3.8),y(9+.8*(6+h)),mint,2.5)}
+    {n>0&&n<3&&<>
+      {segment(x(3),y(9),x(end),y(9),gold,2,true)}
+      {segment(x(end),y(9),x(end),y(end*end),gold,2,true)}
+      <circle cx={x(end)} cy={y(end*end)} r="5" fill={gold}/>
+    </>}
+    <circle cx={x(3)} cy={y(9)} r="5" fill={mint}/>
+    {label(70,48,n===0?'At x = 3':n===3?'As h → 0':'h = '+h,gold)}
+    {label(70,72,n===0?'Height 9':'Slope '+(6+h),mint)}
+    {label(170,182,n===0?'Start at (3, 9)':n===3?'Tangent at a single point':'Slope = rise ÷ horizontal step',white)}
+  </>;
+});
+const saddle=study('Two cuts through the same flat point',3,n=><>
+  {range(2).map(i=>{
+    const x=84+172*i,c=i?gold:blue;
+    return <g key={i}>
+      {segment(x-72,105,x+72,105,dim)}
+      {segment(x,44,x,166,dim)}
+      <path d={'M'+(x-65)+' '+(i?161:49)+' Q '+x+' '+(i?49:161)+' '+(x+65)+' '+(i?161:49)}
+        fill="none" stroke={n>i?c:grid} strokeWidth="3"/>
+      <circle cx={x} cy="105" r="4" fill={white}/>
+      {n>i&&<circle cx={x+65} cy={i?161:49} r="5" fill={c}/>}
+      {label(x,185,i?'Along y':'Along x',c)}
+    </g>;
+  })}
+</>);
+
+const bits=study('The same share on two scales',3,n=><>
+  {range(5).map(i=><g key={i}>
+    {rect(30+56*i,52,53,43,n>0&&i>1?mint:grid,4)}
+    {label(57+56*i,80,i>1?1:0,n>0&&i>1?'#0e1b29':white)}
+    {n===2&&range(20).map(j=><g key={j}>
+      {rect(31+56*i+10*(j%5),115+10*Math.floor(j/5),9,9,i>1?mint:grid,1)}
+    </g>)}
+  </g>)}
+  {label(170,181,['Five observations','Three of five','Sixty of one hundred'][n],white)}
+</>);
 export const foundations:Record<number,Plan>={
   [-1]:plan(bars('One extra unit on each prediction',['Double 3',6],['Target',6,1],['At four',8,1])),
   [-2]:plan(bars('One input, two heights',['Input',2],['Measured',5],['Prediction',4])),
@@ -90,7 +146,7 @@ export const foundations:Record<number,Plan>={
     6:plot('Growth, then the same rate of decay',[0,10],[1,12],[2,9.6]),
     7:plot('More divisions of one unit of time',[1,2],[2,2.25],[4,1.25**4],[8,1.125**8],[16,1.0625**16]),
     9:bars('Fill half of what remains',['First',1],['Second',1,.5],['Third',1,.5,.25],['Limit',2])}),
-  4:plan(cue(half,0,2,2),{1:[0,1,2],3:plot('Steps add when factors multiply',[0,1],[1,2],[2,4],[3,8],[4,16],[5,32]),
+  4:plan(half,{1:[0,1,2],3:plot('Steps add when factors multiply',[0,1],[1,2],[2,4],[3,8],[4,16],[5,32]),
     5:graph('Number to its base-two logarithm',Math.log2,.125,8,1,2,4,8,1,.5,.125)}),
   5:plan(tiles('Redistribute twelve units equally',['Original',6,2,4],['Move two',-2,2,0],['Equal',4,4,4]),{
     1:sums,4:[1,2,3,4],5:sums,7:bars('The tallest pile is at address 2',['Index 1',2],['Index 2',5],['Index 3',3]),8:staircase},sums),
@@ -101,10 +157,10 @@ export const foundations:Record<number,Plan>={
   7:plan(vectors('A correction, then a stretch',[2,5,'Start'],[1,8,'Correction',2,5],[2,16,'Double']),{
     1:[0,1],2:vectors('Add corresponding components',[2,3,'First'],[3,2,'Change',2,3],[3,2,'Result']),4:[2,3,4],
     6:tiles('Each coordinate has its own change',['Weight','w₁','w₂','w₃'],['Change','Δ₁','Δ₂','Δ₃'],['Updated','w₁ + Δ₁','w₂ + Δ₂','w₃ + Δ₃'])}),
-  8:plan(vectors('There is still only one direction',[2,3,'One copy'],[6,9,'Three copies'],[8,12,'Sum']),{
+  8:plan(vectors('There is still only one direction',[2,3,'One copy'],[6,9,'Three copies'],[8,12,'One of each']),{
     1:[0,1],4:[2,3,0,1],6:vectors('Build the same destination another way',[1,1,'First basis'],[1,-1,'Second basis'],[2,2,'Two copies'],[3,1,'One copy',2,2],[3,1,'Sum'])}),
   9:plan(cue(norm,1,2,3),{1:[0,1,4],4:[2,3,4],6:norm,8:norm}),
-  10:plan(vectors('Their perpendicular parts cancel',[2,3,'First vector'],[3,-2,'Quarter turn']),{
+  10:plan(vectors('Opposite contributions cancel',[2,3,'First vector'],[3,-2,'Quarter turn']),{
     1:[0,1,2,3],4:vectors('Only the parallel part contributes',[1,0,'Unit axis'],[2,3,'Vector'],[2,0,'Projection'],[2,3,'Remainder',2,0]),
     7:vectors('A quarter turn leaves zero overlap',[4,-1,'Weights'],[1,4,'Perpendicular'])},multiply),
   11:plan(cue(flow('Row times column',['Row','3   4'],['Column',3,4],['Squares',9,16],['Sum',25]),0,1,3),{
@@ -136,7 +192,7 @@ export const foundations:Record<number,Plan>={
   19:plan(vectors('The vertical direction is preserved',[0,3,'Original'],[0,15,'Five copies']),{
     1:[0,1,2,3,4],5:graph('Zero determinant at 1 and 3',x=>(2-x)**2-1,0,4,0,1,2,3),
     8:vectors('A quarter turn has no fixed real axis',[1,0,'Start'],[0,1,'Quarter turn'],[-1,0,'Half turn'])},[0,1,2,4]),
-  20:plan(graph('Zoom in on the slope near three',x=>x*x,2.5,3.5,2.5,3.5,3.1,3),{
+  20:plan(localSlope,{
     5:graph('On the square curve, close in on two',x=>x*x,1,3,3,2.5,2.1,2),
     8:graph('A corner has two different slopes',Math.abs,-1,1,-1,-.2,0,.2,1)}),
   21:plan(bars('Each term contributes its own slope',['Square',8],['Linear',3],['Total',8,3]),{
@@ -163,14 +219,14 @@ export const foundations:Record<number,Plan>={
     1:[0,1,2,3,4],4:graph('Changing w shifts the error by 3h',h=>(-3+3*h)**2,0,.2,.2,.1,.01,0),
     7:dense('One contribution per input',['Error','2e'],['Feature','x₁','x₂','x₃'],['Slope','2ex₁','2ex₂','2ex₃'])},[0,2,1,4]),
   26:plan(graph('A negative slope moves w right',w=>(w-4)**2,0,5,1,1,1.6),{1:[0,1,2,3,4],4:bars('Add the two predicted changes',['Weight',-.18],['Bias',-.12],['Together',-.18,-.12]),6:bars('Perpendicular steps cancel',['Weight',-.18],['Bias',.18],['Net',-.18,.18])}),
-  27:plan(bars('Leave the saddle in two directions',['Origin',0],['Along x',1],['Along y',-1]),{1:[0,1,2,3,4],
+  27:plan(saddle,{1:[0,1,2,3,4],
     3:study('The chord stays above the bowl',5,n=>{
       const x=50+60*n,y=158-(n-2)**2*28;
       return <><path d="M50 46 Q170 270 290 46" stroke={mint} strokeWidth="3" fill="none"/>
         {segment(50,46,290,46,blue,3)}{segment(x,46,x,y,gold,3)}
         <circle cx={x} cy={y} r={6} fill={gold}/>{label(170,187,'Gold gap ≥ 0',gold)}</>;
     })}),
-  28:plan(gridOf('What share of observations are ones?',1,5,0,3,3),{
+  28:plan(bits,{
     1:[0,1,2,3],4:bars('Deviations from five sum to zero',['Below',-4,-3,-3,-2],['Above',12],['Total',-12,12]),
     6:[0,4],7:histogram,9:shares('Shares sum to one',['At 1',.2],['At 2',.2,.4],['At 3',.2,.4,.2],['At 17',.2,.4,.2,.2])}),
   29:plan(bars('Same squared gaps, different divisors',['Centre',4],['Squares',4,4],['Population',4],['Sample',8]),{

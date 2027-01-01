@@ -78,14 +78,16 @@ test('Each paragraph and equation is rendered directly in the reading', () => {
     for (const item of maths) katex.renderToString(item,{throwOnError:true,strict:'error'});
     assert.equal(html.match(/class="worked-value"/g)?.length,work.rows.length);
     for (const p of paragraphs) assert.doesNotMatch(p.split('$').filter((_,i)=>i%2===0).join(' '),/[=×÷]/,step.key);
-    assert.doesNotMatch(html, /<summary|<[^>]*\shidden\b|display:\s*none/);
+    // Skip quoted attribute values. "A hidden variable" inside an SVG's
+    // accessible description is not the HTML hidden attribute.
+    assert.doesNotMatch(html, /<summary|<(?:[^>"]|"[^"]*")*\shidden\b|display:\s*none/);
     assert.doesNotMatch(html,/<button|<details|katex-error|NaN|Infinity/);
     assert.match(html, /<figure /);
     assert.match(html, /<figcaption>/);
     assert.doesNotMatch(html, /<input(?![^>]*type="range")/);
     const example=figureFor(step)!;
     assert.ok(example.after>0 && example.after<=paragraphs.length,step.key);
-    assert.equal(html.match(/<h2[ >]/g)?.length,example.headings.length+1,step.key);
+    assert.equal(html.match(/<h2[ >]/g)?.length,example.headings.length+2,step.key);
     assert.ok(matchesReading(step,example.question));
     for (const [index,heading] of example.headings) {
       assert.ok(index>=1 && index<=paragraphs.length,step.key);

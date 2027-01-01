@@ -214,7 +214,8 @@ export function FilmPlayer({code,recall=false,practice=false}:{code:string;recal
         setThink(e.target.checked);
         try{localStorage.setItem('atlas-think',String(e.target.checked));}catch{/* private mode */}
       }}/>Pause at questions</label>
-      {end>0&&<button className="retrace" aria-label={trace===undefined?'Trace this diagram again':'Return to current diagram'}
+      {beat.application&&<button type="button" className="retrace" onClick={()=>seek(frames.findIndex(b=>b.work===0))}>See steps</button>}
+      {!beat.application&&end>0&&<button className="retrace" aria-label={trace===undefined?'Trace this diagram again':'Return to current diagram'}
         title="Replay the changes in the diagram" onClick={()=>{
           setRunning(false);
           setTrace(trace===undefined?0:undefined);

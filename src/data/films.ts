@@ -423,9 +423,9 @@ export const films: Record<string, Film> = {
     ["c_{\\rm new}=3+0=3","The closed input gate adds nothing. Deciding what to keep, write and show are separate jobs."],
   ] },
   'lesson-75': { earlier: 'lesson-74', frames: [
-    ["h=5\\quad\\tilde h=0","A gated recurrent unit proposes replacing five with zero. Has it forgotten everything?"],
+    ["h=0.5\\quad\\tilde h=0","A gated recurrent unit proposes replacing a half with zero. Has it forgotten everything?"],
     ["80\\%\\ \\text{old}\\quad20\\%\\ \\text{new}","The update gate can keep part of the previous state. Suppose we write just one fifth of the replacement."],
-    ["0.8(5)+0.2(0)=4","Four survives. The reset gate helps form the proposal. The update gate decides how much actually enters memory."],
+    ["0.8(0.5)+0.2(0)=0.4","Four tenths survive. The reset gate helps form the proposal. The update gate decides how much actually enters memory."],
   ] },
   'lesson-76': { earlier: 'lesson-54', frames: [
     ["y=x+F(x)","If a learned branch goes flat, can a slope still reach the layer before it?"],

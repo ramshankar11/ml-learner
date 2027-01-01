@@ -340,9 +340,9 @@ export const experiments:Record<number,Experiment> = {
     explain: ["0.75(8)+0(-1)=6","The retained part is still six. Closing the input gate prevents a new write. It cannot restore what the forget gate has already removed."],
   },
   75: {
-    title: "Whose share grows?", measure: "Updated state", pairs: [["Gate 0.25",5.5],["Gate 0.75",8.5]],
-    ask: ["h'=4+z(10-4)","Rewrite the update as the old state plus part of a gap. Increase z by one half. How far should the state move?"],
-    explain: ["4+0.75(6)=8.5","The gap is six, so half the gap is three. Here z weights the candidate. If a formula uses z on the old state, increasing it has the opposite effect."],
+    title: "Whose share grows?", measure: "Updated state", pairs: [["Gate 0.25",0.5],["Gate 0.75",0.7]],
+    ask: ["h'=0.4+z(0.8-0.4)","Rewrite the update as the old state plus part of a gap. Increase z by one half. How far should the state move?"],
+    explain: ["0.4+0.75(0.4)=0.7","The gap is four tenths. Moving halfway across it adds two tenths. Here z weights the candidate. If a formula uses z on the old state, increasing it has the opposite effect."],
   },
   76: {
     title: "Can a shortcut cancel?", measure: "Returning slope", pairs: [["Branch slope 0.02",1.02],["Branch slope −1",0]],

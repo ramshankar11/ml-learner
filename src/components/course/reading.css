@@ -179,3 +179,24 @@
   .worked li > span:first-child {font-size:.9rem;}
   .atlas-token.long {font-size:.93em;}
 }
+
+.reading-thought {display:block}
+.reading-thought + .reading-thought {margin-top:.45em}
+.formula-reading {background:#142131; border-radius:10px}
+.formula-reading .atlas-equation {margin:0}
+.formula-note {padding:.6rem 1rem .85rem; border-top:1px solid #263b51; color:#c4d9e9; font-size:.91em; line-height:1.55}
+.worked li[aria-current=step] {background:#16324a; box-shadow:inset 3px 0 #7fbcff}
+.worked-explanation label {color:#add3fc; font-weight:550}
+.worked-explanation {margin-top:.9rem; min-width:0}
+.worked-explanation {grid-column:1/-1; color:#d8e4ef; font-size:.92em; line-height:1.52; padding-block:.55em .3em; display:grid; align-items:center; gap:1em}
+.worked-explanation .guided-drawing {background:#0d1b2c; border-radius:.6rem; container-type:inline-size}
+.worked-explanation .film-art {max-height:58cqw}
+.lesson-application {margin-top:1.6em; padding:.2rem .2rem .15rem 1rem; border-left:3px solid #74d6bb}
+.lesson-application h2 {color:#a2eed8; font-size:1.08em; margin-bottom:.45rem}
+@media(min-width:670px){
+  .worked-explanation:has(.guided-drawing) {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(max-width:640px){
+  .worked-action {width:100%}
+  .worked-explanation .film-art {max-height:min(58cqw,215px)}
+}

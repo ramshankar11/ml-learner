@@ -57,18 +57,21 @@ function Blackboard({code,track,index,scene,trace}:BoardProps){
   const formula=beat.equation??(row!==undefined?workings[code].rows.at(-1)?.[1]:undefined);
   return <>
     <Companion code={code} track={track} index={index} example={example} step={scene===undefined?companionScene(code,track,index):scene} trace={trace}/>
+    {row!==undefined&&beat.equation&&<div className="working-cue">
+      <span>{row+1} / {workings[code].rows.length}</span>
+      {workings[code].rows[row][0]}
+    </div>}
     {formula&&<Formula math={formula}/>}
   </>;
 }
 export function GuidedBoard({code,track,index,pause,scene,trace}:BoardProps&{pause:()=>void}){
   const beat=track[index];
-  const operation=beat.work!==undefined && beat.equation && !beat.lead ? workings[code].rows[beat.work][0] : undefined;
   return <div className="teaching-stage" data-key={beat.visual?code+'-'+beat.visual.n:beat.shot}>
     <div className="film-board" onInput={pause}>
       <Blackboard code={code} track={track} index={index} scene={scene} trace={trace}/>
     </div>
     <div className="film-caption" key={index} aria-live="off">
-      <div><MathText text={operation??beat.text}/></div>
+      <div><MathText text={beat.text}/></div>
     </div>
   </div>;
 }
