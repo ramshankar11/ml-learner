@@ -6,7 +6,7 @@ export type Derivation = { covered:number; scenes:{title:string;shots:Shot[]}[] 
 export const derivations:Record<string,Derivation> = {
   'intro-1': { covered: 4, scenes: [
     { title: "What did the examples tell us?", shots: [
-      ["fit0","1\\to3\\qquad2\\to5\\qquad3\\to7","Only three answers have been measured. If the input is four, what would you guess? More importantly, which part of these examples told you what to do?"],
+      ["fit0","1\\to3\\qquad2\\to5\\qquad3\\to7","A model is a rule we use to make a prediction. Read each gold dot from the bottom up. Above input one, the measured answer is three. Above two, it’s five. What pattern could give us an answer for four?"],
       ["fit1","5-3=2\\qquad7-5=2","Read the bottom numbers from left to right. Each time we move one place across, we climb two. That tells us how fast the answers change."],
       ["fit2","1(2)=2\\quad2(2)=4\\quad3(2)=6","So let's double the input. The green dots climb at exactly the right rate. Every single answer is still wrong. Which part of our guess needs fixing?"],
       ["fit3","3-2=5-4=7-6=1","Look at the vertical gaps. Each is one. If we changed how steeply the line climbs, the gaps would change by different amounts. We need the same change everywhere."],
@@ -21,7 +21,7 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'intro-4': { covered: 4, scenes: [
     { title: "Which knob controls which mistake?", shots: [
-      ["knob0","\\hat y=wx+b","The little roof over y marks our guess. We supply x, the input. The settings w and b are called parameters. Suppose both the input one and the input three need corrections. How do we know which setting to turn?"],
+      ["knob0","\\hat y=wx+b","Parameters are the settings that shape a model’s predictions. The weight w multiplies the input x. The bias b adds a fixed amount. The little roof over y marks the result as a prediction."],
       ["knob1","w=1,\\ b=0\\quad\\Rightarrow\\quad[1,3]","Start with a weight of one and no bias. The line just copies the inputs. Our targets are three and seven. We are short by two on the left and four on the right."],
       ["knob2","b:0\\to2\\quad\\Rightarrow\\quad[3,5]","Try adding two to every answer. The left dot is perfect. The right dot still needs another two. No amount of sliding the line up and down will fix both."],
       ["knob3","w:1\\to2,\\ b=0\\quad\\Rightarrow\\quad[2,6]","Undo that change. Increase the multiplier by one instead. The left guess rises by one, and the right guess rises by three. Now both misses are exactly one."],
@@ -35,7 +35,7 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'lesson-20': { covered: 4, scenes: [
     { title: "What would a slope at a point mean?", shots: [
-      ["slope0","f(x)=x^2\\qquad f(2)=4","Here is a puzzle. On a line we measure slope using two points. But on a curve each pair gives a different answer. How steep is the curve right at two?"],
+      ["slope0","f(x)=x^2\\qquad f(2)=4","A derivative measures the slope of a curve at one point. Our curve passes through two across, four up. A slope usually needs two points. How close must the second one get?"],
       ["slope1","\\frac{9-4}{3-2}=5","Take one step to the right. The height rises by five. The gold line describes the whole trip. Can you see how it cuts across the bend?"],
       ["slope2","\\frac{6.25-4}{2.5-2}=4.5","Halve the step. The new height is six and a quarter. Our rise is two and a quarter over half a step. The slope has already changed."],
       ["slope3","\\frac{4.41-4}{2.1-2}=4.1","Shrink the step to a tenth and we get four point one. A much shorter trip gives a better view of how the curve is pointing where we started."],
@@ -50,7 +50,7 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'lesson-22': { covered: 2, scenes: [
     { title: "Follow a tiny change", shots: [
-      ["chain0","u=3x-2\\qquad L=u^2","A setting changes an intermediate value. That value changes a loss. We want to know how strongly the first number affects the last. Start with x equal to two."],
+      ["chain0","u=3x-2\\qquad L=u^2","The chain rule tracks a small change through successive calculations. First x determines u. Then squaring u gives the loss L. If x starts at two, how much can a tiny change affect L?"],
       ["chain1","2\\ \\longrightarrow\\ 4\\ \\longrightarrow\\ 16","Triple two and subtract two. That gives four. Squaring gives sixteen. We will keep this row visible so that we can measure every change against it."],
       ["chain2","2.01\\ \\longrightarrow\\ 4.03","Increase the first setting by one hundredth. The middle value moves by three hundredths. Subtracting a fixed two made no difference to the size of the movement."],
       ["chain3","4.03^2=16.2409","The loss rose by just over twenty-four hundredths. Which of those two arrows made that change so large?"],
@@ -61,7 +61,7 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'lesson-29': { covered: 15, scenes: [
     { title: "When does a gap of two matter?", shots: [
-      ["spread0","[9,11]\\qquad[5,15]","Both groups balance at ten. A new reading of twelve arrives. Which group would you be more surprised to see it in?"],
+      ["spread0","[9,11]\\qquad[5,15]","Standard deviation measures spread around the mean. Both groups average ten. A reading of twelve is two units above either mean. Which group makes that gap look unusual?"],
       ["spread1","12-10=2","The raw gap gives the same answer twice. Yet in the top group twelve lies beyond both observations. In the bottom group it is quite close to the middle."],
       ["spread2","[-1,1]\\qquad[-5,5]","Slide the centre to zero. The positions now show signed deviations. A negative deviation means below the mean. Could we average these deviations to measure spread?"],
       ["spread3","\\frac{-1+1}{2}=\\frac{-5+5}{2}=0","Both come out zero. This will happen for every list, because the mean is the balance point. We have thrown away precisely the difference we wanted to measure."],
@@ -81,17 +81,17 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'lesson-32': { covered: 8, scenes: [
     { title: "Which cases are we counting?", shots: [
-      ["cases0","100\\ \\text{cases}\\qquad10\\ \\text{positive}","Imagine one hundred observations. Ten really are positive. A detector flags some of the observations. We want to know whether we can trust a flag."],
-      ["cases1","8\\ \\text{caught}\\quad 2\\ \\text{missed}","Among the ten positives it catches eight. If the detector is eighty percent successful at finding positives, should we trust eighty percent of its flags?"],
+      ["cases0","100\\ \\text{cases}\\qquad10\\ \\text{positive}","Conditional probability counts only cases that meet a condition. Ten of these hundred cases are positive. A detector flags some cases. Among just the flagged cases, how many are really positive?"],
+      ["cases1","8\\ \\text{caught}\\quad 2\\ \\text{missed}","An event is a set of outcomes. Here the event “positive” has ten dots. Eight are flagged, so the chance of a flag among positives is eight in ten. Can we reverse that statement?"],
       ["cases2","8+12=20\\ \\text{flags}","Bring the negatives back. Twelve of them also raised a flag. The first question never asked us to count those twelve. The question about trust absolutely depends on them."],
       ["cases3","P(\\text{positive}\\mid\\text{flag})=\\frac8{20}=0.4","Hide everything without a flag. Eight genuine positives remain among twenty flags. The vertical bar means given. What follows it selects the group we keep."],
     ] },
     { title: "Build Bayes’ rule from the dots", shots: [
-      ["cases4","P(A\\cap B)=\\frac{10}{100}\\frac8{10}=0.08","Call being positive A, and being flagged B. Pick a random observation. The chance of reaching the overlap is the chance of landing in the positive group times the fraction flagged inside it."],
+      ["cases4","P(A\\cap B)=\\frac{10}{100}\\frac8{10}=0.08","The joint probability is the chance that both events happen. To reach a green dot, first land among the ten positives, then among the eight flagged within those ten."],
       ["cases5","P(A\\cap B)=\\frac{20}{100}\\frac8{20}=0.08","Count in the reverse order. A fifth of the observations are flagged. Two fifths of those are positive. Both routes end at the same eight dots."],
       ["cases6","P(A)P(B\\mid A)=P(B)P(A\\mid B)","These are two names for a single overlap. The rule we need comes from writing that fact as an equation. Can you isolate the fraction of flags that are genuine?"],
       ["cases7","P(A\\mid B)=\\frac{P(A)P(B\\mid A)}{P(B)}","Divide both sides by the probability of a flag. That is Bayes’ rule. The top counts the overlap as a share of everyone. The bottom converts it into a share of the flagged group."],
-      ["cases8","P(B)=0.1(0.8)+0.9(12/90)=0.20","Suppose we only know the detector’s two flag rates. Every flag comes from one of two groups. Add the genuine and false contributions to recover the missing denominator."],
+      ["cases8","P(B)=0.1(0.8)+0.9(12/90)=0.20","A with a raised c means the complement, the ninety negatives. Add flags from positives and negatives. This gives the overall, or marginal, probability of a flag."],
     ] },
     { title: "Same detector, different population", shots: [
       ["cases9","50(0.8)=40\\qquad50(12/90)\\approx6.67","What if half the population is positive? Keep the detector’s two rates unchanged. Per hundred cases we now expect forty real flags and about seven false ones. These are average counts over many batches."],
@@ -101,7 +101,7 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'lesson-42': { covered: 21, scenes: [
     { title: "Can a worse-looking line be better?", shots: [
-      ["reg0","(1,3)\\quad(2,6)\\quad(3,7)","Three observations. The first jump is three, the next is one. A straight line has to climb at a constant rate. Which mistake should we allow it to make?"],
+      ["reg0","(1,3)\\quad(2,6)\\quad(3,7)","With one input, linear regression fits a straight line to the data. Least squares chooses the line with the smallest sum of squared vertical gaps. These dots rise by three, then one. Where should the line miss?"],
       ["reg1","\\hat y=2x+1\\quad\\Rightarrow\\quad[3,5,7]","Connect the two end points. Two answers are perfect. Only the middle one is wrong, by one unit. It looks difficult to beat."],
       ["reg2","0^2+(-1)^2+0^2=1","The vertical gaps are prediction minus observation. Put a square on each gap. Our total cost is the area of the one visible square."],
       ["reg3","\\hat y=2x+1+\\tfrac13","Now move the line up a third. Look at the two new squares at the ends. We have made two perfect predictions worse. Would you move it back?"],
@@ -126,7 +126,7 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'lesson-46': { covered: 10, scenes: [
     { title: "Why would subtraction help?", shots: [
-      ["descent0","L(w)=(w-3)^2","Imagine you can only see the loss at your present setting and how it changes nearby. You are at one. How would you find a better setting without trying every weight?"],
+      ["descent0","L(w)=(w-3)^2","Gradient descent reduces loss by taking small steps against the local slope. The weight starts at one. If we could see only the ground nearby, which direction would bring the loss down?"],
       ["descent1","L(1)=4\\qquad L(1.1)=3.61","Nudge the weight to the right. The loss falls. A tenth of a unit to the right saved point three nine. The local slope should be close to minus four."],
       ["descent2","L'(1)=2(1-3)=-4","Differentiate the square. The slope tells us the change in loss per unit change in weight, for a very small step. A negative slope says increasing the weight helps here."],
       ["descent3","w_{\\rm new}=w-\\eta L'(w)","We want a positive move when the slope is negative and a negative move when it is positive. Subtracting does both. Eta is the learning rate. It converts the slope into an actual distance."],
@@ -151,7 +151,7 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'lesson-54': { covered: 11, scenes: [
     { title: "Which weight deserves more of the change?", shots: [
-      ["bp0","x=2,\\quad a=1,\\quad b=2,\\quad y=3","Here is a two-weight network. The input is two, and we want an answer of three. If a prediction is too high, is it fair to lower both weights by the same amount?"],
+      ["bp0","x=2,\\quad a=1,\\quad b=2,\\quad y=3","Backpropagation works backwards from a loss to find how each weight affects it. Follow the input two through weights a and b. We want three. If the answer is too high, which weight matters more?"],
       ["bp1","h=ax=2\\qquad\\hat y=bh=4","Follow the input. The first multiplication leaves two unchanged. Save that hidden value. The second multiplication doubles it. We are one too high."],
       ["bp2","L=(\\hat y-3)^2=(4-3)^2=1","Square the miss. The loss is one. This is the forward pass. We now have a number we can try to improve. Let’s test each weight separately before reaching for a derivative."],
       ["bp3","a:1\\to1.01\\qquad L=1.04^2=1.0816","Raise the first weight by one hundredth. The hidden value rises by two hundredths. The second weight doubles that change. A four-hundredths increase in the prediction raises loss by about eight hundredths."],
@@ -179,9 +179,9 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'lesson-82': { covered: 11, scenes: [
     { title: "Matching and carrying are different jobs", shots: [
-      ["att0","q=[1,0]\\qquad k_1=[2,1],\\quad k_2=[0,5]","Suppose two positions can send information to the current token. The first is a good match. The second carries a much larger value. Which one will contribute more?"],
+      ["att0","q=[1,0]\\qquad k_1=[2,1],\\quad k_2=[0,5]","Attention mixes values using weights based on how well each key matches the query. The first key matches better, but the second carries a larger value. Which will contribute more to the mixture?"],
       ["att1","q\\cdot k_1=1(2)+0(1)=2","The query asks for the first coordinate. Multiply matching entries and add. The first key earns a score of two. We have measured how well it matches, but we have not touched its value yet."],
-      ["att2","q\\cdot k_2=1(0)+0(3)=0","The other key scores zero. Dividing the raw scores by their sum would erase it. And if the scores were negative, that recipe could give negative shares. We need a different conversion."],
+      ["att2","q\\cdot k_2=1(0)+0(5)=0","The five is paired with zero, so the second score is zero. Dividing by the sum would give it no share at all. With mixed signs we could even get negative shares. How can we avoid that?"],
     ] },
     { title: "Why divide by the square root?", shots: [
       ["width0","s=q_1k_1+\\cdots+q_dk_d","Each extra coordinate gives us another product to add. Suppose the products fluctuate independently around zero, each with variance one. Think of the score before we know whether two tokens really match."],
@@ -206,8 +206,8 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'intro-2': { covered: 4, scenes: [
     { title: "Which number can the model see?", shots: [
-      ["rows0","[2,5]","Take the middle example from the last lesson. If I give you both numbers, predicting the second is ridiculously easy. What must I cover up before you try?"],
-      ["rows1","2\\longrightarrow\\ ?","The number two is available when we predict. That makes it an input. The covered number is the target, the answer we want to predict."],
+      ["rows0","[2,5]","An input is what we know when we make a prediction. In the pair two and five, two is the input and five is the target, the answer we want to predict. Which number must stay hidden?"],
+      ["rows1","2\\longrightarrow\\ ?","Cover the five. If we let the model see the answer, it could just copy it. Leaving only the two forces the model to use its rule."],
       ["rows2","2+2=4","Suppose our rule just doubles. Four is a prediction. Notice that we could write it down with the target still hidden."],
       ["rows3","\\text{target }5\\quad\\text{prediction }4","Now uncover the five. It came from a measurement. The four came from our rule. Even if we fix the rule and get five, these two numbers have different jobs."],
     ] },
@@ -223,7 +223,7 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'intro-3': { covered: 4, scenes: [
     { title: "Which part gets doubled?", shots: [
-      ["blocks0","y=2x+1","Let x stand for an input and y stand for the answer. Each blue group is a copy of x. Two written against x means take two copies. The one gold block is separate."],
+      ["blocks0","y=2x+1","An equation says that two expressions have the same value. Here x is the input and y is the answer. The two blue groups each contain x blocks. The extra gold block is the plus one."],
       ["blocks1","2(3)+1=3+3+1=7","Give each blue group three blocks. A number next to parentheses means multiply. Do that before adding the one. The equals signs tell us each way of counting gives the same total."],
       ["blocks2","2(3+1)=4+4=8","Move just one parenthesis. Now the extra block sits inside the group being copied. Look for the second gold block. That is the whole difference between seven and eight."],
     ] },
@@ -237,7 +237,7 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'intro-5': { covered: 4, scenes: [
     { title: "Can two wrong answers look perfect?", shots: [
-      ["miss0","3-5=-2","Both targets are five. The first prediction is three. Subtract five by moving five places left from three. Three steps get us to zero. The next two take us below zero. The minus sign tells us we guessed low."],
+      ["miss0","3-5=-2","Error tells us how far and in which direction a guess missed. Start at the prediction, three. Subtract the target, five. The last two steps land below zero, so we guessed two too low."],
       ["miss1","7-5=+2","The other guess is seven. It is just as far from five but on the other side. Watch what happens if we simply add the signed errors."],
       ["miss2","(-2)+2=0","We get the same answer as two perfect predictions. This tells us the misses balance. How could we measure the size of the mistakes without letting them cancel?"],
       ["miss3","|-2|=|2|=2","One option is distance from zero. These vertical bars mean absolute value. Both distances are two. Either error now contributes a positive cost. We call a cost for being wrong a loss."],
@@ -256,7 +256,7 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'intro-6': { covered: 4, scenes: [
     { title: "Which answers get to change the rule?", shots: [
-      ["held0","\\text{prediction}=2x+b","Use the three training examples to choose the bias. Keep the last answer covered. Even if you remember it, ask whether it influences any decision we make."],
+      ["held0","\\text{prediction}=2x+b","Training uses examples to choose the settings of a rule. We’ll use the first three answers to set the bias b. Keep the fourth hidden to see if the rule works on a new input. That’s generalisation."],
       ["held1","b=0\\quad\\Rightarrow\\quad\\frac{1+1+1}{3}=1","With zero bias every guess is one too small. Each squared error is one. Look down the column. What single change could fix all three?"],
       ["held2","b=1\\quad\\Rightarrow\\quad\\frac{0+0+0}{3}=0","Add one. Choosing settings from data is training. Searching for a setting that improves a particular score is optimisation. Here that score, our objective, is the mean squared error."],
       ["held3","2(4)+1=9","Freeze the settings. Feed in four and get nine. Using a fitted model to make a prediction is called inference. We still haven't looked at the last answer."],
@@ -269,7 +269,7 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'intro-7': { covered: 4, scenes: [
     { title: "What is doing the learning?", shots: [
-      ["near0","1\\to3\\quad2\\to5\\quad3\\to7","A person can write a rule by hand. A computer can also search possible actions or plan a route. Artificial intelligence includes these approaches. Where does machine learning enter?"],
+      ["near0","1\\to3\\quad2\\to5\\quad3\\to7","Machine learning is the part of artificial intelligence that learns patterns from data. The arrows are examples. We could write a rule by hand, but how could the examples themselves guide a new prediction?"],
       ["near1","x=2.2","Suppose we store the three examples. For a new input, return the answer of the closest example. Put the new point just to the right of two. Which answer will we copy?"],
       ["near2","2.2-2=0.2\\quad 3-2.2=0.8","Two is closer, so the prediction is five. Add another training point closer still and our answer can change. Learning from experience can happen even without a line or adjustable weights."],
       ["near3","2(2.2)+1=5.4","The fitted line gives five point four instead. Both methods learned from examples paired with answers. That is supervised learning. Other methods find structure in unlabelled data or learn from rewards for actions."],
@@ -283,7 +283,7 @@ export const derivations:Record<string,Derivation> = {
   ] },
   'lesson-1': { covered: 16, scenes: [
     { title: "Did the rule change?", shots: [
-      ["func0","f(3)=2(3)+1=7","Name the rule that doubles and adds one. Call it f. Read the expression on the left as f at three. Three goes in. Exactly one answer comes out."],
+      ["func0","f(3)=2(3)+1=7","A function gives one output for each allowed input. Here the rule named f doubles its input and adds one. Read f of three as “put three into that rule”. The result is seven."],
       ["func1","f(4)=2(4)+1=9","Replace the three by four. Watch the two and the one. Neither moves. A function gives a single output for each input it accepts. The input can change while the function stays the same."],
       ["func2","2(3)+1=7\\quad 5(3)+1=16","Now hold the input at three. Give the multiplier a different value. Seven and sixteen are both possible because we have two different rules. Predicting uses one rule. Training can change the rule itself."],
       ["func3","f(x)=wx+b","Think of each column as a whole function. Changing x moves down a column. Changing the weight w or bias b selects another column. Does knowing an answer always tell us which row we used?"],

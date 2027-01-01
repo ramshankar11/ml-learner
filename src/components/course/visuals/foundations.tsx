@@ -1,3 +1,4 @@
+import { smallTurn, downhill, residual } from './details';
 import { plan, bars, shares, tiles, flow, dense, vectors, plot, graph, gridOf, cue, study, type Plan } from './instruments';
 import { range, segment, rect, label, arrow, mint, gold, blue, rose, grid, dim, white } from '../Stage';
 
@@ -140,7 +141,7 @@ export const foundations:Record<number,Plan>={
   [-7]:plan(flow('Which operation comes first?',['Start',3],['Line / x²',7,9],['Answers',49,19])),
   1:plan(square),
   2:plan(cue(graph('A new line through (2,7) and (5,13)',x=>2*x+3,0,5,2,5,0,5),1,2,3),
-    {1:[0,1,2,3],4:offset,8:graph('Read the same line in either direction',x=>2*x+1,0,4,3,1,0,4)}),
+    {1:[0,1,2,3],4:offset,8:graph('Read the same line in either direction',x=>2*x+1,0,4,3,1),9:residual}),
   3:plan(bars('Growth acts on the new total',['Fifth of 10',2],['First gain',10,2],['Next gain',12,2.4]),{
     1:[0,1,2,3],2:powers,5:plot('Multiply by 1.2 every period',[0,10],[1,12],[2,14.4]),
     6:plot('Growth, then the same rate of decay',[0,10],[1,12],[2,9.6]),
@@ -149,7 +150,7 @@ export const foundations:Record<number,Plan>={
   4:plan(half,{1:[0,1,2],3:plot('Steps add when factors multiply',[0,1],[1,2],[2,4],[3,8],[4,16],[5,32]),
     5:graph('Number to its base-two logarithm',Math.log2,.125,8,1,2,4,8,1,.5,.125)}),
   5:plan(tiles('Redistribute twelve units equally',['Original',6,2,4],['Move two',-2,2,0],['Equal',4,4,4]),{
-    1:sums,4:[1,2,3,4],5:sums,7:bars('The tallest pile is at address 2',['Index 1',2],['Index 2',5],['Index 3',3]),8:staircase},sums),
+    1:sums,4:[1,2,3,4],5:cue(sums,2,3),6:shares('One of four equals 25 of a hundred',['Quarters',.25,.25,.25,.25],['Percent',.25,.75]),7:bars('The tallest pile is at address 2',['Index 1',2],['Index 2',5],['Index 3',3]),8:staircase},sums),
   6:plan(tiles('What survives two decimal places?',['Inputs',1.004,1.001],['Stored',1,1],['Difference',.003,0]),{
     1:[0,1,2,3],3:graph('Repeated halves approach zero',x=>.5**x,0,12,0,1,3,6,12),
     5:tiles('Subtract the largest score first',['Scores',1000,1001],['Shift by',-1001,-1001],['Safe scores',-1,0],['Exp',.368,1]),
@@ -168,7 +169,7 @@ export const foundations:Record<number,Plan>={
     7:graph('Cosine of the angle in degrees',x=>Math.cos(x*Math.PI/180),0,180,0,45,90,135,180,90,0)}),
   12:plan(cue(flow('Read the same pair twice',['Inputs','4, 5'],['Multiply','8 + 5','0 + 15'],['Sum',13,15]),0,1,2),{
     1:flow('Two separate dot products',['Input','4, 2'],['Products','8 + 0','4 + 6'],['Output',8,10]),4:[1,2,3,4],
-    6:vectors('Columns are the new coordinate steps',[2,1,'First column'],[2,4,'Add second',2,1],[2,4,'Combined'])},[0,3,4]),
+    6:vectors('Columns are the new coordinate steps',[2,1,'First column'],[2,4,'Add second',2,1],[2,4,'Combined'])},tiles('One dot product per row',['Input',4,2],['Row 1','2 × 4','0 × 2'],['Row 2','1 × 4','3 × 2'],['Totals',8,10])),
   13:plan(cue(tiles('Inner addresses must match',['Row',1,4],['Column',2,5],['Products',2,20],['Sum',22]),0,1,3),{
     1:[0,1,2,3,4],3:dense('Each output reads three products',['Input',1,2,3,4],['B',1,2,3],['A',1,2]),
     5:flow('Compare the order of the two maps',['Input','1, 1'],['First','B → 2, 3','A → 3, 1'],['Then','A → 8, 3','B → 6, 3']),
@@ -199,7 +200,7 @@ export const foundations:Record<number,Plan>={
     1:[0,1,2,3,4],6:graph('Cubic slope at different inputs',x=>3*x*x,0,3,1,2),
     7:graph('The exponential is its own slope',Math.exp,-1,2,-1,0,1,2),
     8:graph('The log grows more slowly',Math.log,.2,4,.5,1,2,4),
-    9:vectors('Position and perpendicular velocity',[1,0,'Radius'],[0,1,'Velocity'],[.707,.707,'Radius at 45°'],[-.707,.707,'New velocity'])},[0,1,3]),
+    9:vectors('Position and perpendicular velocity',[1,0,'Radius'],[0,1,'Velocity'],[.707,.707,'Radius at 45°'],[-.707,.707,'New velocity']),10:smallTurn},[0,1,3]),
   22:plan(flow('Carry a rate through a reciprocal',['Input','x'],['Inner','u','u′'],['Outer','1 / u','−u′ / u²']),{
     3:dense('Both factors respond to x',['Input','x'],['Change','Δa','Δb'],['Pieces','b Δa','a Δb'],['Sum','Δ(ab)']),
     6:flow('Along a chain the rates multiply',['x',2],['3x − 2',4],['Square',16])}),
@@ -225,7 +226,7 @@ export const foundations:Record<number,Plan>={
       return <><path d="M50 46 Q170 270 290 46" stroke={mint} strokeWidth="3" fill="none"/>
         {segment(50,46,290,46,blue,3)}{segment(x,46,x,y,gold,3)}
         <circle cx={x} cy={y} r={6} fill={gold}/>{label(170,187,'Gold gap ≥ 0',gold)}</>;
-    })}),
+    }),5:downhill,8:bars('Errors 1 and 3, each with weight ½',['Mean error',.5,1.5],['Mean of 1, 9',.5,4.5],['Square of 2',4])}),
   28:plan(bits,{
     1:[0,1,2,3],4:bars('Deviations from five sum to zero',['Below',-4,-3,-3,-2],['Above',12],['Total',-12,12]),
     6:[0,4],7:histogram,9:shares('Shares sum to one',['At 1',.2],['At 2',.2,.4],['At 3',.2,.4,.2],['At 17',.2,.4,.2,.2])}),
