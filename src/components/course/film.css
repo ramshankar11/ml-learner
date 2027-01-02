@@ -184,7 +184,7 @@
 .player-page .film-controls {gap:6px;padding:.15rem .9rem .85rem}
 .player-page .film-controls .speed {margin:0;background:transparent}
 .player-page .film-controls .step-back {margin-left:auto;background:#16293c}
-.player-page .film-controls .toggle-play {background:#192f44;color:#e4f2ff}
+.player-page .film-controls .toggle-play {flex-shrink:0;white-space:nowrap;background:#192f44;color:#e4f2ff}
 .player-page .film-controls .advance {background:var(--accent);color:#08281f;padding:0 1rem;min-width:104px;font-weight:650;gap:.15rem}
 .player-page .film-controls .advance:hover {background:#acf4df}
 .player-page .film-controls .toggle-play:hover {background:#234662}
@@ -198,6 +198,7 @@
   .player-page .film-controls {padding:.05rem .4rem .65rem;gap:3px}
   .player-page .film-controls .toggle-play span {display:none}
   .player-page .film-controls .toggle-play {padding-inline:.45rem}
+  .player-page .film-controls .advance svg {flex-shrink:0}
   .player-page .film-controls .advance {min-width:70px;padding:0 .58rem}
   .player-page .film-controls .speed {max-width:62px}
   .player-page .film-board {padding-inline:.3rem}

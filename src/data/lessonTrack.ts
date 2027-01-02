@@ -1,3 +1,4 @@
+import { lessonGuide } from './lessonGuide';
 import { openings, type Moment } from './openings';
 import { examples, type ExampleID } from './inlineLessons';
 import { explanations } from './explanations';
@@ -90,7 +91,7 @@ export function lessonTrack(key:string):Beat[]{
     const paragraph=p+1;
     const raw=chapter[p];
     if(p===covered&&guide)title=headingFor(step);
-    title=headings.get(paragraph)??title;
+    title=headings.get(paragraph)??lessonGuide[key].headings?.[paragraph]??title;
     if(/^\$[^$]+\$$/.test(raw)){
       const text=equationNotes[step.after]?.[equationIndex++];
       if(!text)throw Error('Missing explanation for '+key+' paragraph '+paragraph);
@@ -126,7 +127,10 @@ export function lessonTrack(key:string):Beat[]{
       beats.push({title:experiment.title,experiment,reveal,equation,text});
     }
   }
-  beats.push({title:explanation.question,text:explanation.application,application:true});
+  beats.push({
+    title:explanation.question,text:explanation.application,application:true,
+    equation:explanation.result??work.rows.at(-1)![1],
+  });
   const {title:topic,question,answer}=openings[key];
   const start=[question,answer].map(opening=>({title:topic,text:opening.text,opening}));
   return [...start,...beats];

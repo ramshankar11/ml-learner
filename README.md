@@ -4,12 +4,12 @@ A no-code learning path for understanding the mathematics, mechanisms, and pract
 
 ## How to study
 
-Open [Intuition Atlas](https://ramshankar11.github.io/ml-learner/). The player takes you through seven introductions and 132 lessons. Each lesson opens with a problem you can reason through from a picture. The next slide shows the answer. Then the lesson connects the picture to a formula and works through the calculation.
+Open [Intuition Atlas](https://ramshankar11.github.io/ml-learner/). The player takes you through seven introductions and 132 lessons. Each lesson opens with a problem you can reason through from a picture. The next slide shows the answer. The lesson connects that picture to a formula and works through the calculation. The last slide brings the diagram and calculation back together and highlights the idea they explain.
 
 - Return to the same browser to pick up at your saved slide. Tap **Resume** in the middle of a lesson. Tap the speed number to change the pace.
 - Use **Next** to move one step at a time or **Play** for timed playback. Narration uses the browser’s English voice when available.
 - The final frame leads to **Next lesson**. Use **Finish** on the last lesson. There is no separate reading, assessment or practice route.
-- **Course outline** finds a topic by number or wording. Only advancing from the final frame marks a lesson as completed. If you skip ahead, the finish screen can take you to the first unfinished lesson.
+- **Course outline** accepts a lesson number, topic, acronym or phrase. A result with a step number opens that part of the lesson. For example, search for “transpose” to find both the definition and the step in backpropagation that explains why a transpose appears. Use your browser’s Back action to return to the slide you left. Only advancing from the final frame marks a lesson as completed. If you skip ahead, the finish screen can take you to the first unfinished lesson.
 - Progress and playback positions live in this browser. Existing [lesson links](https://ramshankar11.github.io/ml-learner/?step=lesson-42) keep working. Old activity links open the associated lesson. Prior activity scores stay in storage.
 
 ## Editing the course
@@ -20,7 +20,9 @@ The [chapter text](src/data/chapters.ts) uses one array of paragraphs per lesson
 
 [Lesson playback](src/data/lessonTrack.ts) links each reading to either a [multi-part derivation](src/data/derivations.ts) or a sequence in [math](src/data/mathScenes.ts), [models](src/data/modelScenes.ts), [neural networks](src/data/neuralScenes.ts) or [modern AI](src/data/modernScenes.ts). The frame index connects the equation and spoken text to [the drawing](src/components/course/LessonVisual.tsx). Keep the example consistent. End a spoken step with a question before showing the answer so the player leaves thinking time. Run `npm test` to check coverage, equations, geometry changes and selected numerical examples.
 
-For each row in [workings](src/data/workings.ts), write a corresponding line in [explanations](src/data/explanations.ts) that explains the reason for the operation in spoken language. Keep its symbols and exact calculation in the equation. Close with a specific question and application grounded in the final diagram. The player and search share these lines. The tests check row counts, final diagram selection and distinct shapes after removing SVG text.
+For each row in [workings](src/data/workings.ts), write a corresponding line in [explanations](src/data/explanations.ts) that explains the reason for the operation in spoken language. Keep its symbols and exact calculation in the equation. Close with a specific question and application grounded in the final diagram. The closing calculation defaults to the last worked line. Supply a short `result` equation if the closing question compares different quantities. The player and search share these lines.
+
+[Lesson headings](src/data/lessonGuide.ts) describe the reasoning at paragraph transitions. Keep aliases here for abbreviations and alternative spellings. [Outline search](src/data/lessonSearch.ts) uses the same chapter starts as the player so learners enter a calculation at its setup. The tests check row counts, final diagram selection and distinct shapes after removing SVG text.
 
 The [diagram plans](src/components/course/visuals/Companion.tsx) cover later paragraphs, figures and worked examples. Each numbered section starts at that paragraph and continues until the next section. An array points into the existing opening. A study draws its own example and can specify an explicit cue per row. Keep scales fixed through a comparison, replace the drawing when the numbers change and check the same step when seeking backwards. Interactive plots keep their controls. The tests render every playback step, check that diagrams are present before the equation and caption, and check for visual changes within each worked example.
 
