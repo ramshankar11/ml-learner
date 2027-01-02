@@ -13,7 +13,7 @@ export const derivations:Record<string,Derivation> = {
       ["fit4","\\text{prediction}=2x+1","Lift the entire line by one. Now it passes through all three observations. The letter x gives us a space to put whichever input we want to use."],
     ] },
     { title: "The answer we have never seen", shots: [
-      ["fit5","2(4)+1=9","At four, the rule predicts nine. Notice the hollow dot. We put it there by calculation. Nobody measured it for us."],
+      ["fit5","2(4)+1=9","Follow the same rise one step further. Four now points to nine. The hollow dot marks a guess. The three solid dots mark answers we actually measured."],
       ["fit6","\\text{Guess }9\\qquad\\text{observed }8","Imagine the next real answer is eight. Was it a mistake to learn the rule? What did getting three answers right actually establish?"],
       ["fit7","9-8=1","We know how well the rule fits the three examples. We needed a new example to discover how far off it could be elsewhere. This tension between fitting and predicting runs through the whole course."],
       ["fit4","\\underbrace{2}_{\\text{rise}}\\ x + \\underbrace{1}_{\\text{start}}","We chose to try a straight line. The examples told us which rise and starting height to use. The rule is the model. Finding those two settings from examples is learning."],
@@ -29,7 +29,7 @@ export const derivations:Record<string,Derivation> = {
       ["knob5","\\hat y(0)=2(0)+1=1","Imagine the input were zero. The weight would have no influence at all. That is why looking where the line crosses the vertical axis tells us the bias."],
     ] },
     { title: "Can one answer identify both settings?", shots: [
-      ["knob6","2(2)+1=2+3=5","Keep only the observation at two. The green line doubles and adds one. The blue line adds three. Both give five. Can that one example tell us which settings to learn?"],
+      ["knob6","2(2)+1=2+3=5","Keep only the point at input two. The green line doubles and adds one. The blue line adds three to the input. Can a single correct answer tell us which settings to keep?"],
       ["knob7","2(3)+1=7\\qquad 3+3=6","Move to three. Now the lines separate. Repeat the input two a hundred times and they would still agree there. Varying the inputs lets us distinguish a shared shift from a change of slope."],
     ] },
   ] },
@@ -134,7 +134,7 @@ export const derivations:Record<string,Derivation> = {
       ["descent5","2-0.25(-2)=2.5","Recompute the slope at two. It is only minus two now. So the next movement is half as long. This repeating calculation is gradient descent."],
     ] },
     { title: "The difference between crossing and diverging", shots: [
-      ["descent6","w_{\\rm new}-3=(1-2\\eta)(w-3)","Substitute twice the distance from three for the derivative. Subtract three from both sides and factor out the old distance. The bracket now tells us what happens to the error each step."],
+      ["descent6","w_{\\rm new}-3=(1-2\\eta)(w-3)","Track how far the weight is from three. The slope is twice that signed gap. Subtract three from both sides of the update and factor out the old gap. What fraction remains?"],
       ["descent7","\\eta=0.75\\quad1-2\\eta=-0.5","Restart at one. This time we jump to four, then two and a half. A negative multiplier means crossing the minimum. Half the distance remains after every step. Crossing is fine."],
       ["descent8","\\eta=1\\quad1-2\\eta=-1","At a rate of one the weight bounces between one and five. The side changes but the distance stays the same. No progress."],
       ["descent9","\\eta=1.25\\quad1-2\\eta=-1.5","With a still larger rate the weight jumps to six. We overshot so far that the loss grew. Now each jump makes the distance fifty percent larger."],
@@ -158,7 +158,7 @@ export const derivations:Record<string,Derivation> = {
       ["bp4","b:2\\to2.01\\qquad L=1.02^2=1.0404","Reset the first weight. Now raise only the second by one hundredth. The prediction increases by two hundredths. The loss rises about four hundredths. Why did the first nudge have twice the effect?"],
     ] },
     { title: "Reuse what we just calculated", shots: [
-      ["bp5","\\frac{\\partial L}{\\partial\\hat y}=2(\\hat y-3)=2","Return to the original network. Start at the square and work backwards. Its slope at a miss of one is two. Both paths will need this same number. Compute it once."],
+      ["bp5","\\frac{\\partial L}{\\partial\\hat y}=2(\\hat y-3)=2","Both weights affect the same prediction. Start where their paths meet. A miss of one gives the squared loss a slope of two. Keep that two for both paths back through the network."],
       ["bp6","\\frac{\\partial L}{\\partial b}=2\\cdot h=2(2)=4","To reach the second weight, ask what multiplies it. The answer is the hidden value two that we saved. Multiply the returning slope by that value. The second weight gets four."],
       ["bp7","\\frac{\\partial L}{\\partial h}=2\\cdot b=2(2)=4","Now take the other route. If the hidden value changed, what would multiply its change? The second weight. That is another two. This four belongs to the hidden value. The two fours happen to agree here."],
       ["bp8","\\frac{\\partial L}{\\partial a}=4\\cdot x=4(2)=8","One link remains. The first weight multiplies the input, two. A change there reaches the loss at eight times the original size. This explains both nudge experiments without rerunning the whole network for every parameter."],
@@ -184,7 +184,7 @@ export const derivations:Record<string,Derivation> = {
       ["att2","q\\cdot k_2=1(0)+0(5)=0","The five is paired with zero, so the second score is zero. Dividing by the sum would give it no share at all. With mixed signs we could even get negative shares. How can we avoid that?"],
     ] },
     { title: "Why divide by the square root?", shots: [
-      ["width0","s=q_1k_1+\\cdots+q_dk_d","Each extra coordinate gives us another product to add. Suppose the products fluctuate independently around zero, each with variance one. Think of the score before we know whether two tokens really match."],
+      ["width0","s=q_1k_1+\\cdots+q_dk_d","Before softmax turns scores into shares, check how wide the scores can spread by chance. Each extra coordinate adds a product. Assume independent products centred at zero with variance one."],
       ["width1","d=4:\\quad\\operatorname{Var}(s)=4,\\quad\\operatorname{SD}(s)=2","Four independent contributions give four times the variance. That means twice the typical spread in scores. Wider vectors can look more decisive without carrying any better evidence."],
       ["width2","d=16:\\quad\\operatorname{SD}(s)=4","With sixteen terms, a typical score is four units away in this standard-deviation sense. Softmax would magnify those larger differences, pushing more mixtures towards a single winner."],
       ["width3","\\operatorname{SD}(s/\\sqrt d)=1","Divide by the square root of the key width. The typical spread returns to one under our assumptions. This is the same idea as using a standard deviation as a ruler."],
@@ -212,7 +212,7 @@ export const derivations:Record<string,Derivation> = {
       ["rows3","\\text{target }5\\quad\\text{prediction }4","Now uncover the five. It came from a measurement. The four came from our rule. Even if we fix the rule and get five, these two numbers have different jobs."],
     ] },
     { title: "A new measurement or a new example?", shots: [
-      ["rows4","3\\ \\text{rows},\\quad 3\\ \\text{targets}","Put back the other examples. A row is one observation. The whole collection is a dataset. Each measurement we give the rule is a feature."],
+      ["rows4","3\\ \\text{rows},\\quad 3\\ \\text{targets}","Put the pairs back alongside one another. A row records one example. A column records the same kind of measurement across examples. Together the rows form a dataset."],
       ["rows5","3\\times 2=6\\ \\text{inputs}","Measure a second feature on every row. Count the blue boxes. We doubled the input numbers. Did we double the evidence about how many targets we can predict correctly?"],
       ["rows6","4\\times 2=8\\ \\text{inputs}","We still had just three answers to check. To get another example, add a row. It brings two more measurements and one new target."],
     ] },
@@ -228,7 +228,7 @@ export const derivations:Record<string,Derivation> = {
       ["blocks2","2(3+1)=4+4=8","Move just one parenthesis. Now the extra block sits inside the group being copied. Look for the second gold block. That is the whole difference between seven and eight."],
     ] },
     { title: "Working backwards without guessing", shots: [
-      ["blocks3","2x+1=7","Go back to the first rule and hide the blue blocks. We know the two groups are equal in size. What can we remove before we know their size?"],
+      ["blocks3","2x+1=7","Hide the blue blocks this time. The rule has already run and we can see its total. What must we remove before we can share the rest equally between the two groups?"],
       ["blocks4","2x+1-1=7-1","Take off the gold block. Remove one from the other side too, so the two ways of counting still agree. We have undone the last operation first."],
       ["blocks5","2x=6\\qquad x=6/2=3","Split the six remaining blocks evenly. Division by two tells us the size of one group. Each group must hold three."],
       ["blocks6","2(2)+1=5","Try two instead. Both blue groups shrink by one. The gap is two, yet we need to change x by just one. Why?"],
@@ -243,7 +243,7 @@ export const derivations:Record<string,Derivation> = {
       ["miss3","|-2|=|2|=2","One option is distance from zero. These vertical bars mean absolute value. Both distances are two. Either error now contributes a positive cost. We call a cost for being wrong a loss."],
     ] },
     { title: "Why square a mistake?", shots: [
-      ["miss4","(-2)^2=(-2)(-2)=4","Another option is squaring. The raised two means multiply a number by itself. Multiplying by minus two doubles the size and flips the sign. A negative becomes positive. The area of each square is four."],
+      ["miss4","(-2)^2=(-2)(-2)=4","Taking the size of a miss stopped cancellation. Squaring also stops it and makes large misses cost much more. The raised two means multiply the number by itself. What happens to minus two?"],
       ["miss5","\\frac{4+4}{2}=4","Add the two costs and share the total equally between the two guesses. The bar means divide. Sharing equally gives the arithmetic mean. Now you can read the name mean squared error backwards."],
       ["miss6","2^2=4\\qquad4^2=16","Double a miss. Its length doubles. Its cost under squaring grows fourfold, because both sides of the square double. Can that change which prediction we learn?"],
     ] },
@@ -262,7 +262,7 @@ export const derivations:Record<string,Derivation> = {
       ["held3","2(4)+1=9","Freeze the settings. Feed in four and get nine. Using a fitted model to make a prediction is called inference. We still haven't looked at the last answer."],
     ] },
     { title: "When does a test stop being a test?", shots: [
-      ["held4","(9-8)^2=1","Uncover eight. Perfect on the training rows, wrong here. How well the rule works on new examples is called generalisation. One new example gives us very little evidence about the next hundred."],
+      ["held4","(9-8)^2=1","Now uncover the measurement. It is eight, one below our new prediction. The adjustment that fixed the training examples hurt this one. Is a single new example enough to choose the better rule?"],
       ["held5","2(4)+0=8","We could switch back to zero bias and announce a perfect test score. Which number just helped us choose the bias?"],
       ["held6","\\text{new input }5\\longrightarrow\\ ?","Eight helped us choose. That makes this row part of model selection. We can use it that way, but we now need fresh examples to test our choice."],
     ] },
@@ -275,7 +275,7 @@ export const derivations:Record<string,Derivation> = {
       ["near3","2(2.2)+1=5.4","The fitted line gives five point four instead. Both methods learned from examples paired with answers. That is supervised learning. Other methods find structure in unlabelled data or learn from rewards for actions."],
     ] },
     { title: "Can a rule learn what to pass on?", shots: [
-      ["pipe0","3\\to 2(3)+1=7","Now take the output of the line and use it as a new feature. What number would a second calculation receive?"],
+      ["pipe0","3\\to 2(3)+1=7","We have used the line to make a final guess. A network can use that guess as the input to another rule instead. Start with three. What reaches the second rule?"],
       ["pipe1","7^2=7\\times7=49","Seven, so a second calculation that squares its input gives forty-nine. We just made a chain. This illustrates the wiring of layers. It takes more than joining two fixed rules to learn a network."],
       ["pipe2","3\\to6\\to36","Remove one from the first output. The final answer drops by thirteen. A tiny edit upstream can have a much larger effect downstream."],
       ["pipe3","49-36=13","Deep learning trains neural networks with multiple layers. Each can learn features for the next. To train an early layer, we need to know how its changes reach the final mistake. First we need a way to describe these chains."],
@@ -289,7 +289,7 @@ export const derivations:Record<string,Derivation> = {
       ["func3","f(x)=wx+b","Think of each column as a whole function. Changing x moves down a column. Changing the weight w or bias b selects another column. Does knowing an answer always tell us which row we used?"],
     ] },
     { title: "Why can a function lose information?", shots: [
-      ["domain0","g(x)=x^2","Try a different rule. We call it g. Each input gives one square. Trace backwards from nine. How many starting points can you reach?"],
+      ["domain0","g(x)=x^2","We know what the first rule can produce. Now look at the rule that squares it, called g. Starting from its answer nine, can we tell which number went in?"],
       ["domain1","(-3)^2=3^2=9","The two paths meet. We can recover the size of the input but we have lost its sign. Both paths are allowed. This is still a function in the forward direction."],
       ["domain2","x\\ge 0\\quad\\Longrightarrow\\quad x=3\\ \\text{if }x^2=9","What if we only accept zero or larger inputs? The lower line under the comparison allows equality. The negative path disappears. The collection of inputs we allow is called the domain."],
       ["domain3","x<3\\qquad 1/x:\\ x\\ne 0","The point of a less-than sign faces the smaller value. Three is excluded on the top line. The lower line shows an unavoidable restriction. One divided by zero would require a number that gives one when multiplied by zero."],

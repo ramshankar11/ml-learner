@@ -62,10 +62,11 @@ function useNarration(index:number,line:string, running:boolean, sound:boolean, 
 
 type PlayerProps={
   code:string; recall?:boolean; practice?:boolean;
+  startAt?:number; positionRef?:{current:number};
   previous?:()=>void; onNext?:()=>void; finish?:boolean;
 };
 
-export function FilmPlayer({code,recall=false,practice=false,previous,onNext,finish}:PlayerProps) {
+export function FilmPlayer({code,recall=false,practice=false,startAt,positionRef,previous,onNext,finish}:PlayerProps) {
   const frames=useMemo(()=>recall?recapTrack(code,practice):lessonTrack(code),[code,recall,practice]);
   const parts=useMemo(()=>chapters(frames),[frames]);
   const bookmark='atlas-lesson-playback-v4-'+code;
@@ -89,6 +90,11 @@ export function FilmPlayer({code,recall=false,practice=false,previous,onNext,fin
   const part=parts.filter(p=>p.start<=index).at(-1)!;
   useEffect(()=>{
     if(recall)return;
+    if(startAt!==undefined && Number.isInteger(startAt) && startAt>=0 && startAt<frames.length){
+      setIndex(startAt);
+      setRestored(true);
+      return;
+    }
     try{
       const saved=localStorage.getItem(bookmark);
       let value=Number(saved);
@@ -105,12 +111,13 @@ export function FilmPlayer({code,recall=false,practice=false,previous,onNext,fin
       if(Number.isInteger(value)&&value>0&&value<frames.length)setIndex(value);
     }catch{/* private mode */}
     setRestored(true);
-  },[bookmark,code,recall,frames]);
+  },[bookmark,code,recall,frames,startAt]);
   useEffect(()=>{
     if(!recall && restored){
+      if(positionRef)positionRef.current=index;
       try{localStorage.setItem(bookmark,String(index));}catch{/* private mode */}
     }
-  },[index,bookmark,recall,restored]);
+  },[index,bookmark,recall,restored,positionRef]);
   const last=index===frames.length-1;
   const {failed,retry}=useNarration(index,line,running,sound,speed,()=>{
     if(last){setRunning(false);setEnded(true);}
@@ -172,7 +179,7 @@ export function FilmPlayer({code,recall=false,practice=false,previous,onNext,fin
       <button key={i} aria-current={index===i?'step':undefined} aria-label={'Step '+(i+1)} data-past={index>i} onClick={()=>seek(i)}><span/></button>)}</div> :
     <div className="lesson-seek">
       <input type="range" min={0} max={frames.length-1} value={index} aria-label="Lesson position"
-        aria-valuetext={'Step '+(index+1)+' of '+frames.length} onChange={e=>seek(e.currentTarget.valueAsNumber)}/>
+        aria-valuetext={'Step '+(index+1)+' of '+frames.length+' · '+part.title} onChange={e=>seek(e.currentTarget.valueAsNumber)}/>
       {parts.slice(1).map(p=><i key={p.start} style={{left:(p.start/(frames.length-1)*100)+'%'}}/>)}
     </div>}
     <div className="film-controls">

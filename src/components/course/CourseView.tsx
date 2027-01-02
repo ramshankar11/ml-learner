@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { ArrowRight, Check, List, X } from 'lucide-react';
 import { COURSE_STORAGE, PHASE_GROUPS, moveCourse, parseCourse, stepAt, type CourseStep } from '../../data/course';
-import { headingFor, adjacentReadings, isReading, linkedLesson, matchesReading, playerDestination, READINGS } from '../../data/courseConnections';
+import { headingFor, adjacentReadings, isReading, linkedLesson, playerDestination, READINGS } from '../../data/courseConnections';
+import { searchLessons } from '../../data/lessonSearch';
 import { FilmPlayer } from './Film';
 
 const secondary = 'inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm text-[#c0d2e6] hover:bg-[#1d2e42]';
@@ -41,6 +42,8 @@ export function CourseView() {
   const [saved,setSaved] = useState(true);
   const [outline,setOutline] = useState(false);
   const [filter,setFilter] = useState('');
+  const position = useRef(0);
+  const [jump,setJump] = useState<{at:number;id:number}>();
   const heading = useRef<HTMLHeadingElement>(null);
   const step = stepAt(course.current)!;
   const {previous,next} = adjacentReadings(step);
@@ -54,7 +57,9 @@ export function CourseView() {
   },[course]);
 
   useEffect(()=>{
-    function restore() {
+    function restore(event:PopStateEvent) {
+      const at=event.state?.slide;
+      setJump(prior=>Number.isInteger(at)?{at,id:(prior?.id??0)+1}:undefined);
       const linked=linkedLesson(new URLSearchParams(location.search));
       if(linked)setCourse(c=>moveCourse(c,linked));
       setOutline(false);
@@ -66,21 +71,35 @@ export function CourseView() {
   useEffect(()=>{
     window.scrollTo({top:0,behavior:'instant'});
     heading.current?.focus({preventScroll:true});
-  },[step.key]);
+  },[step.key,jump]);
 
-  function go(to:CourseStep,record=false) {
+  function go(to:CourseStep,record=false,at?:number) {
     const url = new URL(location.href);
     for(const key of ['lesson','view','algo'])url.searchParams.delete(key);
     url.searchParams.set('step',step.key);
-    history.replaceState(null,'',url);
+    // Back from a specific calculation returns to the exact slide we left,
+    // including when both sections belong to the same lesson.
+    history.replaceState(at===undefined?null:{slide:position.current},'',url);
     url.searchParams.set('step',to.key);
-    if (url.href!==location.href) history.pushState(null,'',url);
+    if (url.href!==location.href || at!==undefined)
+      history.pushState(at===undefined?null:{slide:at},'',url);
+    setJump(prior=>at===undefined?undefined:{at,id:(prior?.id??0)+1});
     setCourse(c=>moveCourse(c,to,record?step:undefined));
     setOutline(false);
   }
 
   const query=filter.trim();
-  const matches=(s:CourseStep)=>isReading(s)&&matchesReading(s,query);
+  const results=outline&&query?searchLessons(query):[];
+  function lessonLink(s:CourseStep, section?:{start:number;title:string}) {
+    return <button key={s.key} aria-current={s===step?'step':undefined} onClick={()=>go(s,false,section?.start)}
+      className="w-full p-3 rounded-lg text-left flex gap-3 items-center text-sm hover:bg-[#17273b] aria-current:bg-[#192e44]">
+      <span className="text-[#97b3cc] tabular-nums shrink-0">{s.kind==='intro'?'Intro '+(s.index+1):s.after}</span>
+      <span>{headingFor(s)}
+        {section&&<span className="block text-[#8ddac5] mt-1">Step {section.start+1} · {section.title}</span>}
+      </span>
+      {course.studied.includes(s.key)&&<Check aria-label="Completed" size={16} className="shrink-0 ml-auto text-[#8ddac5]"/>}
+    </button>;
+  }
   return <div className="player-page">
     <header className="flex items-center justify-between gap-2 border-b border-[#233549] py-2">
       <span className="font-display text-lg font-semibold tracking-tight">Intuition Atlas</span>
@@ -97,7 +116,8 @@ export function CourseView() {
         {next?headingFor(step):unread.length?'You’ve reached the last lesson':'You’ve finished the course'}
       </h1>
       {!saved&&<p role="status" className="mb-2 text-sm text-amber-200">Browser storage is unavailable. Your place is saved only during this visit.</p>}
-      {next?<FilmPlayer key={step.key} code={step.key} previous={previous?()=>go(previous):undefined}
+      {next?<FilmPlayer key={step.key+'-'+(jump?.id??0)} code={step.key}
+        startAt={jump?.at} positionRef={position} previous={previous?()=>go(previous):undefined}
         finish={next.kind==='finish'} onNext={()=>go(next,true)}/>:
         <div className="space-y-5">
           <p>{unread.length?'You have '+unread.length+' unfinished '+(unread.length===1?'lesson.':'lessons.'):'You’ve completed all '+count+' visual lessons.'}</p>
@@ -111,22 +131,18 @@ export function CourseView() {
         {count} of {READINGS.length} complete
         {unread.length>0&&<button className={secondary} onClick={()=>go(unread[0])}>First unfinished <ArrowRight size={15}/></button>}
       </div>
-      <input type="search" aria-label="Find a lesson" placeholder="Search by topic or lesson number" value={filter} onChange={e=>setFilter(e.target.value)}
+      <input type="search" aria-label="Find a lesson" placeholder="Topic, formula or lesson number" value={filter} onChange={e=>setFilter(e.target.value)}
         className="w-full p-3 bg-[#09111d] border border-[#304860] rounded-lg"/>
-      {PHASE_GROUPS.map(group=>{
-        const steps=group.steps.filter(matches);
+      {query?<section aria-label="Search results">
+        {results.length?results.map(({step,section})=>lessonLink(step,section)):<p>No matching lessons.</p>}
+      </section>:PHASE_GROUPS.map(group=>{
+        const steps=group.steps.filter(isReading);
         if(!steps.length)return null;
         return <section key={group.id} className="border-b border-[#233649] pb-3">
           <h3 className="text-[#b7d9ff] font-medium">{group.title}</h3>
-          {steps.map(s=><button key={s.key} aria-current={s===step?'step':undefined} onClick={()=>go(s)}
-            className="w-full p-3 rounded-lg text-left flex gap-3 items-center text-sm hover:bg-[#17273b] aria-current:bg-[#192e44]">
-            <span className="text-[#97b3cc] tabular-nums shrink-0">{s.kind==='intro'?'Intro '+(s.index+1):s.after}</span>
-            {headingFor(s)}
-            {course.studied.includes(s.key)&&<Check aria-label="Completed" size={16} className="shrink-0 ml-auto text-[#8ddac5]"/>}
-          </button>)}
+          {steps.map(s=>lessonLink(s))}
         </section>;
       })}
-      {!READINGS.some(matches)&&<p>No matching lessons.</p>}
     </Overlay>}
   </div>;
 }

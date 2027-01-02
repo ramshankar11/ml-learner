@@ -79,7 +79,7 @@ function Blackboard({code,track,index,scene,trace}:BoardProps){
 }
 export function GuidedBoard({code,track,index,pause,scene,trace}:BoardProps&{pause:()=>void}){
   const beat=track[index];
-  const lead=index===0&&beat.recap===undefined?beat.text.match(/^(.+?[.!?]) (.+)$/):null;
+  const lead=(index===0||beat.application)&&beat.recap===undefined?beat.text.match(/^(.+?[.!?]) (.+)$/):null;
   return <div className="teaching-stage" data-key={beat.visual?code+'-'+beat.visual.n:beat.shot}>
     <div className="film-board" onInput={pause}>
       <Blackboard code={code} track={track} index={index} scene={scene} trace={trace}/>

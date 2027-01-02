@@ -174,16 +174,24 @@ export function figureFor(s:CourseStep) {
   if (s.kind==='lesson') return visualLessons[s.after];
 }
 
-export function matchesReading(s: CourseStep, query: string) {
-  const q = query.trim().toLowerCase();
-  if (!q) return true;
-  if (/^\d+$/.test(q)) return s.kind === 'lesson' && s.after === Number(q);
+// Preserve search terms from the earlier reading and diagram catalogue,
+// including earlier titles that no longer appear verbatim in the player.
+function readingTerms(s: CourseStep) {
   const figure=figureFor(s);
   const work=workings[s.key];
   const guide=explanations[s.key];
   const inside=examples.filter(item=>item.lesson===s.after).flatMap(e=>[e.title,...e.frames.flat()]);
   const opening=openings[s.key];
-  return [opening?.title,opening?.question.text,opening?.answer.text,...inside,guide?.question,guide?.application,...(guide?.steps??[]),...(films[s.key]?.frames.flat() ?? []), work?.title, work?.conclusion, ...(work?.rows.flat() ?? []), figure?.question, figure?.insight, ...(figure?.headings.map(([,title])=>title) ?? []), headingFor(s), s.title, s.key, ...readingText(s)].join(' ').replaceAll('\\%', '%').replaceAll('$', '').toLowerCase().includes(q);
+  return [opening?.title,opening?.question.text,opening?.answer.text,...inside,guide?.question,guide?.application,...(guide?.steps??[]),...(films[s.key]?.frames.flat() ?? []), work?.title, work?.conclusion, ...(work?.rows.flat() ?? []), figure?.question, figure?.insight, ...(figure?.headings.map(([,title])=>title) ?? []), headingFor(s), s.title, s.key, ...readingText(s)].join(' ').replaceAll('\\%', '%').replaceAll('$', '').toLowerCase();
+}
+
+const terms=new Map<string,string>();
+export function matchesReading(s: CourseStep, query: string) {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  if (/^\d+$/.test(q)) return s.kind === 'lesson' && s.after === Number(q);
+  if(!terms.has(s.key))terms.set(s.key,readingTerms(s));
+  return terms.get(s.key)!.includes(q);
 }
 
 // Old workshop and lab links belong to the lesson that introduced them.
