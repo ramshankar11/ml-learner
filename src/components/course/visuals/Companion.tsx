@@ -71,7 +71,7 @@ export function Companion({code,track,index,example,step,trace}:{
     <div className="atlas-board"><Diagram picture={example.picture}/></div>
   </div>;
   if(Array.isArray(step.seq)){
-    const opening=track[step.n];
+    const opening=track.filter(b=>b.shot||b.visual)[step.n];
     if(opening?.shot)return <DerivationBoard state={opening.shot}/>;
     if(!opening?.visual)throw new Error('Invalid visual reference '+code+' '+step.n);
     return <LessonVisual {...opening.visual} description={beat.title+'. '+beat.text}/>;

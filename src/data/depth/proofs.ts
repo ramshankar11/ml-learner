@@ -37,7 +37,7 @@ export const ARGUMENTS: Record<number, Argument> = {
   },
   30: {
     title: 'Why do averages approach a bell curve?',
-    revisit: 39,
+    revisit: 33,
     steps: [
       'This proof sketch uses two Fourier results stated below. Start with independent, identically distributed draws with finite positive variance. Center and scale each draw to obtain Y with mean 0 and variance 1. The standardized sum is Z=(Y₁+…+Yₙ)/√n.',
       'A characteristic function records the average rotating arrow φ(t)=E[cos(tY)]+i E[sin(tY)], with i²=−1. It encodes the distribution. Multiplying two unit arrows adds their angles. Independence lets averages of products factor, so the function for Z is φ(t/√n) raised to n.',

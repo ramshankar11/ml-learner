@@ -1,6 +1,6 @@
 import { useMemo, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
-import { chapters, lessonTrack, restorePosition, recapTrack, visualLessons } from '../../data/lessonTrack';
+import { chapters, lessonTrack, restoreV3, restorePosition, recapTrack, visualLessons } from '../../data/lessonTrack';
 import { GuidedBoard, companionScene } from './GuidedBoard';
 import { spoken } from './Speech';
 function speechAvailable(){
@@ -68,8 +68,9 @@ type PlayerProps={
 export function FilmPlayer({code,recall=false,practice=false,previous,onNext,finish}:PlayerProps) {
   const frames=useMemo(()=>recall?recapTrack(code,practice):lessonTrack(code),[code,recall,practice]);
   const parts=useMemo(()=>chapters(frames),[frames]);
-  const bookmark='atlas-lesson-playback-v3-'+code;
+  const bookmark='atlas-lesson-playback-v4-'+code;
   const [index,setIndex]=useState(0);
+  const [restored,setRestored]=useState(false);
   const [running,setRunning]=useState(false);
   const [ended,setEnded]=useState(false);
   const [speed,setSpeed]=useState(()=>{
@@ -91,7 +92,10 @@ export function FilmPlayer({code,recall=false,practice=false,previous,onNext,fin
     try{
       const saved=localStorage.getItem(bookmark);
       let value=Number(saved);
-      if(saved===null){
+      const v3=localStorage.getItem('atlas-lesson-playback-v3-'+code);
+      if(saved===null && v3!==null){
+        value=restoreV3(code,frames,Number(v3));
+      }else if(saved===null){
         const previous=localStorage.getItem('atlas-lesson-playback-v2-'+code);
         const old=Number(previous??localStorage.getItem('atlas-lesson-playback-'+code));
         const opening=code.startsWith('lesson-')?visualLessons[Number(code.split('-')[1])]:undefined;
@@ -100,12 +104,13 @@ export function FilmPlayer({code,recall=false,practice=false,previous,onNext,fin
       }
       if(Number.isInteger(value)&&value>0&&value<frames.length)setIndex(value);
     }catch{/* private mode */}
+    setRestored(true);
   },[bookmark,code,recall,frames]);
   useEffect(()=>{
-    if(!recall && index>0){
+    if(!recall && restored){
       try{localStorage.setItem(bookmark,String(index));}catch{/* private mode */}
     }
-  },[index,bookmark,recall]);
+  },[index,bookmark,recall,restored]);
   const last=index===frames.length-1;
   const {failed,retry}=useNarration(index,line,running,sound,speed,()=>{
     if(last){setRunning(false);setEnded(true);}

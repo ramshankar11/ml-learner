@@ -2,7 +2,7 @@ import type { LessonScene } from './sceneTypes';
 
 export const modernScenes: Record<number,LessonScene> = {
   103: {title:"How one sentence supplies many questions", frames:[
-    ["[A,B,A,\\text{end}]","Next-token prediction uses earlier tokens to guess what comes immediately after them. The last token here marks the end. How can this single sequence give the model three different predictions to learn from?"],
+    ["[A,B,A,\\text{end}]","The next-token objective turns ordinary text into training data. Read A, B, A and a stop symbol. Can we arrange the input and target rows so each prediction sits directly above its answer?"],
     ["A\\longrightarrow B","Stop just after A. Slide the answer row one place left. B now sits underneath A as a target. The model gets the top row as input. It only sees the answer below when we measure its mistake."],
     ["[A,B]\\longrightarrow A","Now stop after B. The next A is the target, and the previous A and B are clues. One token can be the answer to an earlier question and a clue for a later one."],
     ["\\begin{bmatrix}1&0&0\\\\1&1&0\\\\1&1&1\\end{bmatrix}","Could we put all three questions through the network at once? Yes, if each position can only read itself and positions to its left. Look at the triangle. Every cell above it is a possible shortcut to the answer."],
@@ -10,7 +10,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["\\frac{\\partial L}{\\partial s_B}=0.25-1=-0.75","That cost sends a negative slope to the score for B. Subtracting the slope raises the score. Each visible prefix gets its own lesson from the token just ahead of it."],
   ]},
   104: {title:"Why perplexity uses a product", frames:[
-    ["P(B\\mid A)=1/4\\quad P(A\\mid A,B)=1/2","Perplexity asks how many equally likely choices would be as hard to predict. Here the correct tokens got chances of one quarter and one half. What equal chance at both steps gives the same product?"],
+    ["P(B\\mid A)=1/4\\quad P(A\\mid A,B)=1/2","Read the vertical bar as given. B after A gets one quarter. The next A given both earlier tokens gets one half. What fraction of all continuations gets both choices right?"],
     ["P(B,A\\mid A)=\\tfrac14\\cdot\\tfrac12=\\tfrac18","Split a square into four columns. Keep the column for B. Only half of that column goes on to A. The highlighted area gives the probability of getting both in order."],
     ["p^2=1/8","Build a square with that same area. Its equal sides stand for two steps that each give the correct answer the same probability. Would the ordinary average, three eighths, give the same area?"],
     ["p=\\sqrt{1/8}\\approx0.354","Three eighths makes a slightly larger square. We need the square root. This way of averaging factors is the geometric mean. Longer sequences use one root for the number of positions."],
@@ -18,7 +18,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["p_1=p_2=1/4\\Rightarrow\\mathrm{PPL}=4","A forecast that always gives the answer a quarter has perplexity four. A model with a huge vocabulary can have that same perplexity. This measures the probabilities it assigned, not the number of words it knows."],
   ]},
   105: {title:"Can a prompt learn with a zero loss mask?", frames:[
-    ["[A,B]\\to A","Supervised fine-tuning teaches a model from examples of the replies we want. The prompt is A then B and the reply is A. Next-token training would score both B and the final A. Which cost belongs to the reply?"],
+    ["[A,B]\\to A","During supervised fine-tuning we show the model good replies. The prompt is A then B, and the reply is A. How could we exclude the cost of predicting B while still letting it influence the reply?"],
     ["m=[0,1]","Place a cover over the first cost. This zero removes the direct cost for predicting the prompt token B. Notice that B itself is still in the input row."],
     ["L=\\frac{0L_B+1L_A}{0+1}","We divide by the number of scored positions. Including the hidden cost in the count would make long prompts artificially shrink the influence of short replies."],
     ["h_B=v_B+0.4v_A","Watch what the last prompt position uses to form its representation. In this small example it copies part of the first token's value. This connection is open because the attention mask lets B read its past."],
@@ -26,7 +26,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["\\text{loss mask}\\ne\\text{attention mask}","Covering an answer changes which mistakes count. Blocking a connection changes which information can reach the answer. Swapping these two masks can silently change the task we train."],
   ]},
   106: {title:"Can one narrow path change a whole matrix?", frames:[
-    ["y=W x","Low-rank adaptation trains a narrow extra path while leaving the original weights fixed. Here three inputs connect to four outputs. Can we change what this layer does without retraining all twelve connections?"],
+    ["y=W x","Low-rank adaptation starts by freezing the original weight table W. It maps three inputs to four outputs. How can we add the narrow route without changing any entry in W?"],
     ["u=Ax=x_1-x_3","Keep that layer intact. Alongside it, collect just one measurement. Take the first input minus the third. A row of three trainable numbers defines this narrow entrance."],
     ["\\Delta y=Bu=[2u,0,-u,u]^T","Fan the measurement back out. Four more numbers decide how much each output should change. The update can reach many outputs. What freedom did we lose?"],
     ["BA=\\begin{bmatrix}2&0&-2\\\\0&0&0\\\\-1&0&1\\\\1&0&-1\\end{bmatrix}","Trace the two paths out of input one and input three. Their changes are exact opposites. Every column in this update points along one shared direction or is zero. That is the rank-one restriction."],
@@ -34,7 +34,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["\\Delta y=B_1u_1+B_2u_2","Add a second entrance and the update can combine two directions. In this tiny matrix that already costs fourteen settings. Low rank helps most when the layer is wide compared with the number of directions we need."],
   ]},
   107: {title:"What can two replies tell us?", frames:[
-    ["s_A=3\\qquad s_B=1","Learning from preferences uses comparisons between replies. A reviewer preferred A over B. Our model gives A three points and B one. Would increasing both scores by ten express any stronger preference?"],
+    ["s_A=3\\qquad s_B=1","Write the model’s scores as three for A and one for B. The observed preference tells us only that A won. What happens to the gap when both marks slide the same distance?"],
     ["(3+10)-(1+10)=2","Slide the marks together along the number line. The gap stays two. One comparison can teach us about that gap without locating either score on an absolute scale."],
     ["\\frac{e^{s_A}}{e^{s_A}+e^{s_B}}=\\frac1{1+e^{-(s_A-s_B)}}","Give the scores positive masses and divide by the total. Divide top and bottom by the mass of A. Now only the gap appears. This is a sigmoid applied to a difference."],
     ["P(A\\succ B)=\\sigma(2)\\approx0.881","Follow a gap of two up the curve. The probability is about eighty-eight percent. The curve encodes an assumption about noisy choices. We could still see a reviewer pick B."],
@@ -42,7 +42,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["P(A\\succ B\\mid s_A=s_B)=1/2","A conflicting choice pulls in the opposite direction. Equally many choices each way favour a tie for this pair. A tie alone tells us nothing about whether either reply is good."],
   ]},
   108: {title:"Why put a price on a better reward?", frames:[
-    ["\\pi_0(A)=0.5,\\quad\\pi_0(B)=0.5","Reinforcement learning from human feedback uses a score learned from human choices to adjust a model’s replies. Here both replies start equally likely and the scorer gives A two points and B zero. Why keep any chance of B?"],
+    ["\\pi_0(A)=0.5,\\quad\\pi_0(B)=0.5","This is reinforcement learning from human feedback. The reference model, marked with a zero, starts with both answers equally likely. What changes when we shift some probability towards A?"],
     ["E[r]=2p+0(1-p)","Move probability towards A. If we wrote down every possible policy as a point along this horizontal axis, expected reward would be a straight line. Its highest point assigns everything to A."],
     ["D=p\\ln(2p)+(1-p)\\ln(2(1-p))","Now compare each new policy with our starting one. The log ratios compare new and old probabilities for each reply. Their average under the new policy is the KL penalty. Follow the bowl. It is zero at the reference."],
     ["J=E[r]-2D","At each position measure the height of the penalty and subtract twice that height from the reward line. The green curve is what the policy is now being trained to increase."],
@@ -50,7 +50,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["\\max_\\pi\\ \\mathbb E_\\pi[r]-\\beta D_{\\rm KL}(\\pi\\Vert\\pi_0)","A smaller penalty shifts the peak right. The model can now gain more by chasing the score. Check replies independently because the scorer itself may reward the wrong behaviour."],
   ]},
   109: {title:"Rewarding a change in preference", frames:[
-    ["\\pi_0(A)=0.4,\\quad\\pi_0(B)=0.2","Direct preference optimisation trains on preferred and rejected replies by comparing their odds with a reference model’s. The reviewer chose A. The reference already favours A two to one. What would count as an increase?"],
+    ["\\pi_0(A)=0.4,\\quad\\pi_0(B)=0.2","Direct preference optimisation compares these relative changes. Start again from forty percent for A and twenty for B. Could the ratio improve without increasing the chance of A at all?"],
     ["\\pi(A)=0.4,\\quad\\pi(B)=0.1","Look at the trained model. The chance of A hasn't moved at all. B got less likely. The odds comparing just these two replies are now four to one."],
     ["r_A=0.4/0.4=1,\\qquad r_B=0.1/0.2=0.5","Compare each reply to its own starting point. The first kept its old probability. The other kept half. Notice which two bars belong together for these divisions."],
     ["\\ln r_A-\\ln r_B=\\ln(1/0.5)=\\ln2","The ratio between those changes is two. In log space that becomes a subtraction. The same answer comes from dividing four to one by the starting two to one."],
@@ -58,7 +58,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["\\pi(A)/\\pi(B)\\uparrow\\ \\not\\Rightarrow\\ \\pi(A)\\uparrow","All the gain in our example came from reducing B. The direct preference objective cares about a relative change. To learn whether the chosen reply itself got more likely, inspect its probability separately."],
   ]},
   110: {title:"Where did the last fifth of probability go?", frames:[
-    ["p=[0.5,0.3,0.2]","Decoding turns token probabilities into an actual choice. For random sampling, give each token a length equal to its probability. If every point on this ruler is equally likely, which token gets picked most often?"],
+    ["p=[0.5,0.3,0.2]","Choosing an actual token from the chances is decoding. Put half the line aside for A, three tenths for B and the rest for C. Where would a draw of zero point five seven land?"],
     ["u=0.57\\quad\\Rightarrow B","A owns the first half. A point at fifty-seven hundredths lands just inside B. Greedy decoding would always choose A. Sampling lets the assigned probability become an actual chance of selection."],
     ["\\text{top-}2:\\ 0.5+0.3=0.8","Keep only the two most likely tokens. The last fifth of our ruler is empty. What token should we return if a point lands there?"],
     ["p'_i=p_i/0.8","Stretch the surviving part until it fills the full ruler. Both lengths get multiplied by the same factor. Dividing by their total is precisely that stretch."],
@@ -66,7 +66,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["0.5<0.75\\le0.5+0.3","Another rule keeps the smallest leading group with at least three quarters of the original mass. Here that also means A and B. If A alone held eighty percent, this rule would keep just one token."],
   ]},
   111: {title:"Why keep keys and values but discard old queries?", frames:[
-    ["[A,B,C]","A key and value cache saves earlier tokens’ information for reuse during generation. First the model processes the prompt A, B, C. Each token makes a query, a key and a value. Which will the next token need?"],
+    ["[A,B,C]","Processing the original prompt is called prefill. The saved keys and values form the KV cache. Before we generate anything new, which earlier positions can C read?"],
     ["q_C\\longrightarrow(k_A,k_B,k_C)","Watch the bottom row. C compares its query with all three keys. The other two queries build their own rows. We can do this initial work together because the prompt is already known."],
     ["[A,B,C]\\to[A,B,C,D]","Append D. Could any of the first three answers change? The causal mask blocks the new position from every old row. With fixed positions and weights, the old calculations stay valid."],
     ["q_DK_{\\le D}^{T}","Keep the earlier keys. D brings its own query and a new key. Only one row of scores needs to be built. Look for any old query in that row. There isn't one."],
@@ -74,7 +74,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["\\text{entries per head}=2Td","The next step appends another pair. Each pair stores two vectors of width d. Reuse saves computation, but the cache grows with the number of positions and the latest query still reads the history."],
   ]},
   112: {title:"How much of a weight survives four bits?", frames:[
-    ["2^4=16","Quantisation saves memory by rounding a weight to one of a limited set of values. Four bits give sixteen possible codes. If a weight falls between two marks, what will we lose?"],
+    ["2^4=16","Each bit can be zero or one. Four bits give sixteen possible codes. To turn a code back into a weight we need a scale. What happens when a weight lies between two marks?"],
     ["s=0.25,\\quad w=0.68","Use a scale of one quarter between adjacent codes. The mark at point six eight sits between two ticks. Find the closer tick before doing the division."],
     ["q=\\operatorname{round}(0.68/0.25)=3","Divide the weight by the spacing to measure its position in ticks. Rounding picks code three. It is the code, along with a shared scale, that we can store."],
     ["\\hat w=3(0.25)=0.75","To use the approximation, multiply the code by the spacing. The small interval between the original mark and the tick is the rounding error. Many distinct weights have become indistinguishable."],
@@ -82,7 +82,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["-8\\le q\\le7\\quad 7s=1.75","The largest code is seven. A weight of two stops at the last tick. Wider spacing reaches farther but rounds nearby values together. Different groups of weights can use different scales."],
   ]},
   113: {title:"Why can identical weights give two answers?", frames:[
-    ["x=4\\quad\\hat y=3x+2","Deployment puts the trained rule to work on live inputs. Both systems here use the same weights and receive the same measurement, four. What if only one prepares it the way the model saw it during training?"],
+    ["x=4\\quad\\hat y=3x+2","Trace the deployed rule. It triples the prepared input and adds two. Both systems start with a raw reading of four. Which operation should we check before the multiplication?"],
     ["z=(4-2)/2=1","Training used a centre of two and a spread of two. The first deployment remembers that transformation. What the model actually receives is one."],
     ["3(1)+2=5\\qquad3(4)+2=14","The other deployment skipped scaling. Its first different value appeared before the model. Identical weights now produce five and fourteen. Changing the weights would hide the source of this disagreement."],
     ["z=1\\quad\\Rightarrow\\quad5","Restore the same transformation. The outputs agree. Now suppose these numbers are scores used to decide whether an alert should be sent."],
@@ -90,14 +90,14 @@ export const modernScenes: Record<number,LessonScene> = {
     ["\\text{raw input}\\to z\\to\\hat y\\to\\text{action}","A useful test case records the raw input, transformed values, score and decision. Saving the transformation and decision rule alongside the weights makes the prediction reproducible."],
   ]},
   114: {title:"When the nearest document gives the wrong answer", frames:[
-    ["q=(1,0)","An embedding represents text as a vector so we can retrieve similar documents. The right-pointing arrow represents a question about a current price. Would the closest document necessarily have today’s answer?"],
+    ["q=(1,0)","An embedding represents a piece of text with a vector. The query about today’s price points right. How can we compare the documents with that direction without rewarding longer arrows?"],
     ["\\cos(q,d)=\\frac{q\\cdot d}{\\|q\\|\\|d\\|}","Scale each document arrow to length one. That removes the influence of sheer length. Which arrow now reaches farthest to the right?"],
     ["d_1=(1,0),\\quad d_2=(4,3),\\quad d_3=(3,4)","Project the tips down to the question direction. The overview wins with one. Old prices reach point eight. The current list reaches only point six. The closest meaning under this model need not contain our answer."],
     ["k=2\\quad\\Rightarrow\\quad\\{d_1,d_2\\}","Retrieve two and look inside those documents. Neither can support the answer. Even a perfectly accurate nearest-neighbour search would have missed the evidence."],
     ["k=3\\quad\\Rightarrow\\quad d_3\\text{ is available}","Suppose we retrieve all three and inspect dates before selecting what to read. The current list is now a candidate. Reordering can rescue a low-ranked candidate but cannot rescue a missing one."],
   ]},
   115: {title:"Retrieval succeeded. Why is the answer unsupported?", frames:[
-    ["\\text{Question}\\to\\text{evidence}\\to\\text{reply}","Retrieval-augmented generation supplies a model with passages before it writes an answer. We need a membership fee. One passage names the membership and another lists its fee. Which evidence must reach the model?"],
+    ["\\text{Question}\\to\\text{evidence}\\to\\text{reply}","In retrieval-augmented generation the model reads evidence before replying. Now split the useful facts across passages. One identifies the membership, another gives its fee. Which passages have to reach the model together?"],
     ["[A,B]\\quad[C,D]","A search finds the membership in B. The fee in C was placed in another passage. Putting a nearby sentence on both sides of a cut can keep the subject and the amount together."],
     ["[A,B,C]\\quad[C,D]","The first passage now contains the evidence. With this change the model can see both parts of the statement, provided the passage actually fits. Where could the evidence disappear a second time?"],
     ["800-150-50-200=400","Lay out the total space. Instructions use one hundred and fifty tokens, the question fifty and a possible answer two hundred. That leaves just four hundred for documents."],
@@ -105,7 +105,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["4\\to1\\quad\\Rightarrow\\quad120\\le400","Rank the supporting passage first and check the final prompt for the fee. Finding, including and correctly using the evidence are three separate events. Test them separately."],
   ]},
   116: {title:"Who actually calculated the answer?", frames:[
-    ["37\\times24\\ \\longrightarrow\\ ?","A tool lets a model request an operation that another program actually performs. A model could write an answer to thirty-seven times twenty-four by itself. What would show that a calculator really ran?"],
+    ["37\\times24\\ \\longrightarrow\\ ?","Trace our calculator example through the system. The model has read the two numbers and the operation. If it only describes the multiplication, has an external calculation happened yet?"],
     ["\\text{multiply}(37,24)","The model proposes a tool name and two arguments. Stop the process here. We have an instruction and still have no result."],
     ["\\text{allowed}\\ \\land\\ \\text{valid inputs}","The surrounding program verifies that this operation is allowed and both inputs are numbers. Replace one argument by a missing value. The request stops at the gate before any calculation."],
     ["37(20)+37(4)=740+148=888","Restore the argument. Now the calculator runs. Its observation comes back along a different path from the original request. Compare the input numbers as well as the result."],
@@ -113,7 +113,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["P(\\text{both})=P(T)P(A\\mid T)","The loop succeeds only when the operation succeeds and its result is used correctly. That second probability is measured among successful operations. An error should trigger a bounded recovery or an explicit failure."],
   ]},
   117: {title:"Where did the picture go?", frames:[
-    ["32\\times32\\text{ pixels}","A multimodal model can work with several forms of information, such as pictures and text. Here the model expects a sequence of vectors. How could we turn a square of thirty-two by thirty-two pixels into a sequence?"],
+    ["32\\times32\\text{ pixels}","Scale the image up to thirty-two pixels along each side. To give a model both text and image inputs, first turn the picture into patches. How many patches eight pixels wide will fit?"],
     ["(32/8)^2=16","Divide both axes into groups of eight. Sixteen patches fit. A patch is still an array of pixel values. Give each patch its own position."],
     ["8\\cdot8\\cdot3=192","Lift one patch. For a colour image, each of sixty-four pixels contributes red, green and blue. Put those one hundred and ninety-two numbers in a fixed order."],
     ["\\mathbb R^{192}\\xrightarrow{\\text{projection}}\\mathbb R^d","A learned projection turns that long input into a vector with the model's required width. Apply exactly the same projection at the other positions. Add position information so a patch can be located again."],
@@ -121,7 +121,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["q_{\\rm text}\\cdot k_{\\rm patch}","Let one text position compare its query to the image keys. The highlighted path carries visual information back through the patch value. Whether a text position may use that path depends on the mask."],
   ]},
   118: {title:"How can a better model break old successes?", frames:[
-    ["\\text{same 20 cases for A and B}","Evaluating a replacement system means checking which individual cases it fixes and which it breaks. Test both on the same twenty cases. A gets eight right and B gets fourteen. Did B keep all eight successes?"],
+    ["\\text{same 20 cases for A and B}","Now compare two systems on the same twenty cases. A gets eight right and B gets fourteen. Does a gain of six mean that B kept every one of the original eight successes?"],
     ["8/20\\longrightarrow14/20","Watch the same cases change colour. Counting only the total gives six extra successes. Look at the eight cases that were already right."],
     ["8=5+3\\qquad14=5+9","Five stayed right. Three regressed. Nine were repaired. Every improvement in the average has to pass through one of these two changing groups."],
     ["(9-3)/20=0.30","The unchanged cases tell us about overall performance. To compare the direction of change, focus on the twelve disagreements. Nine go one way and three go the other."],
@@ -129,7 +129,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["3\\ \\text{regressions}","Go back to the three losses. A single important failure could cost more than nine repairs save. Keep the evidence about uncertainty and the consequences of individual errors alongside the average."],
   ]},
   119: {title:"What is the factor of six counting?", frames:[
-    ["y=wx","Training compute counts the operations needed to learn from data. Follow one weight for one token. It multiplies its input and adds the product to a running total. That’s two operations. What happens on the way back?"],
+    ["y=wx","Focus on one use of a weight. Multiplying the input by the weight gives a contribution. Adding that contribution to a running total makes two operations. What work is needed on the way back?"],
     ["g_x=g_y w","Send a loss slope backwards. It must reach the input through the same weight. Each outgoing connection contributes another product to be accumulated."],
     ["g_w=g_y x","The weight also needs its own slope. This time the partner is the saved input. Contributions from different tokens accumulate for the same weight."],
     ["2+2+2\\approx6","Three routes, each with a multiply and an addition. The estimate counts arithmetic for a typical dense layer. A single isolated multiplication by itself would need no sum."],
@@ -137,7 +137,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["(2N)(2D)=4ND","Double each side. Four copies fit. This estimate helps plan training. Sequence-dependent attention work, sparse routing and data movement can make the actual cost and elapsed time differ."],
   ]},
   120: {title:"When both groups stay steady and the total gets worse", frames:[
-    ["P(E\\mid A)=0.1,\\quad P(E\\mid B)=0.5","Drift means the data a deployed model sees can change over time. The model misses one in ten cases in A and five in ten in B. Could the overall error rise even if neither group’s rate changes?"],
+    ["P(E\\mid A)=0.1,\\quad P(E\\mid B)=0.5","A change in incoming data is one kind of drift. Read the two error rates as the chances of a miss given the group. What if we start with eighty cases from A and twenty from B?"],
     ["80(0.1)+20(0.5)=18","Start with eighty cases from A and twenty from B. Count the coloured mistakes. Eight come from A and ten from B, making eighteen out of a hundred."],
     ["20(0.1)+80(0.5)=42","Swap the group sizes. We have changed no prediction rule and neither group's rate has changed. The overall error has more than doubled. Where did the extra mistakes come from?"],
     ["P(E)=\\sum_g P(g)P(E\\mid g)","The harder group now occupies most of the square. Each group's rate is multiplied by the share of inputs it receives. An average can move because those shares moved."],
@@ -145,7 +145,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["P(X)\\quad\\text{and}\\quad P(Y\\mid X)","A shift in inputs can be visible before the true labels arrive. To find out whether outcomes for comparable inputs have changed too, collect the later labels and match them to the predictions made earlier."],
   ]},
   121: {title:"How does one observation reshape a belief?", frames:[
-    ["0\\le p\\le1","Bayesian learning updates how plausible different explanations are as evidence arrives. Here p is an unknown chance of success. Area under the curve over any interval shows how much belief we give that range of p."],
+    ["0\\le p\\le1","Let p be the unknown chance of success. Rather than fixing it at the observed fraction, put a curve over possible rates. The area above any interval gives our belief in that range. What did we believe before the new result?"],
     ["f(p)\\propto p^1(1-p)^7","Here is a Beta prior with shapes two and eight. The powers are one less than the shapes. This curve favours small probabilities. We can multiply it by a constant later to make its area one."],
     ["P(\\text{success}\\mid p)=p","Now observe one success. Compare a success under p equal to a tenth and under p equal to a half. It is five times as likely at the second position. How should that change the relative heights?"],
     ["p\\cdot p^1(1-p)^7=p^2(1-p)^7","Multiply each height by its own possible success probability. The left side shrinks more strongly. Only the exponent of p increased by one. That explains why we add one to the first shape."],
@@ -153,7 +153,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["\\mathbb E[p\\mid\\text{success}]=3/(3+8)\\approx0.273","Each possible p predicts a success with chance p. Average those predictions under the new curve. The chance for the next trial rises from a fifth to about twenty-seven percent."],
   ]},
   122: {title:"How can equally wide forecasts hide different problems?", frames:[
-    ["\\mu_1=4,\\quad\\mu_2=6","Uncertainty can come from disagreement between models or variation in outcomes within one model. These two models predict centres of four and six. If we knew which model was right, would the outcome be certain?"],
+    ["\\mu_1=4,\\quad\\mu_2=6","Keep the model centres at four and six. Suppose each model now allows two outcomes equally far from its centre. How can we separate that within-model spread from the distance between the centres?"],
     ["4\\pm2\\quad\\text{or}\\quad6\\pm2","Within each model imagine two equally likely outcomes, two units either side of its centre. The spread survives even after picking the correct model."],
     ["\\mu=5\\quad E[(Y-5)^2]=\\tfrac{9+1+1+9}4=5","Forget the model identities. Measure all four outcomes from the common centre of five. Their average squared distance is five. Where did the extra unit come from?"],
     ["Y-5=(Y-\\mu_i)+(\\mu_i-5)","Break each distance into two directed trips. The first goes from the common centre to a model centre. The next goes from that centre to the outcome. Sometimes the two trips oppose each other."],
@@ -161,7 +161,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["5=\\underbrace{4}_{\\text{within}}+\\underbrace{1}_{\\text{between}}","Learning which model is right can remove the one unit of disagreement. To reduce the remaining four we would need information that distinguishes outcomes inside the model, if such information exists."],
   ]},
   123: {title:"A teacher can be right in two different ways", frames:[
-    ["(0.51,0.49)\\quad (0.99,0.01)","Distillation teaches a smaller model using a teacher’s predictions. Both pairs favour the first class. If we keep only the winning label, can the student tell which prediction was almost a tie?"],
+    ["(0.51,0.49)\\quad (0.99,0.01)","Follow both pairs of probabilities through the choice of a single label. The first class wins by two percentage points in one case and ninety-eight in the other. What reaches the student after that choice?"],
     ["y_1=y_2=[1,0]","After turning both distributions into labels, we have erased the difference. A student assigning sixty percent to A gets the same instruction on both inputs."],
     ["0.6-1=-0.4","For a hard label the score slope for A is negative in both cases. An update tries to increase both scores. The nearly tied teacher never asked for that much confidence."],
     ["0.6-0.51=0.09,\\quad0.6-0.99=-0.39","Use the teacher’s probabilities as targets instead. Watch the update arrows split. The first score should fall a little and the second should rise. Passing on this information is distillation."],
@@ -169,7 +169,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["0.01(500)=5\\quad 0.02(1)=0.02","The smaller weight carries the larger signal. A single example cannot certify a connection as useless. Test the reduced model across representative inputs after compression."],
   ]},
   124: {title:"Why can a less favoured expert dominate?", frames:[
-    ["x\\longrightarrow r(x)","A mixture of experts lets a token use a selection of smaller networks within a layer. Here the router scores four possible paths. How many networks must we actually run for this token?"],
+    ["x\\longrightarrow r(x)","In a mixture of experts, the router gives each possible network a score for the current token. Here it scores four routes. What happens to the work and the stored weights when only two routes are kept?"],
     ["r=[0.6,0.2,0.15,0.05]","Keep the two strongest routes. The other networks still exist and may be useful to a different token. This token skips their computations."],
     ["[0.6,0.2]/0.8=[0.75,0.25]","Here we want a weighted average. Divide the surviving strengths by their sum. The first route now has three times the share of the second."],
     ["E_1(x)=2,\\qquad E_2(x)=8","The selected experts process the same input differently. The first returns two. The second returns eight. The thickness of a route shows only the share. Which path actually contributes more?"],
@@ -177,7 +177,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["4\\ \\text{stored},\\quad2\\ \\text{active per token}","Now send a group of tokens through. If all prefer the same routes, work piles up on those experts. Sparse routing saves arithmetic while leaving memory use and load balancing as separate problems."],
   ]},
   125: {title:"How can attention work without keeping the whole table?", frames:[
-    ["o=\\frac{\\sum_j e^{s_j}v_j}{\\sum_j e^{s_j}}","Efficient attention can compute the same weighted average without storing every score at once. For this query, the top adds weighted values and the bottom adds weights. What must we keep as we read each new score?"],
+    ["o=\\frac{\\sum_j e^{s_j}v_j}{\\sum_j e^{s_j}}","Read the fraction as a weighted average. Each score becomes a positive weight. Above the line we multiply those weights by values. Below we add the weights alone. Which two numbers must survive between blocks?"],
     ["s_1=0,\\quad v_1=10\\quad\\Rightarrow(D,N)=(1,10)","Keep two totals. The denominator holds the mass. The numerator holds mass times value. Subtract the largest score seen so far before exponentiating. At the first key that largest score is zero."],
     ["s_2=\\ln3,\\quad v_2=2","A second key has a higher score. To keep the largest exponential at one, we now need to subtract the log of three from every score. Must we go back and rebuild the first block?"],
     ["e^{0-\\ln3}=1/3\\quad(D,N)\\to(1/3,10/3)","Every earlier mass gets the same factor of one third. Shrink both stored totals together. Their quotient stays ten. We changed the units without losing the earlier answer."],
@@ -185,7 +185,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["o=N/D=(10+6)/(1+3)=4","The result is four, just like using the full row. Processing rows in blocks with a running maximum and running sums lets attention avoid storing a huge intermediate table. The comparisons still have to happen."],
   ]},
   126: {title:"Where does an old token live?", frames:[
-    ["h_t=0.5h_{t-1}+x_t,\\quad h_0=0","A state-space model carries information forward in a state it updates with each input. This state starts at zero, keeps half its previous value and adds the new input. How long does the first input leave a trace?"],
+    ["h_t=0.5h_{t-1}+x_t,\\quad h_0=0","A state-space model updates its memory using the previous state and the new input. Begin with an empty memory. Keep half each time and follow the first input of two. How long can we still detect it?"],
     ["x_1=2,\\quad h_1=2","The first input supplies two units. Give them a distinct colour so that we can recognise them even when mixed with later inputs."],
     ["h_2=0.5(2)+4=5","Half the blue part remains. Four new units arrive. Our stored state is just five. The colours are for us to trace the calculation."],
     ["h_3=0.5(5)+6=8.5","Halve the entire previous state. The oldest colour has now been halved twice. The middle colour has been halved once. The newest arrives at full strength."],
@@ -193,7 +193,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["h_3=0(5)+6=6","Now let the last input decide to keep none of the past. Both earlier terms vanish together. When retention depends on the data, one fixed set of weights for every sequence no longer describes the update."],
   ]},
   127: {title:"A baseline made from sibling replies", frames:[
-    ["r=[1,1,2,2]","Group relative policy optimisation compares rewards for replies to the same prompt. Two replies earned one point and two earned two points. How do we decide which replies to encourage without a separate critic?"],
+    ["r=[1,1,2,2]","Group relative policy optimisation uses this comparison to update the model. Before scaling the differences, how far above or below the average is each of the four replies?"],
     ["\\bar r=(1+1+2+2)/4=1.5","Move a horizontal line to the average of the four outcomes. Look at each reply's distance above or below that line. The group itself has supplied a baseline."],
     ["r-\\bar r=[-0.5,-0.5,0.5,0.5]","Move the line to zero by subtracting the same baseline from every reward. A positive reward of one has become a negative advantage. It lost relative to its peers."],
     ["s=\\sqrt{4(0.5)^2/4}=0.5","In this version we divide by the group's spread. The standard deviation is half a point, so each gap is exactly one spread from the centre."],
@@ -201,14 +201,14 @@ export const modernScenes: Record<number,LessonScene> = {
     ["r=[2,2,2,2]\\quad\\Rightarrow\\quad r-\\bar r=0","Now give every reply the same reward. No relative signal remains and the spread is zero. A safe denominator prevents division by zero. It cannot tell us which reply deserves more credit."],
   ]},
   128: {title:"One vote per token or per device?", frames:[
-    ["A:[8]\\quad B:[2,2,2,2,2,2,2,2,2]","Distributed training splits the work across devices. Each tile shows one token’s contribution to a weight’s gradient. Device A processed one token and B processed nine. Should the two devices get equal say?"],
+    ["A:[8]\\quad B:[2,2,2,2,2,2,2,2,2]","Each number is a token’s contribution to a gradient. Device A processed one token worth eight. Device B processed nine tokens worth two each. What information disappears if each sends only its average?"],
     ["\\bar g_A=8,\\quad\\bar g_B=2","Each worker reports a mean. The ten tiles have vanished behind two numbers. Which hidden fact would we need to recover before computing the overall gradient?"],
     ["(8+2)/2=5","Give each worker half a vote. Unpack those votes back onto the tokens. The first token holds half the entire influence while each of the other nine gets only a ninth of that half."],
     ["g=\\frac{1(8)+9(2)}{1+9}=2.6","Restore the counts. Add all contributions, then divide by all scored tokens. Now each token has the same influence. Ignored padding never receives a vote."],
     ["w'=w-\\eta g","All contributions must be measured at the same weights. We wait until they are combined to make the update. Updating after the first piece would change the question asked of the next one."],
   ]},
   129: {title:"Freeze the clock before making a forecast", frames:[
-    ["[4,7,9]\\mid ?","Time series forecasting predicts a future value from information available at a particular time. The line marks now. We’ve seen four, seven and nine. What would we predict by simply copying the latest value?"],
+    ["[4,7,9]\\mid ?","Set the cutoff after nine. A useful first forecast is simply the latest known value. Where should we place that prediction so we can compare it fairly with the next observation?"],
     ["\\hat y_{4\\mid3}=9","Put a hollow dot at nine. Keep the solid dots for observations. A forecast is labelled by when we made it as well as the time it tries to predict."],
     ["y_4=12\\quad |12-9|=3","Advance the clock one tick. The observation twelve is available for scoring the old forecast and making the next one. It was never a valid input to our earlier forecast."],
     ["\\hat y_{5\\mid4}=12","At the new cutoff, predict twelve. This tests a system that gets a fresh observation before each forecast. We call it a rolling evaluation."],
@@ -216,7 +216,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["\\text{horizon}=\\text{target time}-\\text{cutoff}","Compare models at the horizon you actually need. A method that consumes its own earlier guesses can also carry its own mistakes forward. Mark what was known before doing any arithmetic."],
   ]},
   130: {title:"Can an apparent benefit be entirely selection?", frames:[
-    ["P(H\\mid T)=0.75\\qquad P(H\\mid C)=0.25","A causal effect is the change due to an action. Fifteen of twenty treated cases had good prospects beforehand, versus five of twenty untreated cases. Can we credit the treatment for the whole gap?"],
+    ["P(H\\mid T)=0.75\\qquad P(H\\mid C)=0.25","H stands for good prospects. Three quarters of treated cases have them compared with one quarter of controls. What difference in outcomes could that imbalance produce even if treatment itself did nothing?"],
     ["P(Y=1\\mid H)=0.8\\quad P(Y=1\\mid L)=0.2","In this constructed population, four in five high-prospect cases succeed and one in five low-prospect cases succeeds. Apply those rules in both columns. We have given treatment no effect."],
     ["T:12+1=13\\qquad C:4+3=7","Count successes by column. Thirteen versus seven looks like a thirty percentage point benefit. Where did it come from?"],
     ["13/20-7/20=0.30","Compare the rows instead. Among high-prospect cases both groups succeed eighty percent of the time. Among low-prospect cases both get twenty percent. Only the mixture changed."],
@@ -224,7 +224,7 @@ export const modernScenes: Record<number,LessonScene> = {
     ["E[Y(1)-Y(0)]","For each case we see just one outcome. Random assignment helps make groups comparable. Otherwise we need a reason to believe that differences between groups have been accounted for."],
   ]},
   131: {title:"Where does a learning signal become a prediction?", frames:[
-    ["h=2,\\quad W=[0,0]","A training step makes a prediction, measures its loss and adjusts the weights. Here the hidden feature is two. Both output weights start at zero. The first token is correct. How can we make it more likely next time?"],
+    ["h=2,\\quad W=[0,0]","Trace one training step with a hidden signal of two. Both output weights begin at zero. What scores reach the final choice, and how will the model find out which score needs to rise?"],
     ["s=hW=[0,0]\\quad p=[0.5,0.5]","Both scores are zero. Softmax gives the tokens equal shares. A correct answer gets only half, so its negative log loss is about point six nine."],
     ["\\frac{\\partial L}{\\partial s}=p-[1,0]=[-0.5,0.5]","Begin the trip back. Compare the probabilities with the target shares. To reduce loss, the first score must rise and its competitor must fall. The negative sign on the first slope is exactly what we need."],
     ["g_W=h[-0.5,0.5]=[-1,1]","Each weight is multiplied by the same hidden value two. A tiny weight change therefore moves its score by twice as much. Multiply the returning slopes by two as they reach the weights."],
@@ -233,11 +233,11 @@ export const modernScenes: Record<number,LessonScene> = {
     ["-\\ln(0.599)\\approx0.513<0.693","The new loss is smaller on this example. That is evidence the update helped here. Testing on a different input is still a separate question. Later in this lesson we will trace the hidden value itself into an attention layer."],
   ]},
   132: {title:"Which error would you rather pay for?", frames:[
-    ["100\\ \\text{cases},\\quad10\\ \\text{positive}","Choosing a model starts with deciding what each kind of mistake costs. Ten of these hundred cases need an alert. A rule that always stays silent is ninety percent accurate. What does it cost to miss all ten?"],
+    ["100\\ \\text{cases},\\quad10\\ \\text{positive}","Take a hundred cases, ten requiring action. Start with the silent detector as the rule to beat. What does ninety percent accuracy cost if every missed case counts four times as much as a false alarm?"],
     ["A:\\quad10\\ \\text{misses},\\quad0\\ \\text{false alarms}","Put the missed positives in pink. Each costs four units. The first system's ninety correct decisions are real, yet it has missed every case we wanted to find."],
     ["B:\\quad2\\ \\text{misses},\\quad12\\ \\text{false alarms}","The new rule catches eight important cases, misses two and raises twelve false alarms. Its accuracy is only eighty-six percent. Should we throw it away?"],
     ["C_A=10(4)=40\\quad C_B=2(4)+12(1)=20","Give one unit to each false alarm and four to each miss. Look at the lengths of the cost strips. The less accurate rule halves the cost on these observations."],
     ["10c=2c+12\\quad\\Rightarrow\\quad c=1.5","Let the cost of a miss slide. The new rule prevents eight misses at the expense of twelve false alarms. Twelve divided by eight is the break-even price. Which side of it are you on?"],
-    ["\\text{validation choice}\\to\\text{frozen rule}\\to\\text{fresh test}","Choose a rule on development data. Fix how inputs are prepared, the decision cutoff and the cost of each mistake. As in lesson one, what will the rule do on examples it has never seen?"],
+    ["\\text{validation choice}\\to\\text{frozen rule}\\to\\text{fresh test}","Choose a rule on development data. Fix how inputs are prepared, the decision cutoff and the cost of each mistake. As in the first introduction, what will the rule do on examples it has never seen?"],
   ]},
 };

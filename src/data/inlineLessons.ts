@@ -1,11 +1,11 @@
 // Fully narrated examples in the normal lesson sequence. Source keys identify
 // earlier activities for coverage checks, never a separate player destination.
 export const examples = [
-  {id:"math-1",source:"math-1",lesson:1,title:"Which inputs can two rules share?",frames:[
-    ["x\\in\\{1,2,3\\}","Imagine two functions that accept only certain inputs. To use the same input for both functions, read down its column."],
-    ["A=\\{1,2\\}","The first function accepts one and two. A set lists the distinct choices. Writing two twice would still give it just one place."],
-    ["B=\\{2,3\\},\\quad A\\cup B=\\{1,2,3\\}","The second accepts two and three. Every column now has at least one yes. This is the union, which means either rule can accept the input."],
-    ["A\\cap B=\\{2\\}","Only the middle column has two yeses. The intersection keeps exactly the inputs we can send to both functions."],
+  {id:"math-1",source:"math-1",lesson:1,title:"Can the next rule use the result?",frames:[
+    ["x\\in\\{1,2,3\\}","Sharing an input and passing on an output are different tests. Suppose we can start with one, two or three."],
+    ["f(x)=2x+1","Double each input and add one. The next rule will see three, five or seven. It never sees the original input."],
+    ["g(u)=u^2,\\quad u<6","For this test, let the next rule accept only numbers below six. Three and five can enter. Seven cannot. Which starting input is blocked?"],
+    ["g(f(1))=9,\\quad g(f(2))=25","Starting at three produced seven, so that route stops. Starting at one or two still works. We have found the allowed inputs for the combined rule."],
   ]},
   {id:"math-2",source:"math-2",lesson:3,title:"Can infinitely many additions fit inside two units?",frames:[
     ["1,\\ \\tfrac12,\\ \\tfrac14,\\ldots","Starting at one, halve each amount to get the next. The list is a sequence. Adding its terms makes a series."],
@@ -61,8 +61,8 @@ export const examples = [
     ["P(B\\cap\\mathrm{yes})=2/10","Two more yeses belong to B. No case belongs to both groups, so we can add the two counts without double counting."],
     ["P(\\mathrm{yes})=(3+2)/10=0.5","The bottom margin gives the total for each outcome. That is why the probability after summing over groups is called a marginal probability."],
   ]},
-  {id:"math-8",source:"math-8",lesson:29,title:"When should an average change?",frames:[
-    ["E[X\\mid A]=(1+3)/2=2","X is the error on a randomly chosen record. Each record is equally likely. Read the bar as “given”. Given group A, average its two errors, one and three."],
+  {id:"math-8",source:"math-8",lesson:32,title:"When should an average change?",frames:[
+    ["E[X\\mid A]=(1+3)/2=2","Conditioning can change an average too. X is the error on a randomly chosen record. Each record is equally likely. Read the bar as “given”. Given group A, average its two errors, one and three."],
     ["E[X\\mid B]=(5+7)/2=6","Given group B, we average five and seven instead. This group average is a conditional expectation. The letter E stands for the average we expect over many draws."],
     ["E[X]=\\tfrac12(2)+\\tfrac12(6)=4","Both groups have two records, so each mean gets half the weight. For unequal groups, weight each mean by its group’s share."],
   ]},
@@ -71,14 +71,14 @@ export const examples = [
     ["P(X<0.5)=0.5","The first half takes half the length. The two halves partition all possible draws, so their probabilities add to one."],
     ["P(X<0.25)=0.25,\\quad P(X=0.25)=0","Halve the interval again. We can keep shrinking a band around a point until its probability is arbitrarily small. A single point has zero length even though the draw must land somewhere."],
   ]},
-  {id:"proof-30",source:"proof-30",lesson:39,title:"Why do averages pile up near the middle?",frames:[
-    ["P(0\\text{ heads})=1/16","Independent events tell us nothing about one another. There is still a pattern in their total. Four fair tosses have sixteen equally likely orders. Only all tails gives zero heads."],
+  {id:"proof-30",source:"proof-30",lesson:33,title:"Why do averages pile up near the middle?",frames:[
+    ["P(0\\text{ heads})=1/16","We know what average to expect. Which averages are actually common? Return to the bell shape from the sensor example, this time with coins. Four fair tosses have sixteen equally likely orders. Only all tails gives zero heads."],
     ["P(1)=4/16","One head can occupy any of four positions. A total closer to the middle already has more ways to happen."],
     ["P(2)=\\frac{4\\cdot3}{2\\cdot16}=\\frac6{16}","Pick two positions for heads. Four choices then three gives twelve, but exchanging their order counts each pair twice. That leaves six pairs."],
     ["P(3)=4/16","Three heads means just one tail. Moving that tail through the four positions explains why the two sides mirror each other."],
     ["P(4)=1/16","Only all heads reaches the other extreme. Divide each count by four to get the fraction of heads. The heights stay the same. How can we check the shape as the number of tosses grows?"],
   ]},
-  {id:"proof-30-continued",source:"proof-30",lesson:39,title:"What survives averaging many independent draws?",frames:[
+  {id:"proof-30-continued",source:"proof-30",lesson:33,title:"What survives averaging many independent draws?",frames:[
     ["P(Y=1)=P(Y=-1)=\\tfrac12","Give a head the value one and a tail minus one. The two arrows show equally likely turns in opposite directions. Their average height is zero. How could we track the whole distribution?"],
     ["\\phi(t)=(E[\\cos(tY)],E[\\sin(tY)])","Turn by the draw Y times a chosen amount t. Average the horizontal and vertical coordinates separately. This pair, tracked for every t, is called the characteristic function."],
     ["\\frac{2\\cos(2t)+2}{4}=\\cos^2t","The gold arrow adds two upward turns. Two opposite turns would cancel. Averaging the horizontal positions for all four possible pairs gives the square of the original mean cosine."],
@@ -124,8 +124,8 @@ export const examples = [
     ["\\frac{\\partial L}{\\partial w}=1(0)+3(1)=3","Changing the weight changes each score in proportion to its input. Multiply the input by the slope coming back for that example and add the results."],
     ["\\frac{\\partial L}{\\partial b}=0+1=1","The bias is added once to every score. Its slope simply adds the returning slopes. Repeating the first calculation for all weights gives a table of slopes with the same shape as the weights."],
   ]},
-  {id:"math-15",source:"math-15",lesson:79,title:"How can a dot product recognise a repeating pattern?",frames:[
-    ["x=[2,1,-2,-1]","Read these four measurements in order. Imagine the sequence repeats. Frequency counts repeats per unit. Here we want one repeat every four positions."],
+  {id:"math-15",source:"math-15",lesson:80,title:"How can a dot product recognise a repeating pattern?",frames:[
+    ["x=[2,1,-2,-1]","The position arrows can also detect repeated patterns. Imagine these four measurements repeat. We want to measure how closely they follow an arrow turning once every four positions."],
     ["x\\cdot c=4,\\quad c\\cdot c=2","The cosine row records the horizontal position of an arrow making four quarter turns, starting at the right. Divide the dot product by its squared length. The signal contains two copies of this row."],
     ["x\\cdot s=2,\\quad s\\cdot s=2","The sine row records vertical position. Its dot product divided by its squared length gives one copy. It captures the part the cosine row missed."],
     ["x=2c+s","Add twice the cosine row to the sine row, column by column. We recover the signal. Fourier analysis repeats this idea across different frequencies to find patterns inside a sequence."],
@@ -206,7 +206,7 @@ export const examples = [
     ["\\frac{\\partial L}{\\partial v_j}=a_j","With the shares fixed, each value supplies half the output change. That explains the two equal slopes. Changing a score works differently because its gain takes share from the other value."],
     ["\\frac{\\partial L}{\\partial s_j}=a_j(v_j-o)","Subtract the average from each value, then multiply by its share. The two slopes are minus a half and plus a half. Raising both scores equally leaves the mixture unchanged."],
   ]},
-  {id:"compare-1",source:"compare-1",lesson:85,title:"Which model fits the question?",frames:[
+  {id:"compare-1",source:"compare-1",lesson:132,title:"Which model fits the question?",frames:[
     ["\\hat y=wx+b","Before choosing a Transformer or another complex model, check the task. For a known numerical target, a line gives us a simple error to beat. Can a constant rate of change describe the observations?"],
     ["P(\\mathrm{yes}\\mid x)","If the known answers are categories, a tree can split examples by questions and estimate the fraction of yeses at each leaf. Choose a cutoff using the costs of false alarms and misses."],
     ["\\sum_i\\lVert x_i-c_i\\rVert^2","If we have no labels and want compact groups, k-means can minimise distance to assigned centres. Check whether the groups stay useful when the scale or starting centres change."],
@@ -233,7 +233,7 @@ export const examples = [
     ["1-(0.5)^3=0.875","A third try adds a smaller gain. These chances describe whether a correct candidate exists. To return it, we still need a reliable check, and repeated mistakes may be correlated."],
   ]},
   {id:"bridge-lora-quant",source:"bridge-lora-quant",lesson:123,title:"What is stored and what can still learn?",frames:[
-    ["100(100)(2)=20000","A hundred by a hundred weights stored at two bytes each need twenty thousand bytes. Imagine keeping these original weights fixed."],
+    ["100(100)(2)=20000","Before removing weights, compare a way to store them more cheaply. A hundred by a hundred weights at two bytes each need twenty thousand bytes. Imagine keeping these original weights fixed."],
     ["10000(4/8)=5000","Four bits per weight give two weights per byte. Rounding the fixed weights saves space but may introduce error. Real formats also store numbers that define their scales."],
     ["2(100\\cdot2+2\\cdot100)=800","A trainable path of width two needs four hundred weights. At two bytes each it adds eight hundred bytes. This combines a compressed base with an adjustable low-rank correction."],
   ]},

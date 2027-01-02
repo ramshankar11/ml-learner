@@ -142,7 +142,7 @@ test('Each reading has reachable scenes and the worked example changes shape',()
       if(!s)continue;
       seen.add(s.section);
       if(Array.isArray(s.seq)){
-        assert.ok(frames[s.n]?.visual||frames[s.n]?.shot,key);
+        assert.ok(frames.filter(b=>b.visual||b.shot)[s.n],key);
       }else{
         assert.ok(Number.isInteger(s.n)&&s.n>=0&&s.n<s.seq.count,key);
         if(beat.work!==undefined){
@@ -184,7 +184,7 @@ test('Every reading starts with a visual argument that survives removing the lab
   for(const {key:code} of READINGS){
     const track=recapTrack(code);
     assert.ok(track.length>=5,code);
-    assert.deepEqual(lessonTrack(code).slice(0,track.length),track,code);
+    assert.deepEqual(lessonTrack(code).filter(b=>!b.opening&&!b.example).slice(0,track.length),track,code);
     assert.ok(track.slice(0,-1).some(b=>b.text.endsWith('?')),code);
     const diagrams=new Set<string>(),geometry=new Set<string>(),lines=new Set<string>();
     for(const [index,beat] of track.entries()){

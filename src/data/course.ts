@@ -72,7 +72,7 @@ function buildCourse() {
     PROJECTS.forEach(([title,ids],i)=>{
       if (Math.max(...ids)===after) add('project',i+1,title,i);
     });
-    if (after===85) add('compare',1,'Which algorithm fits the problem?');
+    if (after===132) add('compare',1,'Which algorithm fits the problem?');
     if (ACTIVE_LESSONS[position+1]?.phase!==phase)
       add('trace',phase,PHASES.find(p=>p.id===phase)!.shortTitle+' · Python practice');
   }

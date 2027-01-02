@@ -1,3 +1,4 @@
+import {OpeningBoard} from './visuals/Opening';
 import { shotKeys, workingTerms } from '../../data/symbolKeys';
 import { useLayoutEffect, useRef } from 'react';
 import { figureFor } from '../../data/courseConnections';
@@ -43,13 +44,14 @@ function Expression({math}:{math:string}){
 type BoardProps={code:string;track:Beat[];index:number;scene?:Scene;trace?:number};
 export function companionScene(code:string,track:Beat[],index:number){
   const beat=track[index];
-  if(beat.visual||beat.shot||beat.recap!==undefined||beat.experiment)return null;
+  if(beat.opening||beat.visual||beat.shot||beat.recap!==undefined||beat.experiment)return null;
   return sceneAt(code,track,index,figureFor(stepAt(code)!)!);
 }
 
 function Blackboard({code,track,index,scene,trace}:BoardProps){
   const beat=track[index];
   const example=figureFor(stepAt(code)!)!;
+  if(beat.opening)return <OpeningBoard moment={beat.opening}/>;
   if(beat.visual){
     return <>
       <LessonVisual {...beat.visual} description={beat.title+' '+beat.text}/>

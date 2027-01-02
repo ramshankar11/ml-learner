@@ -1,3 +1,4 @@
+import { openings, type Moment } from './openings';
 import { examples, type ExampleID } from './inlineLessons';
 import { explanations } from './explanations';
 import { stepAt } from './course';
@@ -21,6 +22,7 @@ export type Beat = {
   title:string;
   text:string;
   equation?:string;
+  opening?:Moment;
   shot?:string;
   visual?:{id:number;n:number};
   paragraph?:number;
@@ -112,7 +114,11 @@ export function lessonTrack(key:string):Beat[]{
       extra.push({title,text,equation,example:{id,n}});
     }
   }
-  beats.splice(insertAt,0,...extra);
+  // Input restrictions explain why the next function may reject a result.
+  // Show that handoff before tracing the two possible orders.
+  if(key==='lesson-1'){
+    beats.splice(beats.findIndex(b=>b.shot==='order0'),0,...extra);
+  }else beats.splice(insertAt,0,...extra);
   const experiment=experiments[step.after];
   if(experiment){
     for(const reveal of [false,true]){
@@ -121,7 +127,9 @@ export function lessonTrack(key:string):Beat[]{
     }
   }
   beats.push({title:explanation.question,text:explanation.application,application:true});
-  return beats;
+  const {title:topic,question,answer}=openings[key];
+  const start=[question,answer].map(opening=>({title:topic,text:opening.text,opening}));
+  return [...start,...beats];
 }
 
 export function chapters(track:Beat[]) {
@@ -133,6 +141,28 @@ export function chapters(track:Beat[]) {
 export function restorePosition(track:Beat[],old:number) {
   if(!Number.isInteger(old)||old<=0)return 0;
   let position=0;
-  const index=track.findIndex(b=>!b.example && position++===old);
+  const index=track.findIndex(b=>!b.opening && !b.example && position++===old);
   return index<0?0:index;
+}
+
+// The v3 player kept a numeric position. The examples below changed location.
+// For a moved topic, continue at the surrounding lesson rather than jumping
+// across the course. Other positions follow the same original calculation.
+const moved:Record<string,[number,number]>={
+  'lesson-29':[37,3], 'lesson-39':[19,10], 'lesson-79':[38,4], 'lesson-85':[22,3],
+};
+export function restoreV3(key:string,track:Beat[],old:number){
+  if(!Number.isInteger(old)||old<=0)return 0;
+  const first=track.findIndex(b=>!b.opening);
+  if(key==='lesson-1'){
+    if(old>=24&&old<28)return track.findIndex(b=>b.example?.n===old-24);
+    return restorePosition(track,old>=28?old-4:old);
+  }
+  if(key in moved){
+    const [start,count]=moved[key];
+    return restorePosition(track,old<start?old:Math.max(start,old-count));
+  }
+  if(['lesson-32','lesson-33','lesson-80','lesson-132'].includes(key))
+    return restorePosition(track,old);
+  return old+first<track.length?old+first:0;
 }
