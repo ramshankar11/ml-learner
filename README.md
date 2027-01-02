@@ -4,7 +4,7 @@ A no-code learning path for understanding the mathematics, mechanisms, and pract
 
 ## How to study
 
-Open [Intuition Atlas](https://ramshankar11.github.io/ml-learner/). The player takes you through seven introductions and 132 lessons. The first slide explains the idea in the title using the picture. Follow the changing diagram, calculation and caption together.
+Open [Intuition Atlas](https://ramshankar11.github.io/ml-learner/). The player takes you through seven introductions and 132 lessons. Each lesson opens with a problem you can reason through from a picture. The next slide shows the answer. Then the lesson connects the picture to a formula and works through the calculation.
 
 - Return to the same browser to pick up at your saved slide. Tap **Resume** in the middle of a lesson. Tap the speed number to change the pace.
 - Use **Next** to move one step at a time or **Play** for timed playback. Narration uses the browser’s English voice when available.
@@ -13,6 +13,8 @@ Open [Intuition Atlas](https://ramshankar11.github.io/ml-learner/). The player t
 - Progress and playback positions live in this browser. Existing [lesson links](https://ramshankar11.github.io/ml-learner/?step=lesson-42) keep working. Old activity links open the associated lesson. Prior activity scores stay in storage.
 
 ## Editing the course
+
+The [teaching review](docs/teaching-review.md) records the comparison source and teaching decision for each lesson. Write the [question and visual answer](src/data/openings.ts) together. Check the [opening diagram](src/components/course/visuals/Opening.tsx) against the first mathematical step and make any switch of examples explicit. The first two slides should make sense before a learner can read the equation.
 
 The [chapter text](src/data/chapters.ts) uses one array of paragraphs per lesson ID. Wrap mathematical expressions in dollar signs. A formula in a paragraph of its own displays on a separate line. [Reading navigation](src/data/courseConnections.ts) derives the player path and legacy link destinations from the [full catalogue](src/data/course.ts). Keep destination keys stable for saved progress and bookmarks.
 

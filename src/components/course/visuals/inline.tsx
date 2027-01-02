@@ -55,7 +55,7 @@ const limitArrows=study('What changes as the sample grows?',5,n=>{
 });
 
 export const exampleArt:Record<ExampleID,Study> = {
-  "math-1":tiles('Read down one column per input',['Input',1,2,3],['In A','yes','yes','no'],['In B','no','yes','yes'],['Both','no','yes','no']),
+  "math-1":tiles('Follow each input down its column',['Input',1,2,3],['First rule',3,5,7],['Below 6?','yes','yes','no'],['Square',9,25,'blocked']),
   "math-2":bars('Each new piece halves the gap',['First',1],['Second',1,.5],['Third',1,.5,.25],['Limit',2]),
   "math-4":tiles('Compare the two sides',['x',1,2,3],['Square',1,4,9],['Double',2,4,6]),
   "math-3":vectors('The arrow turns around the origin',[2,3,'Start'],[-3,2,'Quarter turn'],[-3/Math.sqrt(13),2/Math.sqrt(13),'Unit direction']),

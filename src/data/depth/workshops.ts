@@ -73,7 +73,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "W has six entries, so its gradient is 3×2. Xᵀ is 3×5 and the arriving slopes are 5×2. Their shared axis sums examples.",
   },
   {
-    afterLesson: 29,
+    afterLesson: 32,
     title: "Random variables and conditional expectation",
     lessons: [28, 29, 30, 33, 35, 36, 44, 70, 90, 93, 94, 96, 97, 99, 100, 118, 122, 130],
     idea: "A random variable assigns a number to an outcome. Its expectation is the long-run weighted average. Conditioning on information means computing the average among outcomes consistent with it. E[Y given X] is itself a rule returning a mean for each X.",
@@ -136,7 +136,7 @@ export const WORKSHOPS: MathWorkshop[] = [
     solution: "Only −2 and 2 remain. Variance is now 4. Identical one-step distributions do not determine the joint behavior.",
   },
   {
-    afterLesson: 79,
+    afterLesson: 80,
     title: "Fourier analysis and periodic features",
     lessons: [21, 71, 80, 126, 129],
     idea: "A frequency counts cycles per unit. Compare a signal with sine and cosine waves using dot products. Perpendicular waves on a suitable sampling grid can be measured separately, just like coordinates in a basis. A Fourier transform collects those frequency coefficients.",
